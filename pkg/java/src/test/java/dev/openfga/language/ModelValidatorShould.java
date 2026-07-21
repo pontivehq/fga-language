@@ -1,4 +1,4 @@
-package dev.openfga.language;
+package dev.fga.language;
 
 import static java.util.stream.Collectors.joining;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -7,12 +7,12 @@ import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.openfga.language.errors.DslErrorsException;
-import dev.openfga.language.errors.ModelValidationSingleError;
-import dev.openfga.language.errors.ParsingError;
-import dev.openfga.language.util.TestsData;
-import dev.openfga.language.validation.ModelValidator;
-import dev.openfga.sdk.api.model.AuthorizationModel;
+import dev.fga.language.errors.DslErrorsException;
+import dev.fga.language.errors.ModelValidationSingleError;
+import dev.fga.language.errors.ParsingError;
+import dev.fga.language.util.TestsData;
+import dev.fga.language.validation.ModelValidator;
+import dev.fga.sdk.api.model.AuthorizationModel;
 import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Assumptions;

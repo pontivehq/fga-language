@@ -1,12 +1,12 @@
-package dev.openfga.language;
+package dev.fga.language;
 
 import static java.util.stream.Collectors.joining;
 
-import dev.openfga.language.antlr.OpenFGALexer;
-import dev.openfga.language.antlr.OpenFGAParser;
-import dev.openfga.language.errors.DslErrorsException;
-import dev.openfga.language.errors.SyntaxError;
-import dev.openfga.sdk.api.model.AuthorizationModel;
+import dev.fga.language.antlr.FGALexer;
+import dev.fga.language.antlr.FGAParser;
+import dev.fga.language.errors.DslErrorsException;
+import dev.fga.language.errors.SyntaxError;
+import dev.fga.sdk.api.model.AuthorizationModel;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
@@ -45,18 +45,18 @@ public class DslToJsonTransformer {
         var cleanedDsl = Arrays.stream(dsl.split("\n")).map(this::cleanLine).collect(joining("\n"));
 
         var antlrStream = CharStreams.fromString(cleanedDsl);
-        var errorListener = new OpenFgaDslErrorListener();
+        var errorListener = new FGADslErrorListener();
 
-        var lexer = new OpenFGALexer(antlrStream);
+        var lexer = new FGALexer(antlrStream);
         lexer.removeErrorListeners();
         lexer.addErrorListener(errorListener);
         var tokenStream = new CommonTokenStream(lexer);
 
-        var parser = new OpenFGAParser(tokenStream);
+        var parser = new FGAParser(tokenStream);
         parser.removeErrorListeners();
         parser.addErrorListener(errorListener);
 
-        var listener = new OpenFgaDslListener(parser);
+        var listener = new FGADslListener(parser);
         new ParseTreeWalker().walk(listener, parser.main());
 
         return new Result(listener.getAuthorizationModel(), errorListener.getErrors());

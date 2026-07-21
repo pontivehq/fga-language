@@ -12,8 +12,8 @@ on:
   pull_request:
     paths:
       - "pkg/js/**"
-      - "OpenFGAParser.g4"
-      - "OpenFGALexer.g4"
+      - "FGAParser.g4"
+      - "FGALexer.g4"
       - "tests/**"
       - ".github/workflows/pkg-js-pr.yaml"
       - ".github/workflows/pkg-js-build.yaml"

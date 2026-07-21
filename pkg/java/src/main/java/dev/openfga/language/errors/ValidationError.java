@@ -1,4 +1,4 @@
-package dev.openfga.language.errors;
+package dev.fga.language.errors;
 
 import com.fasterxml.jackson.annotation.JsonValue;
 

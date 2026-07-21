@@ -1,4 +1,4 @@
-// Generated from /app/OpenFGAParser.g4 by ANTLR 4.13.1
+// Generated from /app/FGAParser.g4 by ANTLR 4.13.1
 // noinspection ES6UnusedImports,JSUnusedGlobalSymbols,JSUnusedLocalSymbols
 
 import {
@@ -11,12 +11,12 @@ import {
 	Token, TokenStream,
 	Interval, IntervalSet
 } from 'antlr4';
-import OpenFGAParserListener from "./OpenFGAParserListener.js";
+import FGAParserListener from "./FGAParserListener.js";
 // for running tests with parameters, TODO: discuss strategy for typed parameters in CI
 // eslint-disable-next-line no-unused-vars
 type int = number;
 
-export default class OpenFGAParser extends Parser {
+export default class FGAParser extends Parser {
 	public static readonly COLON = 1;
 	public static readonly COMMA = 2;
 	public static readonly LESS = 3;
@@ -178,11 +178,11 @@ export default class OpenFGAParser extends Parser {
 		"parameterType", "multiLineComment", "identifier", "extended_identifier", 
 		"conditionExpression",
 	];
-	public get grammarFileName(): string { return "OpenFGAParser.g4"; }
-	public get literalNames(): (string | null)[] { return OpenFGAParser.literalNames; }
-	public get symbolicNames(): (string | null)[] { return OpenFGAParser.symbolicNames; }
-	public get ruleNames(): string[] { return OpenFGAParser.ruleNames; }
-	public get serializedATN(): number[] { return OpenFGAParser._serializedATN; }
+	public get grammarFileName(): string { return "FGAParser.g4"; }
+	public get literalNames(): (string | null)[] { return FGAParser.literalNames; }
+	public get symbolicNames(): (string | null)[] { return FGAParser.symbolicNames; }
+	public get ruleNames(): string[] { return FGAParser.ruleNames; }
+	public get serializedATN(): number[] { return FGAParser._serializedATN; }
 
 	protected createFailedPredicateException(predicate?: string, message?: string): FailedPredicateException {
 		return new FailedPredicateException(this, predicate, message);
@@ -190,12 +190,12 @@ export default class OpenFGAParser extends Parser {
 
 	constructor(input: TokenStream) {
 		super(input);
-		this._interp = new ParserATNSimulator(this, OpenFGAParser._ATN, OpenFGAParser.DecisionsToDFA, new PredictionContextCache());
+		this._interp = new ParserATNSimulator(this, FGAParser._ATN, FGAParser.DecisionsToDFA, new PredictionContextCache());
 	}
 	// @RuleVersion(0)
 	public main(): MainContext {
 		let localctx: MainContext = new MainContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 0, OpenFGAParser.RULE_main);
+		this.enterRule(localctx, 0, FGAParser.RULE_main);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
@@ -206,7 +206,7 @@ export default class OpenFGAParser extends Parser {
 			if (_la===9) {
 				{
 				this.state = 54;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
@@ -216,7 +216,7 @@ export default class OpenFGAParser extends Parser {
 			if (_la===55) {
 				{
 				this.state = 57;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 			}
 
@@ -242,7 +242,7 @@ export default class OpenFGAParser extends Parser {
 			case 1:
 				{
 				this.state = 64;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 				break;
 			}
@@ -254,7 +254,7 @@ export default class OpenFGAParser extends Parser {
 			case 1:
 				{
 				this.state = 68;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 				break;
 			}
@@ -266,12 +266,12 @@ export default class OpenFGAParser extends Parser {
 			if (_la===55) {
 				{
 				this.state = 72;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 			}
 
 			this.state = 75;
-			this.match(OpenFGAParser.EOF);
+			this.match(FGAParser.EOF);
 			}
 		}
 		catch (re) {
@@ -291,7 +291,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public modelHeader(): ModelHeaderContext {
 		let localctx: ModelHeaderContext = new ModelHeaderContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 2, OpenFGAParser.RULE_modelHeader);
+		this.enterRule(localctx, 2, FGAParser.RULE_modelHeader);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
@@ -304,27 +304,27 @@ export default class OpenFGAParser extends Parser {
 				this.state = 77;
 				this.multiLineComment();
 				this.state = 78;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 			}
 
 			this.state = 82;
-			this.match(OpenFGAParser.MODEL);
+			this.match(FGAParser.MODEL);
 			this.state = 83;
-			this.match(OpenFGAParser.NEWLINE);
+			this.match(FGAParser.NEWLINE);
 			this.state = 84;
-			this.match(OpenFGAParser.SCHEMA);
+			this.match(FGAParser.SCHEMA);
 			this.state = 85;
-			this.match(OpenFGAParser.WHITESPACE);
+			this.match(FGAParser.WHITESPACE);
 			this.state = 86;
-			localctx._schemaVersion = this.match(OpenFGAParser.SCHEMA_VERSION);
+			localctx._schemaVersion = this.match(FGAParser.SCHEMA_VERSION);
 			this.state = 88;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
 			if (_la===9) {
 				{
 				this.state = 87;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
@@ -347,7 +347,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public moduleHeader(): ModuleHeaderContext {
 		let localctx: ModuleHeaderContext = new ModuleHeaderContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 4, OpenFGAParser.RULE_moduleHeader);
+		this.enterRule(localctx, 4, FGAParser.RULE_moduleHeader);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
@@ -360,14 +360,14 @@ export default class OpenFGAParser extends Parser {
 				this.state = 90;
 				this.multiLineComment();
 				this.state = 91;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 			}
 
 			this.state = 95;
-			this.match(OpenFGAParser.MODULE);
+			this.match(FGAParser.MODULE);
 			this.state = 96;
-			this.match(OpenFGAParser.WHITESPACE);
+			this.match(FGAParser.WHITESPACE);
 			this.state = 97;
 			localctx._moduleName = this.identifier();
 			this.state = 99;
@@ -376,7 +376,7 @@ export default class OpenFGAParser extends Parser {
 			if (_la===9) {
 				{
 				this.state = 98;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
@@ -399,7 +399,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public typeDefs(): TypeDefsContext {
 		let localctx: TypeDefsContext = new TypeDefsContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 6, OpenFGAParser.RULE_typeDefs);
+		this.enterRule(localctx, 6, FGAParser.RULE_typeDefs);
 		try {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
@@ -439,7 +439,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public typeDef(): TypeDefContext {
 		let localctx: TypeDefContext = new TypeDefContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 8, OpenFGAParser.RULE_typeDef);
+		this.enterRule(localctx, 8, FGAParser.RULE_typeDef);
 		let _la: number;
 		try {
 			let _alt: number;
@@ -451,30 +451,30 @@ export default class OpenFGAParser extends Parser {
 			case 1:
 				{
 				this.state = 107;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				this.state = 108;
 				this.multiLineComment();
 				}
 				break;
 			}
 			this.state = 111;
-			this.match(OpenFGAParser.NEWLINE);
+			this.match(FGAParser.NEWLINE);
 			this.state = 114;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
 			if (_la===20) {
 				{
 				this.state = 112;
-				this.match(OpenFGAParser.EXTEND);
+				this.match(FGAParser.EXTEND);
 				this.state = 113;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
 			this.state = 116;
-			this.match(OpenFGAParser.TYPE);
+			this.match(FGAParser.TYPE);
 			this.state = 117;
-			this.match(OpenFGAParser.WHITESPACE);
+			this.match(FGAParser.WHITESPACE);
 			this.state = 118;
 			localctx._typeName = this.extended_identifier();
 			this.state = 126;
@@ -483,9 +483,9 @@ export default class OpenFGAParser extends Parser {
 			case 1:
 				{
 				this.state = 119;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				this.state = 120;
-				this.match(OpenFGAParser.RELATIONS);
+				this.match(FGAParser.RELATIONS);
 				this.state = 122;
 				this._errHandler.sync(this);
 				_alt = 1;
@@ -528,7 +528,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationDeclaration(): RelationDeclarationContext {
 		let localctx: RelationDeclarationContext = new RelationDeclarationContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 10, OpenFGAParser.RULE_relationDeclaration);
+		this.enterRule(localctx, 10, FGAParser.RULE_relationDeclaration);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
@@ -539,18 +539,18 @@ export default class OpenFGAParser extends Parser {
 			case 1:
 				{
 				this.state = 128;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				this.state = 129;
 				this.multiLineComment();
 				}
 				break;
 			}
 			this.state = 132;
-			this.match(OpenFGAParser.NEWLINE);
+			this.match(FGAParser.NEWLINE);
 			this.state = 133;
-			this.match(OpenFGAParser.DEFINE);
+			this.match(FGAParser.DEFINE);
 			this.state = 134;
-			this.match(OpenFGAParser.WHITESPACE);
+			this.match(FGAParser.WHITESPACE);
 			this.state = 135;
 			this.relationName();
 			this.state = 137;
@@ -559,19 +559,19 @@ export default class OpenFGAParser extends Parser {
 			if (_la===9) {
 				{
 				this.state = 136;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
 			this.state = 139;
-			this.match(OpenFGAParser.COLON);
+			this.match(FGAParser.COLON);
 			this.state = 141;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
 			if (_la===9) {
 				{
 				this.state = 140;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
@@ -598,7 +598,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationName(): RelationNameContext {
 		let localctx: RelationNameContext = new RelationNameContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 12, OpenFGAParser.RULE_relationName);
+		this.enterRule(localctx, 12, FGAParser.RULE_relationName);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
@@ -623,7 +623,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationDef(): RelationDefContext {
 		let localctx: RelationDefContext = new RelationDefContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 14, OpenFGAParser.RULE_relationDef);
+		this.enterRule(localctx, 14, FGAParser.RULE_relationDef);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
@@ -687,7 +687,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationDefNoDirect(): RelationDefNoDirectContext {
 		let localctx: RelationDefNoDirectContext = new RelationDefNoDirectContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 16, OpenFGAParser.RULE_relationDefNoDirect);
+		this.enterRule(localctx, 16, FGAParser.RULE_relationDefNoDirect);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
@@ -745,7 +745,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationDefPartials(): RelationDefPartialsContext {
 		let localctx: RelationDefPartialsContext = new RelationDefPartialsContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 18, OpenFGAParser.RULE_relationDefPartials);
+		this.enterRule(localctx, 18, FGAParser.RULE_relationDefPartials);
 		try {
 			let _alt: number;
 			this.state = 191;
@@ -763,11 +763,11 @@ export default class OpenFGAParser extends Parser {
 						{
 						{
 						this.state = 162;
-						this.match(OpenFGAParser.WHITESPACE);
+						this.match(FGAParser.WHITESPACE);
 						this.state = 163;
-						this.match(OpenFGAParser.OR);
+						this.match(FGAParser.OR);
 						this.state = 164;
-						this.match(OpenFGAParser.WHITESPACE);
+						this.match(FGAParser.WHITESPACE);
 						this.state = 167;
 						this._errHandler.sync(this);
 						switch (this._input.LA(1)) {
@@ -817,11 +817,11 @@ export default class OpenFGAParser extends Parser {
 						{
 						{
 						this.state = 173;
-						this.match(OpenFGAParser.WHITESPACE);
+						this.match(FGAParser.WHITESPACE);
 						this.state = 174;
-						this.match(OpenFGAParser.AND);
+						this.match(FGAParser.AND);
 						this.state = 175;
-						this.match(OpenFGAParser.WHITESPACE);
+						this.match(FGAParser.WHITESPACE);
 						this.state = 178;
 						this._errHandler.sync(this);
 						switch (this._input.LA(1)) {
@@ -864,11 +864,11 @@ export default class OpenFGAParser extends Parser {
 				{
 				{
 				this.state = 184;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				this.state = 185;
-				this.match(OpenFGAParser.BUT_NOT);
+				this.match(FGAParser.BUT_NOT);
 				this.state = 186;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				this.state = 189;
 				this._errHandler.sync(this);
 				switch (this._input.LA(1)) {
@@ -916,7 +916,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationDefGrouping(): RelationDefGroupingContext {
 		let localctx: RelationDefGroupingContext = new RelationDefGroupingContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 20, OpenFGAParser.RULE_relationDefGrouping);
+		this.enterRule(localctx, 20, FGAParser.RULE_relationDefGrouping);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
@@ -941,13 +941,13 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationRecurse(): RelationRecurseContext {
 		let localctx: RelationRecurseContext = new RelationRecurseContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 22, OpenFGAParser.RULE_relationRecurse);
+		this.enterRule(localctx, 22, FGAParser.RULE_relationRecurse);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
 			this.state = 195;
-			this.match(OpenFGAParser.LPAREN);
+			this.match(FGAParser.LPAREN);
 			this.state = 199;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
@@ -955,7 +955,7 @@ export default class OpenFGAParser extends Parser {
 				{
 				{
 				this.state = 196;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 				}
 				this.state = 201;
@@ -985,7 +985,7 @@ export default class OpenFGAParser extends Parser {
 				{
 				{
 				this.state = 206;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 				}
 				this.state = 211;
@@ -993,7 +993,7 @@ export default class OpenFGAParser extends Parser {
 				_la = this._input.LA(1);
 			}
 			this.state = 212;
-			this.match(OpenFGAParser.RPAREN);
+			this.match(FGAParser.RPAREN);
 			}
 		}
 		catch (re) {
@@ -1013,13 +1013,13 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationRecurseNoDirect(): RelationRecurseNoDirectContext {
 		let localctx: RelationRecurseNoDirectContext = new RelationRecurseNoDirectContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 24, OpenFGAParser.RULE_relationRecurseNoDirect);
+		this.enterRule(localctx, 24, FGAParser.RULE_relationRecurseNoDirect);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
 			this.state = 214;
-			this.match(OpenFGAParser.LPAREN);
+			this.match(FGAParser.LPAREN);
 			this.state = 218;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
@@ -1027,7 +1027,7 @@ export default class OpenFGAParser extends Parser {
 				{
 				{
 				this.state = 215;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 				}
 				this.state = 220;
@@ -1057,7 +1057,7 @@ export default class OpenFGAParser extends Parser {
 				{
 				{
 				this.state = 225;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 				}
 				this.state = 230;
@@ -1065,7 +1065,7 @@ export default class OpenFGAParser extends Parser {
 				_la = this._input.LA(1);
 			}
 			this.state = 231;
-			this.match(OpenFGAParser.RPAREN);
+			this.match(FGAParser.RPAREN);
 			}
 		}
 		catch (re) {
@@ -1085,20 +1085,20 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationDefDirectAssignment(): RelationDefDirectAssignmentContext {
 		let localctx: RelationDefDirectAssignmentContext = new RelationDefDirectAssignmentContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 26, OpenFGAParser.RULE_relationDefDirectAssignment);
+		this.enterRule(localctx, 26, FGAParser.RULE_relationDefDirectAssignment);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
 			this.state = 233;
-			this.match(OpenFGAParser.LBRACKET);
+			this.match(FGAParser.LBRACKET);
 			this.state = 235;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
 			if (_la===9) {
 				{
 				this.state = 234;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
@@ -1110,7 +1110,7 @@ export default class OpenFGAParser extends Parser {
 			if (_la===9) {
 				{
 				this.state = 238;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
@@ -1121,14 +1121,14 @@ export default class OpenFGAParser extends Parser {
 				{
 				{
 				this.state = 241;
-				this.match(OpenFGAParser.COMMA);
+				this.match(FGAParser.COMMA);
 				this.state = 243;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
 				if (_la===9) {
 					{
 					this.state = 242;
-					this.match(OpenFGAParser.WHITESPACE);
+					this.match(FGAParser.WHITESPACE);
 					}
 				}
 
@@ -1140,7 +1140,7 @@ export default class OpenFGAParser extends Parser {
 				if (_la===9) {
 					{
 					this.state = 246;
-					this.match(OpenFGAParser.WHITESPACE);
+					this.match(FGAParser.WHITESPACE);
 					}
 				}
 
@@ -1151,7 +1151,7 @@ export default class OpenFGAParser extends Parser {
 				_la = this._input.LA(1);
 			}
 			this.state = 254;
-			this.match(OpenFGAParser.RPRACKET);
+			this.match(FGAParser.RPRACKET);
 			}
 		}
 		catch (re) {
@@ -1171,7 +1171,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationDefRewrite(): RelationDefRewriteContext {
 		let localctx: RelationDefRewriteContext = new RelationDefRewriteContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 28, OpenFGAParser.RULE_relationDefRewrite);
+		this.enterRule(localctx, 28, FGAParser.RULE_relationDefRewrite);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
@@ -1183,11 +1183,11 @@ export default class OpenFGAParser extends Parser {
 			case 1:
 				{
 				this.state = 257;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				this.state = 258;
-				this.match(OpenFGAParser.FROM);
+				this.match(FGAParser.FROM);
 				this.state = 259;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				this.state = 260;
 				localctx._rewriteTuplesetName = this.extended_identifier();
 				}
@@ -1212,7 +1212,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationDefTypeRestriction(): RelationDefTypeRestrictionContext {
 		let localctx: RelationDefTypeRestrictionContext = new RelationDefTypeRestrictionContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 30, OpenFGAParser.RULE_relationDefTypeRestriction);
+		this.enterRule(localctx, 30, FGAParser.RULE_relationDefTypeRestriction);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
@@ -1223,7 +1223,7 @@ export default class OpenFGAParser extends Parser {
 			if (_la===55) {
 				{
 				this.state = 263;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 			}
 
@@ -1242,11 +1242,11 @@ export default class OpenFGAParser extends Parser {
 				this.state = 267;
 				this.relationDefTypeRestrictionBase();
 				this.state = 268;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				this.state = 269;
-				this.match(OpenFGAParser.KEYWORD_WITH);
+				this.match(FGAParser.KEYWORD_WITH);
 				this.state = 270;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				this.state = 271;
 				this.conditionName();
 				}
@@ -1259,7 +1259,7 @@ export default class OpenFGAParser extends Parser {
 			if (_la===55) {
 				{
 				this.state = 275;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 			}
 
@@ -1282,7 +1282,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public relationDefTypeRestrictionBase(): RelationDefTypeRestrictionBaseContext {
 		let localctx: RelationDefTypeRestrictionBaseContext = new RelationDefTypeRestrictionBaseContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 32, OpenFGAParser.RULE_relationDefTypeRestrictionBase);
+		this.enterRule(localctx, 32, FGAParser.RULE_relationDefTypeRestrictionBase);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
@@ -1295,9 +1295,9 @@ export default class OpenFGAParser extends Parser {
 				{
 				{
 				this.state = 279;
-				this.match(OpenFGAParser.COLON);
+				this.match(FGAParser.COLON);
 				this.state = 280;
-				localctx._relationDefTypeRestrictionWildcard = this.match(OpenFGAParser.STAR);
+				localctx._relationDefTypeRestrictionWildcard = this.match(FGAParser.STAR);
 				}
 				}
 				break;
@@ -1305,7 +1305,7 @@ export default class OpenFGAParser extends Parser {
 				{
 				{
 				this.state = 281;
-				this.match(OpenFGAParser.HASH);
+				this.match(FGAParser.HASH);
 				this.state = 282;
 				localctx._relationDefTypeRestrictionRelation = this.extended_identifier();
 				}
@@ -1338,7 +1338,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public conditions(): ConditionsContext {
 		let localctx: ConditionsContext = new ConditionsContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 34, OpenFGAParser.RULE_conditions);
+		this.enterRule(localctx, 34, FGAParser.RULE_conditions);
 		try {
 			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
@@ -1378,7 +1378,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public condition(): ConditionContext {
 		let localctx: ConditionContext = new ConditionContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 36, OpenFGAParser.RULE_condition);
+		this.enterRule(localctx, 36, FGAParser.RULE_condition);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
@@ -1389,18 +1389,18 @@ export default class OpenFGAParser extends Parser {
 			case 1:
 				{
 				this.state = 291;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				this.state = 292;
 				this.multiLineComment();
 				}
 				break;
 			}
 			this.state = 295;
-			this.match(OpenFGAParser.NEWLINE);
+			this.match(FGAParser.NEWLINE);
 			this.state = 296;
-			this.match(OpenFGAParser.CONDITION);
+			this.match(FGAParser.CONDITION);
 			this.state = 297;
-			this.match(OpenFGAParser.WHITESPACE);
+			this.match(FGAParser.WHITESPACE);
 			this.state = 298;
 			this.conditionName();
 			this.state = 300;
@@ -1409,19 +1409,19 @@ export default class OpenFGAParser extends Parser {
 			if (_la===9) {
 				{
 				this.state = 299;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
 			this.state = 302;
-			this.match(OpenFGAParser.LPAREN);
+			this.match(FGAParser.LPAREN);
 			this.state = 304;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
 			if (_la===9) {
 				{
 				this.state = 303;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
@@ -1433,7 +1433,7 @@ export default class OpenFGAParser extends Parser {
 			if (_la===9) {
 				{
 				this.state = 307;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
@@ -1444,14 +1444,14 @@ export default class OpenFGAParser extends Parser {
 				{
 				{
 				this.state = 310;
-				this.match(OpenFGAParser.COMMA);
+				this.match(FGAParser.COMMA);
 				this.state = 312;
 				this._errHandler.sync(this);
 				_la = this._input.LA(1);
 				if (_la===9) {
 					{
 					this.state = 311;
-					this.match(OpenFGAParser.WHITESPACE);
+					this.match(FGAParser.WHITESPACE);
 					}
 				}
 
@@ -1463,7 +1463,7 @@ export default class OpenFGAParser extends Parser {
 				if (_la===9) {
 					{
 					this.state = 315;
-					this.match(OpenFGAParser.WHITESPACE);
+					this.match(FGAParser.WHITESPACE);
 					}
 				}
 
@@ -1479,31 +1479,31 @@ export default class OpenFGAParser extends Parser {
 			if (_la===55) {
 				{
 				this.state = 323;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 			}
 
 			this.state = 326;
-			this.match(OpenFGAParser.RPAREN);
+			this.match(FGAParser.RPAREN);
 			this.state = 328;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
 			if (_la===9) {
 				{
 				this.state = 327;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
 			this.state = 330;
-			this.match(OpenFGAParser.LBRACE);
+			this.match(FGAParser.LBRACE);
 			this.state = 332;
 			this._errHandler.sync(this);
 			switch ( this._interp.adaptivePredict(this._input, 54, this._ctx) ) {
 			case 1:
 				{
 				this.state = 331;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 				break;
 			}
@@ -1513,7 +1513,7 @@ export default class OpenFGAParser extends Parser {
 			case 1:
 				{
 				this.state = 334;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 				break;
 			}
@@ -1525,12 +1525,12 @@ export default class OpenFGAParser extends Parser {
 			if (_la===55) {
 				{
 				this.state = 338;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 			}
 
 			this.state = 341;
-			this.match(OpenFGAParser.RBRACE);
+			this.match(FGAParser.RBRACE);
 			}
 		}
 		catch (re) {
@@ -1550,12 +1550,12 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public conditionName(): ConditionNameContext {
 		let localctx: ConditionNameContext = new ConditionNameContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 38, OpenFGAParser.RULE_conditionName);
+		this.enterRule(localctx, 38, FGAParser.RULE_conditionName);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
 			this.state = 343;
-			this.match(OpenFGAParser.IDENTIFIER);
+			this.match(FGAParser.IDENTIFIER);
 			}
 		}
 		catch (re) {
@@ -1575,7 +1575,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public conditionParameter(): ConditionParameterContext {
 		let localctx: ConditionParameterContext = new ConditionParameterContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 40, OpenFGAParser.RULE_conditionParameter);
+		this.enterRule(localctx, 40, FGAParser.RULE_conditionParameter);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
@@ -1586,7 +1586,7 @@ export default class OpenFGAParser extends Parser {
 			if (_la===55) {
 				{
 				this.state = 345;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				}
 			}
 
@@ -1598,19 +1598,19 @@ export default class OpenFGAParser extends Parser {
 			if (_la===9) {
 				{
 				this.state = 349;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
 			this.state = 352;
-			this.match(OpenFGAParser.COLON);
+			this.match(FGAParser.COLON);
 			this.state = 354;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
 			if (_la===9) {
 				{
 				this.state = 353;
-				this.match(OpenFGAParser.WHITESPACE);
+				this.match(FGAParser.WHITESPACE);
 				}
 			}
 
@@ -1635,12 +1635,12 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public parameterName(): ParameterNameContext {
 		let localctx: ParameterNameContext = new ParameterNameContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 42, OpenFGAParser.RULE_parameterName);
+		this.enterRule(localctx, 42, FGAParser.RULE_parameterName);
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
 			this.state = 358;
-			this.match(OpenFGAParser.IDENTIFIER);
+			this.match(FGAParser.IDENTIFIER);
 			}
 		}
 		catch (re) {
@@ -1660,7 +1660,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public parameterType(): ParameterTypeContext {
 		let localctx: ParameterTypeContext = new ParameterTypeContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 44, OpenFGAParser.RULE_parameterType);
+		this.enterRule(localctx, 44, FGAParser.RULE_parameterType);
 		try {
 			this.state = 365;
 			this._errHandler.sync(this);
@@ -1669,7 +1669,7 @@ export default class OpenFGAParser extends Parser {
 				this.enterOuterAlt(localctx, 1);
 				{
 				this.state = 360;
-				this.match(OpenFGAParser.CONDITION_PARAM_TYPE);
+				this.match(FGAParser.CONDITION_PARAM_TYPE);
 				}
 				break;
 			case 56:
@@ -1677,13 +1677,13 @@ export default class OpenFGAParser extends Parser {
 				{
 				{
 				this.state = 361;
-				this.match(OpenFGAParser.CONDITION_PARAM_CONTAINER);
+				this.match(FGAParser.CONDITION_PARAM_CONTAINER);
 				this.state = 362;
-				this.match(OpenFGAParser.LESS);
+				this.match(FGAParser.LESS);
 				this.state = 363;
-				this.match(OpenFGAParser.CONDITION_PARAM_TYPE);
+				this.match(FGAParser.CONDITION_PARAM_TYPE);
 				this.state = 364;
-				this.match(OpenFGAParser.GREATER);
+				this.match(FGAParser.GREATER);
 				}
 				}
 				break;
@@ -1708,13 +1708,13 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public multiLineComment(): MultiLineCommentContext {
 		let localctx: MultiLineCommentContext = new MultiLineCommentContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 46, OpenFGAParser.RULE_multiLineComment);
+		this.enterRule(localctx, 46, FGAParser.RULE_multiLineComment);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
 			{
 			this.state = 367;
-			this.match(OpenFGAParser.HASH);
+			this.match(FGAParser.HASH);
 			this.state = 371;
 			this._errHandler.sync(this);
 			_la = this._input.LA(1);
@@ -1742,7 +1742,7 @@ export default class OpenFGAParser extends Parser {
 			case 1:
 				{
 				this.state = 374;
-				this.match(OpenFGAParser.NEWLINE);
+				this.match(FGAParser.NEWLINE);
 				this.state = 375;
 				this.multiLineComment();
 				}
@@ -1767,7 +1767,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public identifier(): IdentifierContext {
 		let localctx: IdentifierContext = new IdentifierContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 48, OpenFGAParser.RULE_identifier);
+		this.enterRule(localctx, 48, FGAParser.RULE_identifier);
 		let _la: number;
 		try {
 			this.enterOuterAlt(localctx, 1);
@@ -1800,7 +1800,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public extended_identifier(): Extended_identifierContext {
 		let localctx: Extended_identifierContext = new Extended_identifierContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 50, OpenFGAParser.RULE_extended_identifier);
+		this.enterRule(localctx, 50, FGAParser.RULE_extended_identifier);
 		try {
 			this.state = 382;
 			this._errHandler.sync(this);
@@ -1822,7 +1822,7 @@ export default class OpenFGAParser extends Parser {
 				this.enterOuterAlt(localctx, 2);
 				{
 				this.state = 381;
-				this.match(OpenFGAParser.EXTENDED_IDENTIFIER);
+				this.match(FGAParser.EXTENDED_IDENTIFIER);
 				}
 				break;
 			default:
@@ -1846,7 +1846,7 @@ export default class OpenFGAParser extends Parser {
 	// @RuleVersion(0)
 	public conditionExpression(): ConditionExpressionContext {
 		let localctx: ConditionExpressionContext = new ConditionExpressionContext(this, this._ctx, this.state);
-		this.enterRule(localctx, 52, OpenFGAParser.RULE_conditionExpression);
+		this.enterRule(localctx, 52, FGAParser.RULE_conditionExpression);
 		let _la: number;
 		try {
 			let _alt: number;
@@ -2046,20 +2046,20 @@ export default class OpenFGAParser extends Parser {
 
 	private static __ATN: ATN;
 	public static get _ATN(): ATN {
-		if (!OpenFGAParser.__ATN) {
-			OpenFGAParser.__ATN = new ATNDeserializer().deserialize(OpenFGAParser._serializedATN);
+		if (!FGAParser.__ATN) {
+			FGAParser.__ATN = new ATNDeserializer().deserialize(FGAParser._serializedATN);
 		}
 
-		return OpenFGAParser.__ATN;
+		return FGAParser.__ATN;
 	}
 
 
-	static DecisionsToDFA = OpenFGAParser._ATN.decisionToState.map( (ds: DecisionState, index: number) => new DFA(ds, index) );
+	static DecisionsToDFA = FGAParser._ATN.decisionToState.map( (ds: DecisionState, index: number) => new DFA(ds, index) );
 
 }
 
 export class MainContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -2070,7 +2070,7 @@ export class MainContext extends ParserRuleContext {
 		return this.getTypedRuleContext(ConditionsContext, 0) as ConditionsContext;
 	}
 	public EOF(): TerminalNode {
-		return this.getToken(OpenFGAParser.EOF, 0);
+		return this.getToken(FGAParser.EOF, 0);
 	}
 	public modelHeader(): ModelHeaderContext {
 		return this.getTypedRuleContext(ModelHeaderContext, 0) as ModelHeaderContext;
@@ -2079,23 +2079,23 @@ export class MainContext extends ParserRuleContext {
 		return this.getTypedRuleContext(ModuleHeaderContext, 0) as ModuleHeaderContext;
 	}
 	public WHITESPACE(): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, 0);
+		return this.getToken(FGAParser.WHITESPACE, 0);
 	}
 	public NEWLINE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NEWLINE);
+	    	return this.getTokens(FGAParser.NEWLINE);
 	}
 	public NEWLINE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NEWLINE, i);
+		return this.getToken(FGAParser.NEWLINE, i);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_main;
+    	return FGAParser.RULE_main;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterMain) {
 	 		listener.enterMain(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitMain) {
 	 		listener.exitMain(this);
 		}
@@ -2105,43 +2105,43 @@ export class MainContext extends ParserRuleContext {
 
 export class ModelHeaderContext extends ParserRuleContext {
 	public _schemaVersion!: Token;
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public MODEL(): TerminalNode {
-		return this.getToken(OpenFGAParser.MODEL, 0);
+		return this.getToken(FGAParser.MODEL, 0);
 	}
 	public NEWLINE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NEWLINE);
+	    	return this.getTokens(FGAParser.NEWLINE);
 	}
 	public NEWLINE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NEWLINE, i);
+		return this.getToken(FGAParser.NEWLINE, i);
 	}
 	public SCHEMA(): TerminalNode {
-		return this.getToken(OpenFGAParser.SCHEMA, 0);
+		return this.getToken(FGAParser.SCHEMA, 0);
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
 	public SCHEMA_VERSION(): TerminalNode {
-		return this.getToken(OpenFGAParser.SCHEMA_VERSION, 0);
+		return this.getToken(FGAParser.SCHEMA_VERSION, 0);
 	}
 	public multiLineComment(): MultiLineCommentContext {
 		return this.getTypedRuleContext(MultiLineCommentContext, 0) as MultiLineCommentContext;
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_modelHeader;
+    	return FGAParser.RULE_modelHeader;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterModelHeader) {
 	 		listener.enterModelHeader(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitModelHeader) {
 	 		listener.exitModelHeader(this);
 		}
@@ -2151,18 +2151,18 @@ export class ModelHeaderContext extends ParserRuleContext {
 
 export class ModuleHeaderContext extends ParserRuleContext {
 	public _moduleName!: IdentifierContext;
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public MODULE(): TerminalNode {
-		return this.getToken(OpenFGAParser.MODULE, 0);
+		return this.getToken(FGAParser.MODULE, 0);
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
 	public identifier(): IdentifierContext {
 		return this.getTypedRuleContext(IdentifierContext, 0) as IdentifierContext;
@@ -2171,17 +2171,17 @@ export class ModuleHeaderContext extends ParserRuleContext {
 		return this.getTypedRuleContext(MultiLineCommentContext, 0) as MultiLineCommentContext;
 	}
 	public NEWLINE(): TerminalNode {
-		return this.getToken(OpenFGAParser.NEWLINE, 0);
+		return this.getToken(FGAParser.NEWLINE, 0);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_moduleHeader;
+    	return FGAParser.RULE_moduleHeader;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterModuleHeader) {
 	 		listener.enterModuleHeader(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitModuleHeader) {
 	 		listener.exitModuleHeader(this);
 		}
@@ -2190,7 +2190,7 @@ export class ModuleHeaderContext extends ParserRuleContext {
 
 
 export class TypeDefsContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -2201,14 +2201,14 @@ export class TypeDefsContext extends ParserRuleContext {
 		return this.getTypedRuleContext(TypeDefContext, i) as TypeDefContext;
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_typeDefs;
+    	return FGAParser.RULE_typeDefs;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterTypeDefs) {
 	 		listener.enterTypeDefs(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitTypeDefs) {
 	 		listener.exitTypeDefs(this);
 		}
@@ -2218,24 +2218,24 @@ export class TypeDefsContext extends ParserRuleContext {
 
 export class TypeDefContext extends ParserRuleContext {
 	public _typeName!: Extended_identifierContext;
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public NEWLINE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NEWLINE);
+	    	return this.getTokens(FGAParser.NEWLINE);
 	}
 	public NEWLINE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NEWLINE, i);
+		return this.getToken(FGAParser.NEWLINE, i);
 	}
 	public TYPE(): TerminalNode {
-		return this.getToken(OpenFGAParser.TYPE, 0);
+		return this.getToken(FGAParser.TYPE, 0);
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
 	public extended_identifier(): Extended_identifierContext {
 		return this.getTypedRuleContext(Extended_identifierContext, 0) as Extended_identifierContext;
@@ -2244,10 +2244,10 @@ export class TypeDefContext extends ParserRuleContext {
 		return this.getTypedRuleContext(MultiLineCommentContext, 0) as MultiLineCommentContext;
 	}
 	public EXTEND(): TerminalNode {
-		return this.getToken(OpenFGAParser.EXTEND, 0);
+		return this.getToken(FGAParser.EXTEND, 0);
 	}
 	public RELATIONS(): TerminalNode {
-		return this.getToken(OpenFGAParser.RELATIONS, 0);
+		return this.getToken(FGAParser.RELATIONS, 0);
 	}
 	public relationDeclaration_list(): RelationDeclarationContext[] {
 		return this.getTypedRuleContexts(RelationDeclarationContext) as RelationDeclarationContext[];
@@ -2256,14 +2256,14 @@ export class TypeDefContext extends ParserRuleContext {
 		return this.getTypedRuleContext(RelationDeclarationContext, i) as RelationDeclarationContext;
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_typeDef;
+    	return FGAParser.RULE_typeDef;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterTypeDef) {
 	 		listener.enterTypeDef(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitTypeDef) {
 	 		listener.exitTypeDef(this);
 		}
@@ -2272,30 +2272,30 @@ export class TypeDefContext extends ParserRuleContext {
 
 
 export class RelationDeclarationContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public NEWLINE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NEWLINE);
+	    	return this.getTokens(FGAParser.NEWLINE);
 	}
 	public NEWLINE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NEWLINE, i);
+		return this.getToken(FGAParser.NEWLINE, i);
 	}
 	public DEFINE(): TerminalNode {
-		return this.getToken(OpenFGAParser.DEFINE, 0);
+		return this.getToken(FGAParser.DEFINE, 0);
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
 	public relationName(): RelationNameContext {
 		return this.getTypedRuleContext(RelationNameContext, 0) as RelationNameContext;
 	}
 	public COLON(): TerminalNode {
-		return this.getToken(OpenFGAParser.COLON, 0);
+		return this.getToken(FGAParser.COLON, 0);
 	}
 	public relationDef(): RelationDefContext {
 		return this.getTypedRuleContext(RelationDefContext, 0) as RelationDefContext;
@@ -2304,14 +2304,14 @@ export class RelationDeclarationContext extends ParserRuleContext {
 		return this.getTypedRuleContext(MultiLineCommentContext, 0) as MultiLineCommentContext;
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationDeclaration;
+    	return FGAParser.RULE_relationDeclaration;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationDeclaration) {
 	 		listener.enterRelationDeclaration(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationDeclaration) {
 	 		listener.exitRelationDeclaration(this);
 		}
@@ -2320,7 +2320,7 @@ export class RelationDeclarationContext extends ParserRuleContext {
 
 
 export class RelationNameContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -2328,14 +2328,14 @@ export class RelationNameContext extends ParserRuleContext {
 		return this.getTypedRuleContext(Extended_identifierContext, 0) as Extended_identifierContext;
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationName;
+    	return FGAParser.RULE_relationName;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationName) {
 	 		listener.enterRelationName(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationName) {
 	 		listener.exitRelationName(this);
 		}
@@ -2344,7 +2344,7 @@ export class RelationNameContext extends ParserRuleContext {
 
 
 export class RelationDefContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -2361,14 +2361,14 @@ export class RelationDefContext extends ParserRuleContext {
 		return this.getTypedRuleContext(RelationDefPartialsContext, 0) as RelationDefPartialsContext;
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationDef;
+    	return FGAParser.RULE_relationDef;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationDef) {
 	 		listener.enterRelationDef(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationDef) {
 	 		listener.exitRelationDef(this);
 		}
@@ -2377,7 +2377,7 @@ export class RelationDefContext extends ParserRuleContext {
 
 
 export class RelationDefNoDirectContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -2391,14 +2391,14 @@ export class RelationDefNoDirectContext extends ParserRuleContext {
 		return this.getTypedRuleContext(RelationDefPartialsContext, 0) as RelationDefPartialsContext;
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationDefNoDirect;
+    	return FGAParser.RULE_relationDefNoDirect;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationDefNoDirect) {
 	 		listener.enterRelationDefNoDirect(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationDefNoDirect) {
 	 		listener.exitRelationDefNoDirect(this);
 		}
@@ -2407,21 +2407,21 @@ export class RelationDefNoDirectContext extends ParserRuleContext {
 
 
 export class RelationDefPartialsContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
 	public OR_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.OR);
+	    	return this.getTokens(FGAParser.OR);
 	}
 	public OR(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.OR, i);
+		return this.getToken(FGAParser.OR, i);
 	}
 	public relationDefGrouping_list(): RelationDefGroupingContext[] {
 		return this.getTypedRuleContexts(RelationDefGroupingContext) as RelationDefGroupingContext[];
@@ -2436,23 +2436,23 @@ export class RelationDefPartialsContext extends ParserRuleContext {
 		return this.getTypedRuleContext(RelationRecurseNoDirectContext, i) as RelationRecurseNoDirectContext;
 	}
 	public AND_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.AND);
+	    	return this.getTokens(FGAParser.AND);
 	}
 	public AND(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.AND, i);
+		return this.getToken(FGAParser.AND, i);
 	}
 	public BUT_NOT(): TerminalNode {
-		return this.getToken(OpenFGAParser.BUT_NOT, 0);
+		return this.getToken(FGAParser.BUT_NOT, 0);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationDefPartials;
+    	return FGAParser.RULE_relationDefPartials;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationDefPartials) {
 	 		listener.enterRelationDefPartials(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationDefPartials) {
 	 		listener.exitRelationDefPartials(this);
 		}
@@ -2461,7 +2461,7 @@ export class RelationDefPartialsContext extends ParserRuleContext {
 
 
 export class RelationDefGroupingContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -2469,14 +2469,14 @@ export class RelationDefGroupingContext extends ParserRuleContext {
 		return this.getTypedRuleContext(RelationDefRewriteContext, 0) as RelationDefRewriteContext;
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationDefGrouping;
+    	return FGAParser.RULE_relationDefGrouping;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationDefGrouping) {
 	 		listener.enterRelationDefGrouping(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationDefGrouping) {
 	 		listener.exitRelationDefGrouping(this);
 		}
@@ -2485,15 +2485,15 @@ export class RelationDefGroupingContext extends ParserRuleContext {
 
 
 export class RelationRecurseContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public LPAREN(): TerminalNode {
-		return this.getToken(OpenFGAParser.LPAREN, 0);
+		return this.getToken(FGAParser.LPAREN, 0);
 	}
 	public RPAREN(): TerminalNode {
-		return this.getToken(OpenFGAParser.RPAREN, 0);
+		return this.getToken(FGAParser.RPAREN, 0);
 	}
 	public relationDef(): RelationDefContext {
 		return this.getTypedRuleContext(RelationDefContext, 0) as RelationDefContext;
@@ -2502,20 +2502,20 @@ export class RelationRecurseContext extends ParserRuleContext {
 		return this.getTypedRuleContext(RelationRecurseNoDirectContext, 0) as RelationRecurseNoDirectContext;
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationRecurse;
+    	return FGAParser.RULE_relationRecurse;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationRecurse) {
 	 		listener.enterRelationRecurse(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationRecurse) {
 	 		listener.exitRelationRecurse(this);
 		}
@@ -2524,15 +2524,15 @@ export class RelationRecurseContext extends ParserRuleContext {
 
 
 export class RelationRecurseNoDirectContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public LPAREN(): TerminalNode {
-		return this.getToken(OpenFGAParser.LPAREN, 0);
+		return this.getToken(FGAParser.LPAREN, 0);
 	}
 	public RPAREN(): TerminalNode {
-		return this.getToken(OpenFGAParser.RPAREN, 0);
+		return this.getToken(FGAParser.RPAREN, 0);
 	}
 	public relationDefNoDirect(): RelationDefNoDirectContext {
 		return this.getTypedRuleContext(RelationDefNoDirectContext, 0) as RelationDefNoDirectContext;
@@ -2541,20 +2541,20 @@ export class RelationRecurseNoDirectContext extends ParserRuleContext {
 		return this.getTypedRuleContext(RelationRecurseNoDirectContext, 0) as RelationRecurseNoDirectContext;
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationRecurseNoDirect;
+    	return FGAParser.RULE_relationRecurseNoDirect;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationRecurseNoDirect) {
 	 		listener.enterRelationRecurseNoDirect(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationRecurseNoDirect) {
 	 		listener.exitRelationRecurseNoDirect(this);
 		}
@@ -2563,12 +2563,12 @@ export class RelationRecurseNoDirectContext extends ParserRuleContext {
 
 
 export class RelationDefDirectAssignmentContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public LBRACKET(): TerminalNode {
-		return this.getToken(OpenFGAParser.LBRACKET, 0);
+		return this.getToken(FGAParser.LBRACKET, 0);
 	}
 	public relationDefTypeRestriction_list(): RelationDefTypeRestrictionContext[] {
 		return this.getTypedRuleContexts(RelationDefTypeRestrictionContext) as RelationDefTypeRestrictionContext[];
@@ -2577,29 +2577,29 @@ export class RelationDefDirectAssignmentContext extends ParserRuleContext {
 		return this.getTypedRuleContext(RelationDefTypeRestrictionContext, i) as RelationDefTypeRestrictionContext;
 	}
 	public RPRACKET(): TerminalNode {
-		return this.getToken(OpenFGAParser.RPRACKET, 0);
+		return this.getToken(FGAParser.RPRACKET, 0);
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
 	public COMMA_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.COMMA);
+	    	return this.getTokens(FGAParser.COMMA);
 	}
 	public COMMA(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.COMMA, i);
+		return this.getToken(FGAParser.COMMA, i);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationDefDirectAssignment;
+    	return FGAParser.RULE_relationDefDirectAssignment;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationDefDirectAssignment) {
 	 		listener.enterRelationDefDirectAssignment(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationDefDirectAssignment) {
 	 		listener.exitRelationDefDirectAssignment(this);
 		}
@@ -2610,7 +2610,7 @@ export class RelationDefDirectAssignmentContext extends ParserRuleContext {
 export class RelationDefRewriteContext extends ParserRuleContext {
 	public _rewriteComputedusersetName!: Extended_identifierContext;
 	public _rewriteTuplesetName!: Extended_identifierContext;
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -2621,23 +2621,23 @@ export class RelationDefRewriteContext extends ParserRuleContext {
 		return this.getTypedRuleContext(Extended_identifierContext, i) as Extended_identifierContext;
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
 	public FROM(): TerminalNode {
-		return this.getToken(OpenFGAParser.FROM, 0);
+		return this.getToken(FGAParser.FROM, 0);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationDefRewrite;
+    	return FGAParser.RULE_relationDefRewrite;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationDefRewrite) {
 	 		listener.enterRelationDefRewrite(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationDefRewrite) {
 	 		listener.exitRelationDefRewrite(this);
 		}
@@ -2646,7 +2646,7 @@ export class RelationDefRewriteContext extends ParserRuleContext {
 
 
 export class RelationDefTypeRestrictionContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -2654,32 +2654,32 @@ export class RelationDefTypeRestrictionContext extends ParserRuleContext {
 		return this.getTypedRuleContext(RelationDefTypeRestrictionBaseContext, 0) as RelationDefTypeRestrictionBaseContext;
 	}
 	public NEWLINE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NEWLINE);
+	    	return this.getTokens(FGAParser.NEWLINE);
 	}
 	public NEWLINE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NEWLINE, i);
+		return this.getToken(FGAParser.NEWLINE, i);
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
 	public KEYWORD_WITH(): TerminalNode {
-		return this.getToken(OpenFGAParser.KEYWORD_WITH, 0);
+		return this.getToken(FGAParser.KEYWORD_WITH, 0);
 	}
 	public conditionName(): ConditionNameContext {
 		return this.getTypedRuleContext(ConditionNameContext, 0) as ConditionNameContext;
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationDefTypeRestriction;
+    	return FGAParser.RULE_relationDefTypeRestriction;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationDefTypeRestriction) {
 	 		listener.enterRelationDefTypeRestriction(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationDefTypeRestriction) {
 	 		listener.exitRelationDefTypeRestriction(this);
 		}
@@ -2691,7 +2691,7 @@ export class RelationDefTypeRestrictionBaseContext extends ParserRuleContext {
 	public _relationDefTypeRestrictionType!: Extended_identifierContext;
 	public _relationDefTypeRestrictionWildcard!: Token;
 	public _relationDefTypeRestrictionRelation!: Extended_identifierContext;
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -2702,23 +2702,23 @@ export class RelationDefTypeRestrictionBaseContext extends ParserRuleContext {
 		return this.getTypedRuleContext(Extended_identifierContext, i) as Extended_identifierContext;
 	}
 	public COLON(): TerminalNode {
-		return this.getToken(OpenFGAParser.COLON, 0);
+		return this.getToken(FGAParser.COLON, 0);
 	}
 	public HASH(): TerminalNode {
-		return this.getToken(OpenFGAParser.HASH, 0);
+		return this.getToken(FGAParser.HASH, 0);
 	}
 	public STAR(): TerminalNode {
-		return this.getToken(OpenFGAParser.STAR, 0);
+		return this.getToken(FGAParser.STAR, 0);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_relationDefTypeRestrictionBase;
+    	return FGAParser.RULE_relationDefTypeRestrictionBase;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterRelationDefTypeRestrictionBase) {
 	 		listener.enterRelationDefTypeRestrictionBase(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitRelationDefTypeRestrictionBase) {
 	 		listener.exitRelationDefTypeRestrictionBase(this);
 		}
@@ -2727,7 +2727,7 @@ export class RelationDefTypeRestrictionBaseContext extends ParserRuleContext {
 
 
 export class ConditionsContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -2738,14 +2738,14 @@ export class ConditionsContext extends ParserRuleContext {
 		return this.getTypedRuleContext(ConditionContext, i) as ConditionContext;
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_conditions;
+    	return FGAParser.RULE_conditions;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterConditions) {
 	 		listener.enterConditions(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitConditions) {
 	 		listener.exitConditions(this);
 		}
@@ -2754,30 +2754,30 @@ export class ConditionsContext extends ParserRuleContext {
 
 
 export class ConditionContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public NEWLINE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NEWLINE);
+	    	return this.getTokens(FGAParser.NEWLINE);
 	}
 	public NEWLINE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NEWLINE, i);
+		return this.getToken(FGAParser.NEWLINE, i);
 	}
 	public CONDITION(): TerminalNode {
-		return this.getToken(OpenFGAParser.CONDITION, 0);
+		return this.getToken(FGAParser.CONDITION, 0);
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
 	public conditionName(): ConditionNameContext {
 		return this.getTypedRuleContext(ConditionNameContext, 0) as ConditionNameContext;
 	}
 	public LPAREN(): TerminalNode {
-		return this.getToken(OpenFGAParser.LPAREN, 0);
+		return this.getToken(FGAParser.LPAREN, 0);
 	}
 	public conditionParameter_list(): ConditionParameterContext[] {
 		return this.getTypedRuleContexts(ConditionParameterContext) as ConditionParameterContext[];
@@ -2786,35 +2786,35 @@ export class ConditionContext extends ParserRuleContext {
 		return this.getTypedRuleContext(ConditionParameterContext, i) as ConditionParameterContext;
 	}
 	public RPAREN(): TerminalNode {
-		return this.getToken(OpenFGAParser.RPAREN, 0);
+		return this.getToken(FGAParser.RPAREN, 0);
 	}
 	public LBRACE(): TerminalNode {
-		return this.getToken(OpenFGAParser.LBRACE, 0);
+		return this.getToken(FGAParser.LBRACE, 0);
 	}
 	public conditionExpression(): ConditionExpressionContext {
 		return this.getTypedRuleContext(ConditionExpressionContext, 0) as ConditionExpressionContext;
 	}
 	public RBRACE(): TerminalNode {
-		return this.getToken(OpenFGAParser.RBRACE, 0);
+		return this.getToken(FGAParser.RBRACE, 0);
 	}
 	public multiLineComment(): MultiLineCommentContext {
 		return this.getTypedRuleContext(MultiLineCommentContext, 0) as MultiLineCommentContext;
 	}
 	public COMMA_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.COMMA);
+	    	return this.getTokens(FGAParser.COMMA);
 	}
 	public COMMA(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.COMMA, i);
+		return this.getToken(FGAParser.COMMA, i);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_condition;
+    	return FGAParser.RULE_condition;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterCondition) {
 	 		listener.enterCondition(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitCondition) {
 	 		listener.exitCondition(this);
 		}
@@ -2823,22 +2823,22 @@ export class ConditionContext extends ParserRuleContext {
 
 
 export class ConditionNameContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public IDENTIFIER(): TerminalNode {
-		return this.getToken(OpenFGAParser.IDENTIFIER, 0);
+		return this.getToken(FGAParser.IDENTIFIER, 0);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_conditionName;
+    	return FGAParser.RULE_conditionName;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterConditionName) {
 	 		listener.enterConditionName(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitConditionName) {
 	 		listener.exitConditionName(this);
 		}
@@ -2847,7 +2847,7 @@ export class ConditionNameContext extends ParserRuleContext {
 
 
 export class ConditionParameterContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -2855,29 +2855,29 @@ export class ConditionParameterContext extends ParserRuleContext {
 		return this.getTypedRuleContext(ParameterNameContext, 0) as ParameterNameContext;
 	}
 	public COLON(): TerminalNode {
-		return this.getToken(OpenFGAParser.COLON, 0);
+		return this.getToken(FGAParser.COLON, 0);
 	}
 	public parameterType(): ParameterTypeContext {
 		return this.getTypedRuleContext(ParameterTypeContext, 0) as ParameterTypeContext;
 	}
 	public NEWLINE(): TerminalNode {
-		return this.getToken(OpenFGAParser.NEWLINE, 0);
+		return this.getToken(FGAParser.NEWLINE, 0);
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_conditionParameter;
+    	return FGAParser.RULE_conditionParameter;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterConditionParameter) {
 	 		listener.enterConditionParameter(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitConditionParameter) {
 	 		listener.exitConditionParameter(this);
 		}
@@ -2886,22 +2886,22 @@ export class ConditionParameterContext extends ParserRuleContext {
 
 
 export class ParameterNameContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public IDENTIFIER(): TerminalNode {
-		return this.getToken(OpenFGAParser.IDENTIFIER, 0);
+		return this.getToken(FGAParser.IDENTIFIER, 0);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_parameterName;
+    	return FGAParser.RULE_parameterName;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterParameterName) {
 	 		listener.enterParameterName(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitParameterName) {
 	 		listener.exitParameterName(this);
 		}
@@ -2910,31 +2910,31 @@ export class ParameterNameContext extends ParserRuleContext {
 
 
 export class ParameterTypeContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public CONDITION_PARAM_TYPE(): TerminalNode {
-		return this.getToken(OpenFGAParser.CONDITION_PARAM_TYPE, 0);
+		return this.getToken(FGAParser.CONDITION_PARAM_TYPE, 0);
 	}
 	public CONDITION_PARAM_CONTAINER(): TerminalNode {
-		return this.getToken(OpenFGAParser.CONDITION_PARAM_CONTAINER, 0);
+		return this.getToken(FGAParser.CONDITION_PARAM_CONTAINER, 0);
 	}
 	public LESS(): TerminalNode {
-		return this.getToken(OpenFGAParser.LESS, 0);
+		return this.getToken(FGAParser.LESS, 0);
 	}
 	public GREATER(): TerminalNode {
-		return this.getToken(OpenFGAParser.GREATER, 0);
+		return this.getToken(FGAParser.GREATER, 0);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_parameterType;
+    	return FGAParser.RULE_parameterType;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterParameterType) {
 	 		listener.enterParameterType(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitParameterType) {
 	 		listener.exitParameterType(this);
 		}
@@ -2943,31 +2943,31 @@ export class ParameterTypeContext extends ParserRuleContext {
 
 
 export class MultiLineCommentContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public HASH(): TerminalNode {
-		return this.getToken(OpenFGAParser.HASH, 0);
+		return this.getToken(FGAParser.HASH, 0);
 	}
 	public NEWLINE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NEWLINE);
+	    	return this.getTokens(FGAParser.NEWLINE);
 	}
 	public NEWLINE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NEWLINE, i);
+		return this.getToken(FGAParser.NEWLINE, i);
 	}
 	public multiLineComment(): MultiLineCommentContext {
 		return this.getTypedRuleContext(MultiLineCommentContext, 0) as MultiLineCommentContext;
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_multiLineComment;
+    	return FGAParser.RULE_multiLineComment;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterMultiLineComment) {
 	 		listener.enterMultiLineComment(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitMultiLineComment) {
 	 		listener.exitMultiLineComment(this);
 		}
@@ -2976,40 +2976,40 @@ export class MultiLineCommentContext extends ParserRuleContext {
 
 
 export class IdentifierContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public MODEL(): TerminalNode {
-		return this.getToken(OpenFGAParser.MODEL, 0);
+		return this.getToken(FGAParser.MODEL, 0);
 	}
 	public SCHEMA(): TerminalNode {
-		return this.getToken(OpenFGAParser.SCHEMA, 0);
+		return this.getToken(FGAParser.SCHEMA, 0);
 	}
 	public TYPE(): TerminalNode {
-		return this.getToken(OpenFGAParser.TYPE, 0);
+		return this.getToken(FGAParser.TYPE, 0);
 	}
 	public RELATION(): TerminalNode {
-		return this.getToken(OpenFGAParser.RELATION, 0);
+		return this.getToken(FGAParser.RELATION, 0);
 	}
 	public IDENTIFIER(): TerminalNode {
-		return this.getToken(OpenFGAParser.IDENTIFIER, 0);
+		return this.getToken(FGAParser.IDENTIFIER, 0);
 	}
 	public MODULE(): TerminalNode {
-		return this.getToken(OpenFGAParser.MODULE, 0);
+		return this.getToken(FGAParser.MODULE, 0);
 	}
 	public EXTEND(): TerminalNode {
-		return this.getToken(OpenFGAParser.EXTEND, 0);
+		return this.getToken(FGAParser.EXTEND, 0);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_identifier;
+    	return FGAParser.RULE_identifier;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterIdentifier) {
 	 		listener.enterIdentifier(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitIdentifier) {
 	 		listener.exitIdentifier(this);
 		}
@@ -3018,7 +3018,7 @@ export class IdentifierContext extends ParserRuleContext {
 
 
 export class Extended_identifierContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
@@ -3026,17 +3026,17 @@ export class Extended_identifierContext extends ParserRuleContext {
 		return this.getTypedRuleContext(IdentifierContext, 0) as IdentifierContext;
 	}
 	public EXTENDED_IDENTIFIER(): TerminalNode {
-		return this.getToken(OpenFGAParser.EXTENDED_IDENTIFIER, 0);
+		return this.getToken(FGAParser.EXTENDED_IDENTIFIER, 0);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_extended_identifier;
+    	return FGAParser.RULE_extended_identifier;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterExtended_identifier) {
 	 		listener.enterExtended_identifier(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitExtended_identifier) {
 	 		listener.exitExtended_identifier(this);
 		}
@@ -3045,229 +3045,229 @@ export class Extended_identifierContext extends ParserRuleContext {
 
 
 export class ConditionExpressionContext extends ParserRuleContext {
-	constructor(parser?: OpenFGAParser, parent?: ParserRuleContext, invokingState?: number) {
+	constructor(parser?: FGAParser, parent?: ParserRuleContext, invokingState?: number) {
 		super(parent, invokingState);
     	this.parser = parser;
 	}
 	public IDENTIFIER_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.IDENTIFIER);
+	    	return this.getTokens(FGAParser.IDENTIFIER);
 	}
 	public IDENTIFIER(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.IDENTIFIER, i);
+		return this.getToken(FGAParser.IDENTIFIER, i);
 	}
 	public EQUALS_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.EQUALS);
+	    	return this.getTokens(FGAParser.EQUALS);
 	}
 	public EQUALS(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.EQUALS, i);
+		return this.getToken(FGAParser.EQUALS, i);
 	}
 	public NOT_EQUALS_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NOT_EQUALS);
+	    	return this.getTokens(FGAParser.NOT_EQUALS);
 	}
 	public NOT_EQUALS(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NOT_EQUALS, i);
+		return this.getToken(FGAParser.NOT_EQUALS, i);
 	}
 	public IN_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.IN);
+	    	return this.getTokens(FGAParser.IN);
 	}
 	public IN(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.IN, i);
+		return this.getToken(FGAParser.IN, i);
 	}
 	public LESS_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.LESS);
+	    	return this.getTokens(FGAParser.LESS);
 	}
 	public LESS(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.LESS, i);
+		return this.getToken(FGAParser.LESS, i);
 	}
 	public LESS_EQUALS_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.LESS_EQUALS);
+	    	return this.getTokens(FGAParser.LESS_EQUALS);
 	}
 	public LESS_EQUALS(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.LESS_EQUALS, i);
+		return this.getToken(FGAParser.LESS_EQUALS, i);
 	}
 	public GREATER_EQUALS_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.GREATER_EQUALS);
+	    	return this.getTokens(FGAParser.GREATER_EQUALS);
 	}
 	public GREATER_EQUALS(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.GREATER_EQUALS, i);
+		return this.getToken(FGAParser.GREATER_EQUALS, i);
 	}
 	public GREATER_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.GREATER);
+	    	return this.getTokens(FGAParser.GREATER);
 	}
 	public GREATER(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.GREATER, i);
+		return this.getToken(FGAParser.GREATER, i);
 	}
 	public LOGICAL_AND_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.LOGICAL_AND);
+	    	return this.getTokens(FGAParser.LOGICAL_AND);
 	}
 	public LOGICAL_AND(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.LOGICAL_AND, i);
+		return this.getToken(FGAParser.LOGICAL_AND, i);
 	}
 	public LOGICAL_OR_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.LOGICAL_OR);
+	    	return this.getTokens(FGAParser.LOGICAL_OR);
 	}
 	public LOGICAL_OR(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.LOGICAL_OR, i);
+		return this.getToken(FGAParser.LOGICAL_OR, i);
 	}
 	public LBRACKET_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.LBRACKET);
+	    	return this.getTokens(FGAParser.LBRACKET);
 	}
 	public LBRACKET(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.LBRACKET, i);
+		return this.getToken(FGAParser.LBRACKET, i);
 	}
 	public RPRACKET_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.RPRACKET);
+	    	return this.getTokens(FGAParser.RPRACKET);
 	}
 	public RPRACKET(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.RPRACKET, i);
+		return this.getToken(FGAParser.RPRACKET, i);
 	}
 	public LBRACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.LBRACE);
+	    	return this.getTokens(FGAParser.LBRACE);
 	}
 	public LBRACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.LBRACE, i);
+		return this.getToken(FGAParser.LBRACE, i);
 	}
 	public LPAREN_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.LPAREN);
+	    	return this.getTokens(FGAParser.LPAREN);
 	}
 	public LPAREN(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.LPAREN, i);
+		return this.getToken(FGAParser.LPAREN, i);
 	}
 	public RPAREN_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.RPAREN);
+	    	return this.getTokens(FGAParser.RPAREN);
 	}
 	public RPAREN(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.RPAREN, i);
+		return this.getToken(FGAParser.RPAREN, i);
 	}
 	public DOT_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.DOT);
+	    	return this.getTokens(FGAParser.DOT);
 	}
 	public DOT(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.DOT, i);
+		return this.getToken(FGAParser.DOT, i);
 	}
 	public MINUS_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.MINUS);
+	    	return this.getTokens(FGAParser.MINUS);
 	}
 	public MINUS(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.MINUS, i);
+		return this.getToken(FGAParser.MINUS, i);
 	}
 	public EXCLAM_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.EXCLAM);
+	    	return this.getTokens(FGAParser.EXCLAM);
 	}
 	public EXCLAM(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.EXCLAM, i);
+		return this.getToken(FGAParser.EXCLAM, i);
 	}
 	public QUESTIONMARK_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.QUESTIONMARK);
+	    	return this.getTokens(FGAParser.QUESTIONMARK);
 	}
 	public QUESTIONMARK(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.QUESTIONMARK, i);
+		return this.getToken(FGAParser.QUESTIONMARK, i);
 	}
 	public PLUS_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.PLUS);
+	    	return this.getTokens(FGAParser.PLUS);
 	}
 	public PLUS(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.PLUS, i);
+		return this.getToken(FGAParser.PLUS, i);
 	}
 	public STAR_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.STAR);
+	    	return this.getTokens(FGAParser.STAR);
 	}
 	public STAR(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.STAR, i);
+		return this.getToken(FGAParser.STAR, i);
 	}
 	public SLASH_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.SLASH);
+	    	return this.getTokens(FGAParser.SLASH);
 	}
 	public SLASH(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.SLASH, i);
+		return this.getToken(FGAParser.SLASH, i);
 	}
 	public PERCENT_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.PERCENT);
+	    	return this.getTokens(FGAParser.PERCENT);
 	}
 	public PERCENT(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.PERCENT, i);
+		return this.getToken(FGAParser.PERCENT, i);
 	}
 	public CEL_TRUE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.CEL_TRUE);
+	    	return this.getTokens(FGAParser.CEL_TRUE);
 	}
 	public CEL_TRUE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.CEL_TRUE, i);
+		return this.getToken(FGAParser.CEL_TRUE, i);
 	}
 	public CEL_FALSE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.CEL_FALSE);
+	    	return this.getTokens(FGAParser.CEL_FALSE);
 	}
 	public CEL_FALSE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.CEL_FALSE, i);
+		return this.getToken(FGAParser.CEL_FALSE, i);
 	}
 	public NUL_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NUL);
+	    	return this.getTokens(FGAParser.NUL);
 	}
 	public NUL(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NUL, i);
+		return this.getToken(FGAParser.NUL, i);
 	}
 	public WHITESPACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.WHITESPACE);
+	    	return this.getTokens(FGAParser.WHITESPACE);
 	}
 	public WHITESPACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.WHITESPACE, i);
+		return this.getToken(FGAParser.WHITESPACE, i);
 	}
 	public CEL_COMMENT_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.CEL_COMMENT);
+	    	return this.getTokens(FGAParser.CEL_COMMENT);
 	}
 	public CEL_COMMENT(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.CEL_COMMENT, i);
+		return this.getToken(FGAParser.CEL_COMMENT, i);
 	}
 	public NUM_FLOAT_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NUM_FLOAT);
+	    	return this.getTokens(FGAParser.NUM_FLOAT);
 	}
 	public NUM_FLOAT(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NUM_FLOAT, i);
+		return this.getToken(FGAParser.NUM_FLOAT, i);
 	}
 	public NUM_INT_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NUM_INT);
+	    	return this.getTokens(FGAParser.NUM_INT);
 	}
 	public NUM_INT(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NUM_INT, i);
+		return this.getToken(FGAParser.NUM_INT, i);
 	}
 	public NUM_UINT_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NUM_UINT);
+	    	return this.getTokens(FGAParser.NUM_UINT);
 	}
 	public NUM_UINT(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NUM_UINT, i);
+		return this.getToken(FGAParser.NUM_UINT, i);
 	}
 	public STRING_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.STRING);
+	    	return this.getTokens(FGAParser.STRING);
 	}
 	public STRING(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.STRING, i);
+		return this.getToken(FGAParser.STRING, i);
 	}
 	public BYTES_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.BYTES);
+	    	return this.getTokens(FGAParser.BYTES);
 	}
 	public BYTES(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.BYTES, i);
+		return this.getToken(FGAParser.BYTES, i);
 	}
 	public NEWLINE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.NEWLINE);
+	    	return this.getTokens(FGAParser.NEWLINE);
 	}
 	public NEWLINE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.NEWLINE, i);
+		return this.getToken(FGAParser.NEWLINE, i);
 	}
 	public RBRACE_list(): TerminalNode[] {
-	    	return this.getTokens(OpenFGAParser.RBRACE);
+	    	return this.getTokens(FGAParser.RBRACE);
 	}
 	public RBRACE(i: number): TerminalNode {
-		return this.getToken(OpenFGAParser.RBRACE, i);
+		return this.getToken(FGAParser.RBRACE, i);
 	}
     public get ruleIndex(): number {
-    	return OpenFGAParser.RULE_conditionExpression;
+    	return FGAParser.RULE_conditionExpression;
 	}
-	public enterRule(listener: OpenFGAParserListener): void {
+	public enterRule(listener: FGAParserListener): void {
 	    if(listener.enterConditionExpression) {
 	 		listener.enterConditionExpression(this);
 		}
 	}
-	public exitRule(listener: OpenFGAParserListener): void {
+	public exitRule(listener: FGAParserListener): void {
 	    if(listener.exitConditionExpression) {
 	 		listener.exitConditionExpression(this);
 		}

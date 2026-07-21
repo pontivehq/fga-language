@@ -1,11 +1,11 @@
-package dev.openfga.language;
+package dev.fga.language;
 
 import static java.util.Collections.unmodifiableList;
 
-import dev.openfga.language.errors.ErrorProperties;
-import dev.openfga.language.errors.Metadata;
-import dev.openfga.language.errors.StartEnd;
-import dev.openfga.language.errors.SyntaxError;
+import dev.fga.language.errors.ErrorProperties;
+import dev.fga.language.errors.Metadata;
+import dev.fga.language.errors.StartEnd;
+import dev.fga.language.errors.SyntaxError;
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.List;
@@ -13,7 +13,7 @@ import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.atn.ATNConfigSet;
 import org.antlr.v4.runtime.dfa.DFA;
 
-public class OpenFgaDslErrorListener implements ANTLRErrorListener {
+public class FGADslErrorListener implements ANTLRErrorListener {
 
     private final List<SyntaxError> errors = new ArrayList<>();
 

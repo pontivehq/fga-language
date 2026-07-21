@@ -4,9 +4,9 @@ publishing {
             from components.java
 
             pom {
-                name = 'openfga-language'
-                description = 'OpenFGA Language package: transformers, validators and more'
-                url = 'https://openfga.dev'
+                name = 'fga-language'
+                description = 'FGA Language package: transformers, validators and more'
+                url = 'https://fga.dev'
                 licenses {
                     license {
                         name = 'Apache-2.0'
@@ -15,14 +15,14 @@ publishing {
                 }
                 developers {
                     developer {
-                        name = 'OpenFGA'
-                        url = 'https://openfga.dev'
+                        name = 'FGA'
+                        url = 'https://fga.dev'
                     }
                 }
                 scm {
                     url = 'https://github.com/revotech-group/fga-language'
-                    connection = 'scm:git:git@github.com:openfga/language.git'
-                    developerConnection = 'scm:git:git@github.com:openfga/language.git'
+                    connection = 'scm:git:git@github.com:fga/language.git'
+                    developerConnection = 'scm:git:git@github.com:fga/language.git'
                 }
             }
         }

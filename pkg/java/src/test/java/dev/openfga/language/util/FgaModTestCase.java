@@ -1,8 +1,8 @@
-package dev.openfga.language.util;
+package dev.fga.language.util;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import dev.openfga.language.errors.ModFileValidationSingleError;
+import dev.fga.language.errors.ModFileValidationSingleError;
 import java.util.ArrayList;
 import java.util.List;
 

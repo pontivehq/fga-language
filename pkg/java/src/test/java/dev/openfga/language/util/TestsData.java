@@ -1,4 +1,4 @@
-package dev.openfga.language.util;
+package dev.fga.language.util;
 
 import static java.util.Collections.unmodifiableList;
 

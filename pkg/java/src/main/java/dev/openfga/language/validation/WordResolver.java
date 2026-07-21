@@ -1,4 +1,4 @@
-package dev.openfga.language.validation;
+package dev.fga.language.validation;
 
 interface WordResolver {
     int resolve(int wordIndex, String rawLine, String symbol);

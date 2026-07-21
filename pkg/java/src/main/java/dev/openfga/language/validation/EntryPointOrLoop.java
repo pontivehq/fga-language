@@ -1,14 +1,14 @@
-package dev.openfga.language.validation;
+package dev.fga.language.validation;
 
-import static dev.openfga.language.Utils.getNullSafe;
-import static dev.openfga.language.Utils.getNullSafeList;
-import static dev.openfga.language.validation.Dsl.getTypeRestrictions;
+import static dev.fga.language.Utils.getNullSafe;
+import static dev.fga.language.Utils.getNullSafeList;
+import static dev.fga.language.validation.Dsl.getTypeRestrictions;
 
-import dev.openfga.language.Utils;
-import dev.openfga.sdk.api.model.Metadata;
-import dev.openfga.sdk.api.model.RelationMetadata;
-import dev.openfga.sdk.api.model.TypeDefinition;
-import dev.openfga.sdk.api.model.Userset;
+import dev.fga.language.Utils;
+import dev.fga.sdk.api.model.Metadata;
+import dev.fga.sdk.api.model.RelationMetadata;
+import dev.fga.sdk.api.model.TypeDefinition;
+import dev.fga.sdk.api.model.Userset;
 import java.util.HashMap;
 import java.util.Map;
 

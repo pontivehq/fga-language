@@ -1,5 +1,5 @@
-// Generated from /app/OpenFGAParser.g4 by ANTLR 4.13.1
-package dev.openfga.language.antlr;
+// Generated from /app/FGAParser.g4 by ANTLR 4.13.1
+package dev.fga.language.antlr;
 import org.antlr.v4.runtime.atn.*;
 import org.antlr.v4.runtime.dfa.DFA;
 import org.antlr.v4.runtime.*;
@@ -10,7 +10,7 @@ import java.util.Iterator;
 import java.util.ArrayList;
 
 @SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast", "CheckReturnValue"})
-public class OpenFGAParser extends Parser {
+public class FGAParser extends Parser {
 	static { RuntimeMetaData.checkVersion("4.13.1", RuntimeMetaData.VERSION); }
 
 	protected static final DFA[] _decisionToDFA;
@@ -109,7 +109,7 @@ public class OpenFGAParser extends Parser {
 	}
 
 	@Override
-	public String getGrammarFileName() { return "OpenFGAParser.g4"; }
+	public String getGrammarFileName() { return "FGAParser.g4"; }
 
 	@Override
 	public String[] getRuleNames() { return ruleNames; }
@@ -120,7 +120,7 @@ public class OpenFGAParser extends Parser {
 	@Override
 	public ATN getATN() { return _ATN; }
 
-	public OpenFGAParser(TokenStream input) {
+	public FGAParser(TokenStream input) {
 		super(input);
 		_interp = new ParserATNSimulator(this,_ATN,_decisionToDFA,_sharedContextCache);
 	}
@@ -133,17 +133,17 @@ public class OpenFGAParser extends Parser {
 		public ConditionsContext conditions() {
 			return getRuleContext(ConditionsContext.class,0);
 		}
-		public TerminalNode EOF() { return getToken(OpenFGAParser.EOF, 0); }
+		public TerminalNode EOF() { return getToken(FGAParser.EOF, 0); }
 		public ModelHeaderContext modelHeader() {
 			return getRuleContext(ModelHeaderContext.class,0);
 		}
 		public ModuleHeaderContext moduleHeader() {
 			return getRuleContext(ModuleHeaderContext.class,0);
 		}
-		public TerminalNode WHITESPACE() { return getToken(OpenFGAParser.WHITESPACE, 0); }
-		public List<TerminalNode> NEWLINE() { return getTokens(OpenFGAParser.NEWLINE); }
+		public TerminalNode WHITESPACE() { return getToken(FGAParser.WHITESPACE, 0); }
+		public List<TerminalNode> NEWLINE() { return getTokens(FGAParser.NEWLINE); }
 		public TerminalNode NEWLINE(int i) {
-			return getToken(OpenFGAParser.NEWLINE, i);
+			return getToken(FGAParser.NEWLINE, i);
 		}
 		public MainContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -151,11 +151,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_main; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterMain(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterMain(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitMain(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitMain(this);
 		}
 	}
 
@@ -254,17 +254,17 @@ public class OpenFGAParser extends Parser {
 	@SuppressWarnings("CheckReturnValue")
 	public static class ModelHeaderContext extends ParserRuleContext {
 		public Token schemaVersion;
-		public TerminalNode MODEL() { return getToken(OpenFGAParser.MODEL, 0); }
-		public List<TerminalNode> NEWLINE() { return getTokens(OpenFGAParser.NEWLINE); }
+		public TerminalNode MODEL() { return getToken(FGAParser.MODEL, 0); }
+		public List<TerminalNode> NEWLINE() { return getTokens(FGAParser.NEWLINE); }
 		public TerminalNode NEWLINE(int i) {
-			return getToken(OpenFGAParser.NEWLINE, i);
+			return getToken(FGAParser.NEWLINE, i);
 		}
-		public TerminalNode SCHEMA() { return getToken(OpenFGAParser.SCHEMA, 0); }
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public TerminalNode SCHEMA() { return getToken(FGAParser.SCHEMA, 0); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
-		public TerminalNode SCHEMA_VERSION() { return getToken(OpenFGAParser.SCHEMA_VERSION, 0); }
+		public TerminalNode SCHEMA_VERSION() { return getToken(FGAParser.SCHEMA_VERSION, 0); }
 		public MultiLineCommentContext multiLineComment() {
 			return getRuleContext(MultiLineCommentContext.class,0);
 		}
@@ -274,11 +274,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_modelHeader; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterModelHeader(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterModelHeader(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitModelHeader(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitModelHeader(this);
 		}
 	}
 
@@ -337,10 +337,10 @@ public class OpenFGAParser extends Parser {
 	@SuppressWarnings("CheckReturnValue")
 	public static class ModuleHeaderContext extends ParserRuleContext {
 		public IdentifierContext moduleName;
-		public TerminalNode MODULE() { return getToken(OpenFGAParser.MODULE, 0); }
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public TerminalNode MODULE() { return getToken(FGAParser.MODULE, 0); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
 		public IdentifierContext identifier() {
 			return getRuleContext(IdentifierContext.class,0);
@@ -348,18 +348,18 @@ public class OpenFGAParser extends Parser {
 		public MultiLineCommentContext multiLineComment() {
 			return getRuleContext(MultiLineCommentContext.class,0);
 		}
-		public TerminalNode NEWLINE() { return getToken(OpenFGAParser.NEWLINE, 0); }
+		public TerminalNode NEWLINE() { return getToken(FGAParser.NEWLINE, 0); }
 		public ModuleHeaderContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_moduleHeader; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterModuleHeader(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterModuleHeader(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitModuleHeader(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitModuleHeader(this);
 		}
 	}
 
@@ -425,11 +425,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_typeDefs; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterTypeDefs(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterTypeDefs(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitTypeDefs(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitTypeDefs(this);
 		}
 	}
 
@@ -472,14 +472,14 @@ public class OpenFGAParser extends Parser {
 	@SuppressWarnings("CheckReturnValue")
 	public static class TypeDefContext extends ParserRuleContext {
 		public Extended_identifierContext typeName;
-		public List<TerminalNode> NEWLINE() { return getTokens(OpenFGAParser.NEWLINE); }
+		public List<TerminalNode> NEWLINE() { return getTokens(FGAParser.NEWLINE); }
 		public TerminalNode NEWLINE(int i) {
-			return getToken(OpenFGAParser.NEWLINE, i);
+			return getToken(FGAParser.NEWLINE, i);
 		}
-		public TerminalNode TYPE() { return getToken(OpenFGAParser.TYPE, 0); }
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public TerminalNode TYPE() { return getToken(FGAParser.TYPE, 0); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
 		public Extended_identifierContext extended_identifier() {
 			return getRuleContext(Extended_identifierContext.class,0);
@@ -487,8 +487,8 @@ public class OpenFGAParser extends Parser {
 		public MultiLineCommentContext multiLineComment() {
 			return getRuleContext(MultiLineCommentContext.class,0);
 		}
-		public TerminalNode EXTEND() { return getToken(OpenFGAParser.EXTEND, 0); }
-		public TerminalNode RELATIONS() { return getToken(OpenFGAParser.RELATIONS, 0); }
+		public TerminalNode EXTEND() { return getToken(FGAParser.EXTEND, 0); }
+		public TerminalNode RELATIONS() { return getToken(FGAParser.RELATIONS, 0); }
 		public List<RelationDeclarationContext> relationDeclaration() {
 			return getRuleContexts(RelationDeclarationContext.class);
 		}
@@ -501,11 +501,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_typeDef; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterTypeDef(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterTypeDef(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitTypeDef(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitTypeDef(this);
 		}
 	}
 
@@ -596,19 +596,19 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class RelationDeclarationContext extends ParserRuleContext {
-		public List<TerminalNode> NEWLINE() { return getTokens(OpenFGAParser.NEWLINE); }
+		public List<TerminalNode> NEWLINE() { return getTokens(FGAParser.NEWLINE); }
 		public TerminalNode NEWLINE(int i) {
-			return getToken(OpenFGAParser.NEWLINE, i);
+			return getToken(FGAParser.NEWLINE, i);
 		}
-		public TerminalNode DEFINE() { return getToken(OpenFGAParser.DEFINE, 0); }
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public TerminalNode DEFINE() { return getToken(FGAParser.DEFINE, 0); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
 		public RelationNameContext relationName() {
 			return getRuleContext(RelationNameContext.class,0);
 		}
-		public TerminalNode COLON() { return getToken(OpenFGAParser.COLON, 0); }
+		public TerminalNode COLON() { return getToken(FGAParser.COLON, 0); }
 		public RelationDefContext relationDef() {
 			return getRuleContext(RelationDefContext.class,0);
 		}
@@ -621,11 +621,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_relationDeclaration; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationDeclaration(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationDeclaration(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationDeclaration(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationDeclaration(this);
 		}
 	}
 
@@ -706,11 +706,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_relationName; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationName(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationName(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationName(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationName(this);
 		}
 	}
 
@@ -755,11 +755,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_relationDef; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationDef(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationDef(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationDef(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationDef(this);
 		}
 	}
 
@@ -840,11 +840,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_relationDefNoDirect; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationDefNoDirect(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationDefNoDirect(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationDefNoDirect(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationDefNoDirect(this);
 		}
 	}
 
@@ -904,13 +904,13 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class RelationDefPartialsContext extends ParserRuleContext {
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
-		public List<TerminalNode> OR() { return getTokens(OpenFGAParser.OR); }
+		public List<TerminalNode> OR() { return getTokens(FGAParser.OR); }
 		public TerminalNode OR(int i) {
-			return getToken(OpenFGAParser.OR, i);
+			return getToken(FGAParser.OR, i);
 		}
 		public List<RelationDefGroupingContext> relationDefGrouping() {
 			return getRuleContexts(RelationDefGroupingContext.class);
@@ -924,22 +924,22 @@ public class OpenFGAParser extends Parser {
 		public RelationRecurseNoDirectContext relationRecurseNoDirect(int i) {
 			return getRuleContext(RelationRecurseNoDirectContext.class,i);
 		}
-		public List<TerminalNode> AND() { return getTokens(OpenFGAParser.AND); }
+		public List<TerminalNode> AND() { return getTokens(FGAParser.AND); }
 		public TerminalNode AND(int i) {
-			return getToken(OpenFGAParser.AND, i);
+			return getToken(FGAParser.AND, i);
 		}
-		public TerminalNode BUT_NOT() { return getToken(OpenFGAParser.BUT_NOT, 0); }
+		public TerminalNode BUT_NOT() { return getToken(FGAParser.BUT_NOT, 0); }
 		public RelationDefPartialsContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_relationDefPartials; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationDefPartials(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationDefPartials(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationDefPartials(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationDefPartials(this);
 		}
 	}
 
@@ -1121,11 +1121,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_relationDefGrouping; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationDefGrouping(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationDefGrouping(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationDefGrouping(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationDefGrouping(this);
 		}
 	}
 
@@ -1152,17 +1152,17 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class RelationRecurseContext extends ParserRuleContext {
-		public TerminalNode LPAREN() { return getToken(OpenFGAParser.LPAREN, 0); }
-		public TerminalNode RPAREN() { return getToken(OpenFGAParser.RPAREN, 0); }
+		public TerminalNode LPAREN() { return getToken(FGAParser.LPAREN, 0); }
+		public TerminalNode RPAREN() { return getToken(FGAParser.RPAREN, 0); }
 		public RelationDefContext relationDef() {
 			return getRuleContext(RelationDefContext.class,0);
 		}
 		public RelationRecurseNoDirectContext relationRecurseNoDirect() {
 			return getRuleContext(RelationRecurseNoDirectContext.class,0);
 		}
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
 		public RelationRecurseContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -1170,11 +1170,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_relationRecurse; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationRecurse(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationRecurse(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationRecurse(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationRecurse(this);
 		}
 	}
 
@@ -1248,17 +1248,17 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class RelationRecurseNoDirectContext extends ParserRuleContext {
-		public TerminalNode LPAREN() { return getToken(OpenFGAParser.LPAREN, 0); }
-		public TerminalNode RPAREN() { return getToken(OpenFGAParser.RPAREN, 0); }
+		public TerminalNode LPAREN() { return getToken(FGAParser.LPAREN, 0); }
+		public TerminalNode RPAREN() { return getToken(FGAParser.RPAREN, 0); }
 		public RelationDefNoDirectContext relationDefNoDirect() {
 			return getRuleContext(RelationDefNoDirectContext.class,0);
 		}
 		public RelationRecurseNoDirectContext relationRecurseNoDirect() {
 			return getRuleContext(RelationRecurseNoDirectContext.class,0);
 		}
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
 		public RelationRecurseNoDirectContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -1266,11 +1266,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_relationRecurseNoDirect; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationRecurseNoDirect(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationRecurseNoDirect(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationRecurseNoDirect(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationRecurseNoDirect(this);
 		}
 	}
 
@@ -1344,21 +1344,21 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class RelationDefDirectAssignmentContext extends ParserRuleContext {
-		public TerminalNode LBRACKET() { return getToken(OpenFGAParser.LBRACKET, 0); }
+		public TerminalNode LBRACKET() { return getToken(FGAParser.LBRACKET, 0); }
 		public List<RelationDefTypeRestrictionContext> relationDefTypeRestriction() {
 			return getRuleContexts(RelationDefTypeRestrictionContext.class);
 		}
 		public RelationDefTypeRestrictionContext relationDefTypeRestriction(int i) {
 			return getRuleContext(RelationDefTypeRestrictionContext.class,i);
 		}
-		public TerminalNode RPRACKET() { return getToken(OpenFGAParser.RPRACKET, 0); }
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public TerminalNode RPRACKET() { return getToken(FGAParser.RPRACKET, 0); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
-		public List<TerminalNode> COMMA() { return getTokens(OpenFGAParser.COMMA); }
+		public List<TerminalNode> COMMA() { return getTokens(FGAParser.COMMA); }
 		public TerminalNode COMMA(int i) {
-			return getToken(OpenFGAParser.COMMA, i);
+			return getToken(FGAParser.COMMA, i);
 		}
 		public RelationDefDirectAssignmentContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -1366,11 +1366,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_relationDefDirectAssignment; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationDefDirectAssignment(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationDefDirectAssignment(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationDefDirectAssignment(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationDefDirectAssignment(this);
 		}
 	}
 
@@ -1466,22 +1466,22 @@ public class OpenFGAParser extends Parser {
 		public Extended_identifierContext extended_identifier(int i) {
 			return getRuleContext(Extended_identifierContext.class,i);
 		}
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
-		public TerminalNode FROM() { return getToken(OpenFGAParser.FROM, 0); }
+		public TerminalNode FROM() { return getToken(FGAParser.FROM, 0); }
 		public RelationDefRewriteContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_relationDefRewrite; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationDefRewrite(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationDefRewrite(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationDefRewrite(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationDefRewrite(this);
 		}
 	}
 
@@ -1527,15 +1527,15 @@ public class OpenFGAParser extends Parser {
 		public RelationDefTypeRestrictionBaseContext relationDefTypeRestrictionBase() {
 			return getRuleContext(RelationDefTypeRestrictionBaseContext.class,0);
 		}
-		public List<TerminalNode> NEWLINE() { return getTokens(OpenFGAParser.NEWLINE); }
+		public List<TerminalNode> NEWLINE() { return getTokens(FGAParser.NEWLINE); }
 		public TerminalNode NEWLINE(int i) {
-			return getToken(OpenFGAParser.NEWLINE, i);
+			return getToken(FGAParser.NEWLINE, i);
 		}
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
-		public TerminalNode KEYWORD_WITH() { return getToken(OpenFGAParser.KEYWORD_WITH, 0); }
+		public TerminalNode KEYWORD_WITH() { return getToken(FGAParser.KEYWORD_WITH, 0); }
 		public ConditionNameContext conditionName() {
 			return getRuleContext(ConditionNameContext.class,0);
 		}
@@ -1545,11 +1545,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_relationDefTypeRestriction; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationDefTypeRestriction(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationDefTypeRestriction(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationDefTypeRestriction(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationDefTypeRestriction(this);
 		}
 	}
 
@@ -1630,20 +1630,20 @@ public class OpenFGAParser extends Parser {
 		public Extended_identifierContext extended_identifier(int i) {
 			return getRuleContext(Extended_identifierContext.class,i);
 		}
-		public TerminalNode COLON() { return getToken(OpenFGAParser.COLON, 0); }
-		public TerminalNode HASH() { return getToken(OpenFGAParser.HASH, 0); }
-		public TerminalNode STAR() { return getToken(OpenFGAParser.STAR, 0); }
+		public TerminalNode COLON() { return getToken(FGAParser.COLON, 0); }
+		public TerminalNode HASH() { return getToken(FGAParser.HASH, 0); }
+		public TerminalNode STAR() { return getToken(FGAParser.STAR, 0); }
 		public RelationDefTypeRestrictionBaseContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_relationDefTypeRestrictionBase; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterRelationDefTypeRestrictionBase(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterRelationDefTypeRestrictionBase(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitRelationDefTypeRestrictionBase(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitRelationDefTypeRestrictionBase(this);
 		}
 	}
 
@@ -1713,11 +1713,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_conditions; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterConditions(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterConditions(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitConditions(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitConditions(this);
 		}
 	}
 
@@ -1759,37 +1759,37 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class ConditionContext extends ParserRuleContext {
-		public List<TerminalNode> NEWLINE() { return getTokens(OpenFGAParser.NEWLINE); }
+		public List<TerminalNode> NEWLINE() { return getTokens(FGAParser.NEWLINE); }
 		public TerminalNode NEWLINE(int i) {
-			return getToken(OpenFGAParser.NEWLINE, i);
+			return getToken(FGAParser.NEWLINE, i);
 		}
-		public TerminalNode CONDITION() { return getToken(OpenFGAParser.CONDITION, 0); }
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public TerminalNode CONDITION() { return getToken(FGAParser.CONDITION, 0); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
 		public ConditionNameContext conditionName() {
 			return getRuleContext(ConditionNameContext.class,0);
 		}
-		public TerminalNode LPAREN() { return getToken(OpenFGAParser.LPAREN, 0); }
+		public TerminalNode LPAREN() { return getToken(FGAParser.LPAREN, 0); }
 		public List<ConditionParameterContext> conditionParameter() {
 			return getRuleContexts(ConditionParameterContext.class);
 		}
 		public ConditionParameterContext conditionParameter(int i) {
 			return getRuleContext(ConditionParameterContext.class,i);
 		}
-		public TerminalNode RPAREN() { return getToken(OpenFGAParser.RPAREN, 0); }
-		public TerminalNode LBRACE() { return getToken(OpenFGAParser.LBRACE, 0); }
+		public TerminalNode RPAREN() { return getToken(FGAParser.RPAREN, 0); }
+		public TerminalNode LBRACE() { return getToken(FGAParser.LBRACE, 0); }
 		public ConditionExpressionContext conditionExpression() {
 			return getRuleContext(ConditionExpressionContext.class,0);
 		}
-		public TerminalNode RBRACE() { return getToken(OpenFGAParser.RBRACE, 0); }
+		public TerminalNode RBRACE() { return getToken(FGAParser.RBRACE, 0); }
 		public MultiLineCommentContext multiLineComment() {
 			return getRuleContext(MultiLineCommentContext.class,0);
 		}
-		public List<TerminalNode> COMMA() { return getTokens(OpenFGAParser.COMMA); }
+		public List<TerminalNode> COMMA() { return getTokens(FGAParser.COMMA); }
 		public TerminalNode COMMA(int i) {
-			return getToken(OpenFGAParser.COMMA, i);
+			return getToken(FGAParser.COMMA, i);
 		}
 		public ConditionContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -1797,11 +1797,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_condition; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterCondition(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterCondition(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitCondition(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitCondition(this);
 		}
 	}
 
@@ -1975,18 +1975,18 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class ConditionNameContext extends ParserRuleContext {
-		public TerminalNode IDENTIFIER() { return getToken(OpenFGAParser.IDENTIFIER, 0); }
+		public TerminalNode IDENTIFIER() { return getToken(FGAParser.IDENTIFIER, 0); }
 		public ConditionNameContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_conditionName; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterConditionName(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterConditionName(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitConditionName(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitConditionName(this);
 		}
 	}
 
@@ -2016,14 +2016,14 @@ public class OpenFGAParser extends Parser {
 		public ParameterNameContext parameterName() {
 			return getRuleContext(ParameterNameContext.class,0);
 		}
-		public TerminalNode COLON() { return getToken(OpenFGAParser.COLON, 0); }
+		public TerminalNode COLON() { return getToken(FGAParser.COLON, 0); }
 		public ParameterTypeContext parameterType() {
 			return getRuleContext(ParameterTypeContext.class,0);
 		}
-		public TerminalNode NEWLINE() { return getToken(OpenFGAParser.NEWLINE, 0); }
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public TerminalNode NEWLINE() { return getToken(FGAParser.NEWLINE, 0); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
 		public ConditionParameterContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -2031,11 +2031,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_conditionParameter; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterConditionParameter(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterConditionParameter(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitConditionParameter(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitConditionParameter(this);
 		}
 	}
 
@@ -2097,18 +2097,18 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class ParameterNameContext extends ParserRuleContext {
-		public TerminalNode IDENTIFIER() { return getToken(OpenFGAParser.IDENTIFIER, 0); }
+		public TerminalNode IDENTIFIER() { return getToken(FGAParser.IDENTIFIER, 0); }
 		public ParameterNameContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_parameterName; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterParameterName(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterParameterName(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitParameterName(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitParameterName(this);
 		}
 	}
 
@@ -2135,21 +2135,21 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class ParameterTypeContext extends ParserRuleContext {
-		public TerminalNode CONDITION_PARAM_TYPE() { return getToken(OpenFGAParser.CONDITION_PARAM_TYPE, 0); }
-		public TerminalNode CONDITION_PARAM_CONTAINER() { return getToken(OpenFGAParser.CONDITION_PARAM_CONTAINER, 0); }
-		public TerminalNode LESS() { return getToken(OpenFGAParser.LESS, 0); }
-		public TerminalNode GREATER() { return getToken(OpenFGAParser.GREATER, 0); }
+		public TerminalNode CONDITION_PARAM_TYPE() { return getToken(FGAParser.CONDITION_PARAM_TYPE, 0); }
+		public TerminalNode CONDITION_PARAM_CONTAINER() { return getToken(FGAParser.CONDITION_PARAM_CONTAINER, 0); }
+		public TerminalNode LESS() { return getToken(FGAParser.LESS, 0); }
+		public TerminalNode GREATER() { return getToken(FGAParser.GREATER, 0); }
 		public ParameterTypeContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_parameterType; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterParameterType(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterParameterType(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitParameterType(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitParameterType(this);
 		}
 	}
 
@@ -2199,10 +2199,10 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class MultiLineCommentContext extends ParserRuleContext {
-		public TerminalNode HASH() { return getToken(OpenFGAParser.HASH, 0); }
-		public List<TerminalNode> NEWLINE() { return getTokens(OpenFGAParser.NEWLINE); }
+		public TerminalNode HASH() { return getToken(FGAParser.HASH, 0); }
+		public List<TerminalNode> NEWLINE() { return getTokens(FGAParser.NEWLINE); }
 		public TerminalNode NEWLINE(int i) {
-			return getToken(OpenFGAParser.NEWLINE, i);
+			return getToken(FGAParser.NEWLINE, i);
 		}
 		public MultiLineCommentContext multiLineComment() {
 			return getRuleContext(MultiLineCommentContext.class,0);
@@ -2213,11 +2213,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_multiLineComment; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterMultiLineComment(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterMultiLineComment(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitMultiLineComment(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitMultiLineComment(this);
 		}
 	}
 
@@ -2279,24 +2279,24 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class IdentifierContext extends ParserRuleContext {
-		public TerminalNode MODEL() { return getToken(OpenFGAParser.MODEL, 0); }
-		public TerminalNode SCHEMA() { return getToken(OpenFGAParser.SCHEMA, 0); }
-		public TerminalNode TYPE() { return getToken(OpenFGAParser.TYPE, 0); }
-		public TerminalNode RELATION() { return getToken(OpenFGAParser.RELATION, 0); }
-		public TerminalNode IDENTIFIER() { return getToken(OpenFGAParser.IDENTIFIER, 0); }
-		public TerminalNode MODULE() { return getToken(OpenFGAParser.MODULE, 0); }
-		public TerminalNode EXTEND() { return getToken(OpenFGAParser.EXTEND, 0); }
+		public TerminalNode MODEL() { return getToken(FGAParser.MODEL, 0); }
+		public TerminalNode SCHEMA() { return getToken(FGAParser.SCHEMA, 0); }
+		public TerminalNode TYPE() { return getToken(FGAParser.TYPE, 0); }
+		public TerminalNode RELATION() { return getToken(FGAParser.RELATION, 0); }
+		public TerminalNode IDENTIFIER() { return getToken(FGAParser.IDENTIFIER, 0); }
+		public TerminalNode MODULE() { return getToken(FGAParser.MODULE, 0); }
+		public TerminalNode EXTEND() { return getToken(FGAParser.EXTEND, 0); }
 		public IdentifierContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_identifier; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterIdentifier(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterIdentifier(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitIdentifier(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitIdentifier(this);
 		}
 	}
 
@@ -2335,18 +2335,18 @@ public class OpenFGAParser extends Parser {
 		public IdentifierContext identifier() {
 			return getRuleContext(IdentifierContext.class,0);
 		}
-		public TerminalNode EXTENDED_IDENTIFIER() { return getToken(OpenFGAParser.EXTENDED_IDENTIFIER, 0); }
+		public TerminalNode EXTENDED_IDENTIFIER() { return getToken(FGAParser.EXTENDED_IDENTIFIER, 0); }
 		public Extended_identifierContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_extended_identifier; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterExtended_identifier(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterExtended_identifier(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitExtended_identifier(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitExtended_identifier(this);
 		}
 	}
 
@@ -2394,145 +2394,145 @@ public class OpenFGAParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class ConditionExpressionContext extends ParserRuleContext {
-		public List<TerminalNode> IDENTIFIER() { return getTokens(OpenFGAParser.IDENTIFIER); }
+		public List<TerminalNode> IDENTIFIER() { return getTokens(FGAParser.IDENTIFIER); }
 		public TerminalNode IDENTIFIER(int i) {
-			return getToken(OpenFGAParser.IDENTIFIER, i);
+			return getToken(FGAParser.IDENTIFIER, i);
 		}
-		public List<TerminalNode> EQUALS() { return getTokens(OpenFGAParser.EQUALS); }
+		public List<TerminalNode> EQUALS() { return getTokens(FGAParser.EQUALS); }
 		public TerminalNode EQUALS(int i) {
-			return getToken(OpenFGAParser.EQUALS, i);
+			return getToken(FGAParser.EQUALS, i);
 		}
-		public List<TerminalNode> NOT_EQUALS() { return getTokens(OpenFGAParser.NOT_EQUALS); }
+		public List<TerminalNode> NOT_EQUALS() { return getTokens(FGAParser.NOT_EQUALS); }
 		public TerminalNode NOT_EQUALS(int i) {
-			return getToken(OpenFGAParser.NOT_EQUALS, i);
+			return getToken(FGAParser.NOT_EQUALS, i);
 		}
-		public List<TerminalNode> IN() { return getTokens(OpenFGAParser.IN); }
+		public List<TerminalNode> IN() { return getTokens(FGAParser.IN); }
 		public TerminalNode IN(int i) {
-			return getToken(OpenFGAParser.IN, i);
+			return getToken(FGAParser.IN, i);
 		}
-		public List<TerminalNode> LESS() { return getTokens(OpenFGAParser.LESS); }
+		public List<TerminalNode> LESS() { return getTokens(FGAParser.LESS); }
 		public TerminalNode LESS(int i) {
-			return getToken(OpenFGAParser.LESS, i);
+			return getToken(FGAParser.LESS, i);
 		}
-		public List<TerminalNode> LESS_EQUALS() { return getTokens(OpenFGAParser.LESS_EQUALS); }
+		public List<TerminalNode> LESS_EQUALS() { return getTokens(FGAParser.LESS_EQUALS); }
 		public TerminalNode LESS_EQUALS(int i) {
-			return getToken(OpenFGAParser.LESS_EQUALS, i);
+			return getToken(FGAParser.LESS_EQUALS, i);
 		}
-		public List<TerminalNode> GREATER_EQUALS() { return getTokens(OpenFGAParser.GREATER_EQUALS); }
+		public List<TerminalNode> GREATER_EQUALS() { return getTokens(FGAParser.GREATER_EQUALS); }
 		public TerminalNode GREATER_EQUALS(int i) {
-			return getToken(OpenFGAParser.GREATER_EQUALS, i);
+			return getToken(FGAParser.GREATER_EQUALS, i);
 		}
-		public List<TerminalNode> GREATER() { return getTokens(OpenFGAParser.GREATER); }
+		public List<TerminalNode> GREATER() { return getTokens(FGAParser.GREATER); }
 		public TerminalNode GREATER(int i) {
-			return getToken(OpenFGAParser.GREATER, i);
+			return getToken(FGAParser.GREATER, i);
 		}
-		public List<TerminalNode> LOGICAL_AND() { return getTokens(OpenFGAParser.LOGICAL_AND); }
+		public List<TerminalNode> LOGICAL_AND() { return getTokens(FGAParser.LOGICAL_AND); }
 		public TerminalNode LOGICAL_AND(int i) {
-			return getToken(OpenFGAParser.LOGICAL_AND, i);
+			return getToken(FGAParser.LOGICAL_AND, i);
 		}
-		public List<TerminalNode> LOGICAL_OR() { return getTokens(OpenFGAParser.LOGICAL_OR); }
+		public List<TerminalNode> LOGICAL_OR() { return getTokens(FGAParser.LOGICAL_OR); }
 		public TerminalNode LOGICAL_OR(int i) {
-			return getToken(OpenFGAParser.LOGICAL_OR, i);
+			return getToken(FGAParser.LOGICAL_OR, i);
 		}
-		public List<TerminalNode> LBRACKET() { return getTokens(OpenFGAParser.LBRACKET); }
+		public List<TerminalNode> LBRACKET() { return getTokens(FGAParser.LBRACKET); }
 		public TerminalNode LBRACKET(int i) {
-			return getToken(OpenFGAParser.LBRACKET, i);
+			return getToken(FGAParser.LBRACKET, i);
 		}
-		public List<TerminalNode> RPRACKET() { return getTokens(OpenFGAParser.RPRACKET); }
+		public List<TerminalNode> RPRACKET() { return getTokens(FGAParser.RPRACKET); }
 		public TerminalNode RPRACKET(int i) {
-			return getToken(OpenFGAParser.RPRACKET, i);
+			return getToken(FGAParser.RPRACKET, i);
 		}
-		public List<TerminalNode> LBRACE() { return getTokens(OpenFGAParser.LBRACE); }
+		public List<TerminalNode> LBRACE() { return getTokens(FGAParser.LBRACE); }
 		public TerminalNode LBRACE(int i) {
-			return getToken(OpenFGAParser.LBRACE, i);
+			return getToken(FGAParser.LBRACE, i);
 		}
-		public List<TerminalNode> LPAREN() { return getTokens(OpenFGAParser.LPAREN); }
+		public List<TerminalNode> LPAREN() { return getTokens(FGAParser.LPAREN); }
 		public TerminalNode LPAREN(int i) {
-			return getToken(OpenFGAParser.LPAREN, i);
+			return getToken(FGAParser.LPAREN, i);
 		}
-		public List<TerminalNode> RPAREN() { return getTokens(OpenFGAParser.RPAREN); }
+		public List<TerminalNode> RPAREN() { return getTokens(FGAParser.RPAREN); }
 		public TerminalNode RPAREN(int i) {
-			return getToken(OpenFGAParser.RPAREN, i);
+			return getToken(FGAParser.RPAREN, i);
 		}
-		public List<TerminalNode> DOT() { return getTokens(OpenFGAParser.DOT); }
+		public List<TerminalNode> DOT() { return getTokens(FGAParser.DOT); }
 		public TerminalNode DOT(int i) {
-			return getToken(OpenFGAParser.DOT, i);
+			return getToken(FGAParser.DOT, i);
 		}
-		public List<TerminalNode> MINUS() { return getTokens(OpenFGAParser.MINUS); }
+		public List<TerminalNode> MINUS() { return getTokens(FGAParser.MINUS); }
 		public TerminalNode MINUS(int i) {
-			return getToken(OpenFGAParser.MINUS, i);
+			return getToken(FGAParser.MINUS, i);
 		}
-		public List<TerminalNode> EXCLAM() { return getTokens(OpenFGAParser.EXCLAM); }
+		public List<TerminalNode> EXCLAM() { return getTokens(FGAParser.EXCLAM); }
 		public TerminalNode EXCLAM(int i) {
-			return getToken(OpenFGAParser.EXCLAM, i);
+			return getToken(FGAParser.EXCLAM, i);
 		}
-		public List<TerminalNode> QUESTIONMARK() { return getTokens(OpenFGAParser.QUESTIONMARK); }
+		public List<TerminalNode> QUESTIONMARK() { return getTokens(FGAParser.QUESTIONMARK); }
 		public TerminalNode QUESTIONMARK(int i) {
-			return getToken(OpenFGAParser.QUESTIONMARK, i);
+			return getToken(FGAParser.QUESTIONMARK, i);
 		}
-		public List<TerminalNode> PLUS() { return getTokens(OpenFGAParser.PLUS); }
+		public List<TerminalNode> PLUS() { return getTokens(FGAParser.PLUS); }
 		public TerminalNode PLUS(int i) {
-			return getToken(OpenFGAParser.PLUS, i);
+			return getToken(FGAParser.PLUS, i);
 		}
-		public List<TerminalNode> STAR() { return getTokens(OpenFGAParser.STAR); }
+		public List<TerminalNode> STAR() { return getTokens(FGAParser.STAR); }
 		public TerminalNode STAR(int i) {
-			return getToken(OpenFGAParser.STAR, i);
+			return getToken(FGAParser.STAR, i);
 		}
-		public List<TerminalNode> SLASH() { return getTokens(OpenFGAParser.SLASH); }
+		public List<TerminalNode> SLASH() { return getTokens(FGAParser.SLASH); }
 		public TerminalNode SLASH(int i) {
-			return getToken(OpenFGAParser.SLASH, i);
+			return getToken(FGAParser.SLASH, i);
 		}
-		public List<TerminalNode> PERCENT() { return getTokens(OpenFGAParser.PERCENT); }
+		public List<TerminalNode> PERCENT() { return getTokens(FGAParser.PERCENT); }
 		public TerminalNode PERCENT(int i) {
-			return getToken(OpenFGAParser.PERCENT, i);
+			return getToken(FGAParser.PERCENT, i);
 		}
-		public List<TerminalNode> CEL_TRUE() { return getTokens(OpenFGAParser.CEL_TRUE); }
+		public List<TerminalNode> CEL_TRUE() { return getTokens(FGAParser.CEL_TRUE); }
 		public TerminalNode CEL_TRUE(int i) {
-			return getToken(OpenFGAParser.CEL_TRUE, i);
+			return getToken(FGAParser.CEL_TRUE, i);
 		}
-		public List<TerminalNode> CEL_FALSE() { return getTokens(OpenFGAParser.CEL_FALSE); }
+		public List<TerminalNode> CEL_FALSE() { return getTokens(FGAParser.CEL_FALSE); }
 		public TerminalNode CEL_FALSE(int i) {
-			return getToken(OpenFGAParser.CEL_FALSE, i);
+			return getToken(FGAParser.CEL_FALSE, i);
 		}
-		public List<TerminalNode> NUL() { return getTokens(OpenFGAParser.NUL); }
+		public List<TerminalNode> NUL() { return getTokens(FGAParser.NUL); }
 		public TerminalNode NUL(int i) {
-			return getToken(OpenFGAParser.NUL, i);
+			return getToken(FGAParser.NUL, i);
 		}
-		public List<TerminalNode> WHITESPACE() { return getTokens(OpenFGAParser.WHITESPACE); }
+		public List<TerminalNode> WHITESPACE() { return getTokens(FGAParser.WHITESPACE); }
 		public TerminalNode WHITESPACE(int i) {
-			return getToken(OpenFGAParser.WHITESPACE, i);
+			return getToken(FGAParser.WHITESPACE, i);
 		}
-		public List<TerminalNode> CEL_COMMENT() { return getTokens(OpenFGAParser.CEL_COMMENT); }
+		public List<TerminalNode> CEL_COMMENT() { return getTokens(FGAParser.CEL_COMMENT); }
 		public TerminalNode CEL_COMMENT(int i) {
-			return getToken(OpenFGAParser.CEL_COMMENT, i);
+			return getToken(FGAParser.CEL_COMMENT, i);
 		}
-		public List<TerminalNode> NUM_FLOAT() { return getTokens(OpenFGAParser.NUM_FLOAT); }
+		public List<TerminalNode> NUM_FLOAT() { return getTokens(FGAParser.NUM_FLOAT); }
 		public TerminalNode NUM_FLOAT(int i) {
-			return getToken(OpenFGAParser.NUM_FLOAT, i);
+			return getToken(FGAParser.NUM_FLOAT, i);
 		}
-		public List<TerminalNode> NUM_INT() { return getTokens(OpenFGAParser.NUM_INT); }
+		public List<TerminalNode> NUM_INT() { return getTokens(FGAParser.NUM_INT); }
 		public TerminalNode NUM_INT(int i) {
-			return getToken(OpenFGAParser.NUM_INT, i);
+			return getToken(FGAParser.NUM_INT, i);
 		}
-		public List<TerminalNode> NUM_UINT() { return getTokens(OpenFGAParser.NUM_UINT); }
+		public List<TerminalNode> NUM_UINT() { return getTokens(FGAParser.NUM_UINT); }
 		public TerminalNode NUM_UINT(int i) {
-			return getToken(OpenFGAParser.NUM_UINT, i);
+			return getToken(FGAParser.NUM_UINT, i);
 		}
-		public List<TerminalNode> STRING() { return getTokens(OpenFGAParser.STRING); }
+		public List<TerminalNode> STRING() { return getTokens(FGAParser.STRING); }
 		public TerminalNode STRING(int i) {
-			return getToken(OpenFGAParser.STRING, i);
+			return getToken(FGAParser.STRING, i);
 		}
-		public List<TerminalNode> BYTES() { return getTokens(OpenFGAParser.BYTES); }
+		public List<TerminalNode> BYTES() { return getTokens(FGAParser.BYTES); }
 		public TerminalNode BYTES(int i) {
-			return getToken(OpenFGAParser.BYTES, i);
+			return getToken(FGAParser.BYTES, i);
 		}
-		public List<TerminalNode> NEWLINE() { return getTokens(OpenFGAParser.NEWLINE); }
+		public List<TerminalNode> NEWLINE() { return getTokens(FGAParser.NEWLINE); }
 		public TerminalNode NEWLINE(int i) {
-			return getToken(OpenFGAParser.NEWLINE, i);
+			return getToken(FGAParser.NEWLINE, i);
 		}
-		public List<TerminalNode> RBRACE() { return getTokens(OpenFGAParser.RBRACE); }
+		public List<TerminalNode> RBRACE() { return getTokens(FGAParser.RBRACE); }
 		public TerminalNode RBRACE(int i) {
-			return getToken(OpenFGAParser.RBRACE, i);
+			return getToken(FGAParser.RBRACE, i);
 		}
 		public ConditionExpressionContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -2540,11 +2540,11 @@ public class OpenFGAParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_conditionExpression; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).enterConditionExpression(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).enterConditionExpression(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof OpenFGAParserListener ) ((OpenFGAParserListener)listener).exitConditionExpression(this);
+			if ( listener instanceof FGAParserListener ) ((FGAParserListener)listener).exitConditionExpression(this);
 		}
 	}
 

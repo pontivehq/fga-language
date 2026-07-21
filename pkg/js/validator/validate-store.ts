@@ -7,7 +7,7 @@ import {
   RelationReference,
   TupleKey,
   TypeDefinition,
-} from "@openfga/sdk";
+} from "@fga/sdk";
 import Ajv, { Schema, ValidateFunction, SchemaValidateFunction } from "ajv";
 import { Validator } from "./validate-rules";
 
@@ -757,11 +757,11 @@ export function YamlTuplesValidator(): ValidateFunction {
       errors: true,
       validate: validateTuple,
     })
-    .compile(OPENFGA_TUPLES_SCHEMA);
+    .compile(FGA_TUPLES_SCHEMA);
 }
 
 // YAML tuple validation
-const OPENFGA_TUPLES_SCHEMA: Schema = {
+const FGA_TUPLES_SCHEMA: Schema = {
   type: "array",
   description: "the tuples (takes precedence over tuples_file)",
   items: {
@@ -840,11 +840,11 @@ export function YamlStoreValidator(): ValidateFunction {
       errors: true,
       validate: validateStore,
     })
-    .compile(OPENFGA_YAML_SCHEMA);
+    .compile(FGA_YAML_SCHEMA);
 }
 
 // YAML Schema
-const OPENFGA_YAML_SCHEMA: Schema = {
+const FGA_YAML_SCHEMA: Schema = {
   type: "object",
   required: ["tests"],
   additionalProperties: false,
@@ -866,7 +866,7 @@ const OPENFGA_YAML_SCHEMA: Schema = {
       type: "string",
       description: "the tuple file path",
     },
-    tuples: OPENFGA_TUPLES_SCHEMA,
+    tuples: FGA_TUPLES_SCHEMA,
     tests: {
       type: "array",
       items: {
@@ -885,7 +885,7 @@ const OPENFGA_YAML_SCHEMA: Schema = {
             type: "string",
             description: "the tuple file with additional tuples for this test",
           },
-          tuples: OPENFGA_TUPLES_SCHEMA,
+          tuples: FGA_TUPLES_SCHEMA,
           check: {
             type: "array",
             items: {

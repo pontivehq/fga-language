@@ -1,11 +1,11 @@
-package dev.openfga.language.validation;
+package dev.fga.language.validation;
 
-import static dev.openfga.language.Utils.getNullSafe;
+import static dev.fga.language.Utils.getNullSafe;
 import static java.util.stream.Collectors.toList;
 
-import dev.openfga.sdk.api.model.ObjectRelation;
-import dev.openfga.sdk.api.model.RelationReference;
-import dev.openfga.sdk.api.model.Userset;
+import dev.fga.sdk.api.model.ObjectRelation;
+import dev.fga.sdk.api.model.RelationReference;
+import dev.fga.sdk.api.model.Userset;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Predicate;

@@ -8,7 +8,7 @@ import type {
   RelationReference,
   TypeDefinition,
   Userset,
-} from "@openfga/sdk";
+} from "@fga/sdk";
 import { ConditionNameDoesntMatchError, UnsupportedDSLNestingError, UnsupportedModularModules } from "../errors";
 
 class DirectAssignmentValidator {
@@ -214,7 +214,7 @@ function parseRelation(
   }
 
   throw new Error(
-    `the '${relationName}' relation definition under the '${typeName}' type is not supported by the OpenFGA DSL syntax yet`,
+    `the '${relationName}' relation definition under the '${typeName}' type is not supported by the FGA DSL syntax yet`,
   );
 }
 

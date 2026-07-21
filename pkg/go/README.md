@@ -1,9 +1,9 @@
-# OpenFGA Language - GoLang
+# FGA Language - GoLang
 
-GoLang implementation of ANTLR Grammar for the OpenFGA DSL and parser from and to the OpenFGA JSON Syntax
+GoLang implementation of ANTLR Grammar for the FGA DSL and parser from and to the FGA JSON Syntax
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/revotech-group/fga-language.svg)](https://pkg.go.dev/github.com/revotech-group/fga-language/pkg/go)
-[![GitHub Release](https://img.shields.io/github/v/release/openfga/language?include_prereleases&filter=pkg%2Fgo%2Fv*&label=openfga-language)](https://github.com/revotech-group/fga-language/tree/main/pkg/go)
+[![GitHub Release](https://img.shields.io/github/v/release/fga/language?include_prereleases&filter=pkg%2Fgo%2Fv*&label=fga-language)](https://github.com/revotech-group/fga-language/tree/main/pkg/go)
 
 ## Installation
 
@@ -27,7 +27,7 @@ type folder
   relations
     define viewer: [user]`
 
-// Transform from DSL syntax to the OpenFGA Authorization Model Protobuf format
+// Transform from DSL syntax to the FGA Authorization Model Protobuf format
 generatedProto, err := transformer.TransformDSLToProto(dslString)
 
 // Transform from DSL to a JSON string

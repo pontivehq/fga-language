@@ -1,9 +1,9 @@
-package dev.openfga.language.utils;
+package dev.fga.language.utils;
 
-import dev.openfga.sdk.api.model.Metadata;
-import dev.openfga.sdk.api.model.RelationMetadata;
-import dev.openfga.sdk.api.model.TypeDefinition;
-import dev.openfga.sdk.api.model.Userset;
+import dev.fga.sdk.api.model.Metadata;
+import dev.fga.sdk.api.model.RelationMetadata;
+import dev.fga.sdk.api.model.TypeDefinition;
+import dev.fga.sdk.api.model.Userset;
 import java.util.Map;
 
 public class ModelUtils {

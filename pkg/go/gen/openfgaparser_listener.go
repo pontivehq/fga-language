@@ -1,12 +1,11 @@
-// Code generated from /app/OpenFGAParser.g4 by ANTLR 4.13.1. DO NOT EDIT.
+// Code generated from /app/FGAParser.g4 by ANTLR 4.13.1. DO NOT EDIT.
 
-package parser // OpenFGAParser
+package parser // FGAParser
 
 import "github.com/antlr4-go/antlr/v4"
 
-
-// OpenFGAParserListener is a complete listener for a parse tree produced by OpenFGAParser.
-type OpenFGAParserListener interface {
+// FGAParserListener is a complete listener for a parse tree produced by FGAParser.
+type FGAParserListener interface {
 	antlr.ParseTreeListener
 
 	// EnterMain is called when entering the main production.

@@ -13,7 +13,7 @@
 > [!WARNING]  
 > **BREAKING CHANGES**:
 > 
-> **pkg/go/transformer:** TransformDSLToProto and TransformModularDSLToProto now return *OpenFgaDslSyntaxMultipleError instead of *multierror.Error.
+> **pkg/go/transformer:** TransformDSLToProto and TransformModularDSLToProto now return *FGADslSyntaxMultipleError instead of *multierror.Error.
 
 ### Changed
 
@@ -36,7 +36,7 @@ Added:
 - Deduplicate edges when conditions exist and add conditions to the edges (#422)
 
 Changed:
-- Removed the overhead in openfga to rewrite NoCond from "" to "None" and vice versa (#508)
+- Removed the overhead in fga to rewrite NoCond from "" to "None" and vice versa (#508)
 
 Fixed:
 - Recursive nested tuple cycles assignments (#497)

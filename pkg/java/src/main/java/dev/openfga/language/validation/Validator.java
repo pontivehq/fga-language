@@ -1,4 +1,4 @@
-package dev.openfga.language.validation;
+package dev.fga.language.validation;
 
 public class Validator {
 

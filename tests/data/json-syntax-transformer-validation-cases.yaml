@@ -119,7 +119,7 @@
       ]
     }
   valid: false
-  error_message: the 'rel2' relation definition under the 'user' type is not supported by the OpenFGA DSL syntax yet
+  error_message: the 'rel2' relation definition under the 'user' type is not supported by the FGA DSL syntax yet
 
 - name: mixed operators with direct assignment 2
   json: >2-
@@ -197,7 +197,7 @@
       ]
     }
   valid: false
-  error_message: the 'rel1' relation definition under the 'user' type is not supported by the OpenFGA DSL syntax yet
+  error_message: the 'rel1' relation definition under the 'user' type is not supported by the FGA DSL syntax yet
 
 - name: mixed operators with direct assignment 3
   json: >2-
@@ -287,7 +287,7 @@
       ]
     }
   valid: false
-  error_message: the 'rel4' relation definition under the 'user' type is not supported by the OpenFGA DSL syntax yet
+  error_message: the 'rel4' relation definition under the 'user' type is not supported by the FGA DSL syntax yet
 
 - name: relation def where this is not in first place (union)
   json: >2-

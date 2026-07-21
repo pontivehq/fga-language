@@ -1,20 +1,20 @@
-# OpenFGA Language - Java
+# FGA Language - Java
 
-Java implementation of ANTLR Grammar for the OpenFGA DSL and parser from and to the OpenFGA JSON Syntax
+Java implementation of ANTLR Grammar for the FGA DSL and parser from and to the FGA JSON Syntax
 
-[![openfga-language on Maven Central](https://img.shields.io/maven-central/v/dev.openfga/openfga-language?style=flat-square&label=openfga-language)](https://central.sonatype.com/artifact/dev.openfga/openfga-language)
+[![fga-language on Maven Central](https://img.shields.io/maven-central/v/dev.fga/fga-language?style=flat-square&label=fga-language)](https://central.sonatype.com/artifact/dev.fga/fga-language)
 
 ## Installation
 
-From [dev.openfga/openfga-language on MavenCentral](https://central.sonatype.com/artifact/dev.openfga/openfga-language)
+From [dev.fga/fga-language on MavenCentral](https://central.sonatype.com/artifact/dev.fga/fga-language)
 
 ## Usage
 
 ### Transformer
 
 ```java
-import dev.openfga.language.DslToJsonTransformer;
-import dev.openfga.language.JsonToDslTransformer;
+import dev.fga.language.DslToJsonTransformer;
+import dev.fga.language.JsonToDslTransformer;
 
 ...
 
@@ -40,7 +40,7 @@ var result = new DslToJsonTransformer().parseDsl(dslString);
 ### Transform Mod to JSON
 
 ```java
-import dev.openfga.language.FgaModTransformer;
+import dev.fga.language.FgaModTransformer;
 
 ...
 
@@ -66,8 +66,8 @@ Not yet implemented, but the [enchancement is in our issue backlog](https://gith
 ### Validation
 
 ```java
-import dev.openfga.language.validation.ModelValidator;
-import dev.openfga.language.errors.DslErrorsException;
+import dev.fga.language.validation.ModelValidator;
+import dev.fga.language.errors.DslErrorsException;
 
 ...
 

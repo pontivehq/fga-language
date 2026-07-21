@@ -9,7 +9,7 @@ var ErrUnsupportedJSON = errors.New("json not currently supported by dsl")
 
 func UnsupportedDSLNestingError(typeName string, relationName string) error {
 	return fmt.Errorf( //nolint:goerr113
-		"the '%s' relation definition under the '%s' type is not supported by the OpenFGA DSL syntax yet",
+		"the '%s' relation definition under the '%s' type is not supported by the FGA DSL syntax yet",
 		relationName,
 		typeName,
 	)

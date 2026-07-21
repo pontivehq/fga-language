@@ -4,12 +4,12 @@ This file provides guidance to AI coding agents working with code in this reposi
 
 ## Project Overview
 
-OpenFGA Language is a multi-language library providing ANTLR grammar for the OpenFGA DSL with parsers, transformers (DSL↔JSON), and validators. It's part of the OpenFGA fine-grained authorization ecosystem.
+FGA Language is a multi-language library providing ANTLR grammar for the FGA DSL with parsers, transformers (DSL↔JSON), and validators. It's part of the FGA fine-grained authorization ecosystem.
 
 **Published packages:**
-- npm: `@openfga/syntax-transformer`
+- npm: `@fga/syntax-transformer`
 - Go: `github.com/revotech-group/fga-language/pkg/go`
-- Maven: `dev.openfga/openfga-language`
+- Maven: `dev.fga/fga-language`
 
 ## Build Commands
 
@@ -51,13 +51,13 @@ make test-java      # Run Gradle tests
 make lint-java      # Lint Java code
 
 # Run specific test
-cd pkg/java && ./gradlew test --tests "dev.openfga.language.DslToJsonShould"
+cd pkg/java && ./gradlew test --tests "dev.fga.language.DslToJsonShould"
 ```
 
 ## Architecture
 
 ```
-├── OpenFGALexer.g4, OpenFGAParser.g4   # ANTLR grammar (source of truth)
+├── FGALexer.g4, FGAParser.g4   # ANTLR grammar (source of truth)
 ├── pkg/
 │   ├── go/                              # Go implementation
 │   │   ├── gen/                         # Generated ANTLR parser
@@ -83,11 +83,11 @@ cd pkg/java && ./gradlew test --tests "dev.openfga.language.DslToJsonShould"
 
 ## Critical: Graph Package (`pkg/go/graph/`)
 
-The `pkg/go/graph/` directory contains graph-based utilities used by the main OpenFGA server (`github.com/openfga/openfga`) for its typesystem, Check algorithm, and ListObjects algorithm to establish connections based on the authorization model.
+The `pkg/go/graph/` directory contains graph-based utilities used by the main FGA server (`github.com/fga/fga`) for its typesystem, Check algorithm, and ListObjects algorithm to establish connections based on the authorization model.
 
 **Changes to this directory require special care:**
 - Test changes thoroughly with `go test ./graph/... -v`
-- Verify that `github.com/openfga/openfga` still works correctly with the updated library
+- Verify that `github.com/fga/fga` still works correctly with the updated library
 - Breaking changes here can affect core authorization functionality
 
 ## Development Notes

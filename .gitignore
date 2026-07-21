@@ -28,8 +28,8 @@ node_modules/
 .DS_Store
 
 # Generated code
-/OpenFGALexer.tokens
-/gen/OpenFGALexer.*
+/FGALexer.tokens
+/gen/FGALexer.*
 
 # build files
 .gradle

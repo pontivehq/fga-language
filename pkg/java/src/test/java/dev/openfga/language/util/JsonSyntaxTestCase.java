@@ -1,4 +1,4 @@
-package dev.openfga.language.util;
+package dev.fga.language.util;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;

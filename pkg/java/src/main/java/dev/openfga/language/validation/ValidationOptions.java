@@ -1,6 +1,6 @@
-package dev.openfga.language.validation;
+package dev.fga.language.validation;
 
-import dev.openfga.language.validation.Validator.Rules;
+import dev.fga.language.validation.Validator.Rules;
 
 public class ValidationOptions {
 

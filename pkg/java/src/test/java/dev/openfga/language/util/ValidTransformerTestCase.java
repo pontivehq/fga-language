@@ -1,4 +1,4 @@
-package dev.openfga.language.util;
+package dev.fga.language.util;
 
 public final class ValidTransformerTestCase {
     private final String name;

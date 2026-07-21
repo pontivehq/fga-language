@@ -1,5 +1,5 @@
-// Generated from /app/OpenFGALexer.g4 by ANTLR 4.13.1
-package dev.openfga.language.antlr;
+// Generated from /app/FGALexer.g4 by ANTLR 4.13.1
+package dev.fga.language.antlr;
 import org.antlr.v4.runtime.Lexer;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.Token;
@@ -10,7 +10,7 @@ import org.antlr.v4.runtime.dfa.DFA;
 import org.antlr.v4.runtime.misc.*;
 
 @SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast", "CheckReturnValue", "this-escape"})
-public class OpenFGALexer extends Lexer {
+public class FGALexer extends Lexer {
 	static { RuntimeMetaData.checkVersion("4.13.1", RuntimeMetaData.VERSION); }
 
 	protected static final DFA[] _decisionToDFA;
@@ -115,13 +115,13 @@ public class OpenFGALexer extends Lexer {
 	}
 
 
-	public OpenFGALexer(CharStream input) {
+	public FGALexer(CharStream input) {
 		super(input);
 		_interp = new LexerATNSimulator(this,_ATN,_decisionToDFA,_sharedContextCache);
 	}
 
 	@Override
-	public String getGrammarFileName() { return "OpenFGALexer.g4"; }
+	public String getGrammarFileName() { return "FGALexer.g4"; }
 
 	@Override
 	public String[] getRuleNames() { return ruleNames; }

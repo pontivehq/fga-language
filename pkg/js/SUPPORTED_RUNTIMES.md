@@ -1,6 +1,6 @@
-## Node.js Support Policy for OpenFGA JS SDK
+## Node.js Support Policy for FGA JS SDK
 
-The OpenFGA JavaScript SDK follows the upstream [Node.js release policy](https://nodejs.org/en/about/previous-releases). We support Node.js versions that are currently in **LTS** or **Maintenance** status.
+The FGA JavaScript SDK follows the upstream [Node.js release policy](https://nodejs.org/en/about/previous-releases). We support Node.js versions that are currently in **LTS** or **Maintenance** status.
 
 ### Currently Supported Versions
 
@@ -21,4 +21,4 @@ We will make a best effort to maintain compatibility with Node.js versions that 
 
 This best-effort support will not continue indefinitely. We plan to modernize our JS SDK, adopt more functionality now native to the language, and add support for alternate runtimes such as Deno, Cloudflare Workers, and Vercel Edge.
 
-See the [announcement](https://github.com/orgs/openfga/discussions/531) for more info.
+See the [announcement](https://github.com/orgs/fga/discussions/531) for more info.

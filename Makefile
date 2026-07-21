@@ -1,6 +1,6 @@
 docker_binary=docker
 
-ANTLR_DOCKER_IMAGE=docker.io/openfga_utils/antlr
+ANTLR_DOCKER_IMAGE=docker.io/fga_utils/antlr
 ANTLR_CMD=${docker_binary} run -t --rm -v ${PWD}:/app:Z ${ANTLR_DOCKER_IMAGE}
 
 #### Global #####
@@ -100,7 +100,7 @@ all-tests-js: antlr-gen-js
 
 .PHONY: antlr-gen-java
 antlr-gen-java: build-antlr-container
-	${ANTLR_CMD} -Dlanguage=Java -o pkg/java/src/main/gen/dev/openfga/language/antlr -package dev.openfga.language.antlr /app/OpenFGALexer.g4 /app/OpenFGAParser.g4
+	${ANTLR_CMD} -Dlanguage=Java -o pkg/java/src/main/gen/dev/fga/language/antlr -package dev.fga.language.antlr /app/FGALexer.g4 /app/FGAParser.g4
 
 .PHONY: build-java
 build-java: antlr-gen-java
@@ -154,4 +154,4 @@ build-antlr-container:
 
 .PHONY: antlr-gen-base
 antlr-gen-base: build-antlr-container
-	${ANTLR_CMD} -Dlanguage=${language} -o pkg/${packageName}/gen /app/OpenFGALexer.g4 /app/OpenFGAParser.g4
+	${ANTLR_CMD} -Dlanguage=${language} -o pkg/${packageName}/gen /app/FGALexer.g4 /app/FGAParser.g4

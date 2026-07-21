@@ -1,4 +1,4 @@
-// Generated from /app/OpenFGALexer.g4 by ANTLR 4.13.1
+// Generated from /app/FGALexer.g4 by ANTLR 4.13.1
 // noinspection ES6UnusedImports,JSUnusedGlobalSymbols,JSUnusedLocalSymbols
 import {
 	ATN,
@@ -11,7 +11,7 @@ import {
 	PredictionContextCache,
 	Token
 } from "antlr4";
-export default class OpenFGALexer extends Lexer {
+export default class FGALexer extends Lexer {
 	public static readonly COLON = 1;
 	public static readonly COMMA = 2;
 	public static readonly LESS = 3;
@@ -160,20 +160,20 @@ export default class OpenFGALexer extends Lexer {
 
 	constructor(input: CharStream) {
 		super(input);
-		this._interp = new LexerATNSimulator(this, OpenFGALexer._ATN, OpenFGALexer.DecisionsToDFA, new PredictionContextCache());
+		this._interp = new LexerATNSimulator(this, FGALexer._ATN, FGALexer.DecisionsToDFA, new PredictionContextCache());
 	}
 
-	public get grammarFileName(): string { return "OpenFGALexer.g4"; }
+	public get grammarFileName(): string { return "FGALexer.g4"; }
 
-	public get literalNames(): (string | null)[] { return OpenFGALexer.literalNames; }
-	public get symbolicNames(): (string | null)[] { return OpenFGALexer.symbolicNames; }
-	public get ruleNames(): string[] { return OpenFGALexer.ruleNames; }
+	public get literalNames(): (string | null)[] { return FGALexer.literalNames; }
+	public get symbolicNames(): (string | null)[] { return FGALexer.symbolicNames; }
+	public get ruleNames(): string[] { return FGALexer.ruleNames; }
 
-	public get serializedATN(): number[] { return OpenFGALexer._serializedATN; }
+	public get serializedATN(): number[] { return FGALexer._serializedATN; }
 
-	public get channelNames(): string[] { return OpenFGALexer.channelNames; }
+	public get channelNames(): string[] { return FGALexer.channelNames; }
 
-	public get modeNames(): string[] { return OpenFGALexer.modeNames; }
+	public get modeNames(): string[] { return FGALexer.modeNames; }
 
 	public static readonly _serializedATN: number[] = [4,0,57,717,6,-1,6,-1,
 	2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,7,7,7,2,8,7,8,
@@ -424,13 +424,13 @@ export default class OpenFGALexer extends Lexer {
 
 	private static __ATN: ATN;
 	public static get _ATN(): ATN {
-		if (!OpenFGALexer.__ATN) {
-			OpenFGALexer.__ATN = new ATNDeserializer().deserialize(OpenFGALexer._serializedATN);
+		if (!FGALexer.__ATN) {
+			FGALexer.__ATN = new ATNDeserializer().deserialize(FGALexer._serializedATN);
 		}
 
-		return OpenFGALexer.__ATN;
+		return FGALexer.__ATN;
 	}
 
 
-	static DecisionsToDFA = OpenFGALexer._ATN.decisionToState.map( (ds: DecisionState, index: number) => new DFA(ds, index) );
+	static DecisionsToDFA = FGALexer._ATN.decisionToState.map( (ds: DecisionState, index: number) => new DFA(ds, index) );
 }

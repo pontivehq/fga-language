@@ -1,4 +1,4 @@
-package dev.openfga.language.validation;
+package dev.fga.language.validation;
 
 public final class Keyword {
     public static final String SELF = "self";

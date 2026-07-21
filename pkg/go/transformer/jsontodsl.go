@@ -484,7 +484,7 @@ func WithIncludeSourceInformation(includeSourceInformation bool) TransformOption
 	}
 }
 
-// TransformJSONProtoToDSL - Converts models from the protobuf representation of the JSON syntax to the OpenFGA DSL.
+// TransformJSONProtoToDSL - Converts models from the protobuf representation of the JSON syntax to the FGA DSL.
 func TransformJSONProtoToDSL(model *fgav1.AuthorizationModel, opts ...TransformOption) (string, error) {
 	schemaVersion := model.GetSchemaVersion()
 
@@ -546,7 +546,7 @@ func TransformJSONProtoToDSL(model *fgav1.AuthorizationModel, opts ...TransformO
 %v%v`, schemaVersion, typeDefsString, parsedConditionsString), nil
 }
 
-// LoadJSONStringToProto - Converts models authored in OpenFGA JSON syntax to the protobuf representation.
+// LoadJSONStringToProto - Converts models authored in FGA JSON syntax to the protobuf representation.
 func LoadJSONStringToProto(modelString string) (*fgav1.AuthorizationModel, error) {
 	model := &fgav1.AuthorizationModel{}
 	unmarshaller := protojson.UnmarshalOptions{
@@ -561,7 +561,7 @@ func LoadJSONStringToProto(modelString string) (*fgav1.AuthorizationModel, error
 	return model, nil
 }
 
-// TransformJSONStringToDSL - Converts models authored in OpenFGA JSON syntax to the DSL syntax.
+// TransformJSONStringToDSL - Converts models authored in FGA JSON syntax to the DSL syntax.
 func TransformJSONStringToDSL(modelString string, opts ...TransformOption) (*string, error) {
 	model, err := LoadJSONStringToProto(modelString)
 	if err != nil {

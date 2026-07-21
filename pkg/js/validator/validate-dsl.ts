@@ -1,4 +1,4 @@
-import type { AuthorizationModel, RelationReference, RelationMetadata, TypeDefinition, Userset } from "@openfga/sdk";
+import type { AuthorizationModel, RelationReference, RelationMetadata, TypeDefinition, Userset } from "@fga/sdk";
 import { Keyword, ReservedKeywords } from "./keywords";
 import { parseDSL } from "../transformer/dsltojson";
 import { ConfigurationError, DSLSyntaxError, ModelValidationError, ModelValidationSingleError } from "../errors";
@@ -856,7 +856,7 @@ function populateRelations(
 }
 
 /**
- * validateJSON - Given a JSON string, validates that it is a valid OpenFGA model
+ * validateJSON - Given a JSON string, validates that it is a valid FGA model
  * @param {string} dslString
  * @param {AuthorizationModel} authorizationModel
  * @param {ValidationOptions} options

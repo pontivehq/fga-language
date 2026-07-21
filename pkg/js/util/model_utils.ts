@@ -1,4 +1,4 @@
-import { AuthorizationModel, Difference, TypeDefinition, Userset, Usersets } from "@openfga/sdk";
+import { AuthorizationModel, Difference, TypeDefinition, Userset, Usersets } from "@fga/sdk";
 import { getSchemaVersionFromString, checkSchemaVersionSupportsModules } from "./schema_version";
 
 /**

@@ -7,12 +7,12 @@ import type {
   RelationReference,
   TypeDefinition,
   Userset,
-} from "@openfga/sdk";
+} from "@fga/sdk";
 import * as antlr from "antlr4";
 import { ErrorListener, RecognitionException, Recognizer } from "antlr4";
-import OpenFGAListener from "../gen/OpenFGAParserListener";
-import OpenFGALexer from "../gen/OpenFGALexer";
-import OpenFGAParser, {
+import FGAListener from "../gen/FGAParserListener";
+import FGALexer from "../gen/FGALexer";
+import FGAParser, {
   ConditionContext,
   ConditionExpressionContext,
   ConditionParameterContext,
@@ -25,9 +25,9 @@ import OpenFGAParser, {
   RelationDefTypeRestrictionContext,
   TypeDefContext,
   TypeDefsContext,
-} from "../gen/OpenFGAParser";
+} from "../gen/FGAParser";
 import { DSLSyntaxError, DSLSyntaxSingleError } from "../errors";
-import { TypeName } from "@openfga/sdk";
+import { TypeName } from "@fga/sdk";
 
 enum RelationDefinitionOperator {
   RELATION_DEFINITION_OPERATOR_NONE = "",
@@ -95,7 +95,7 @@ interface StackRelation {
  *
  * @returns {object}
  */
-class OpenFgaDslListener extends OpenFGAListener {
+class FGADslListener extends FGAListener {
   public authorizationModel: Partial<AuthorizationModel> = {};
   public typeDefExtensions: Map<string, TypeDefinition> = new Map();
 
@@ -405,7 +405,7 @@ class OpenFgaDslListener extends OpenFGAListener {
   };
 }
 
-class OpenFgaDslErrorListener<T> extends ErrorListener<T> {
+class FGADslErrorListener<T> extends ErrorListener<T> {
   errors: DSLSyntaxSingleError[] = [];
 
   syntaxError(
@@ -441,8 +441,8 @@ class OpenFgaDslErrorListener<T> extends ErrorListener<T> {
 }
 
 export function parseDSL(data: string): {
-  listener: OpenFgaDslListener;
-  errorListener: OpenFgaDslErrorListener<unknown>;
+  listener: FGADslListener;
+  errorListener: FGADslErrorListener<unknown>;
 } {
   const cleanedData = data
     .split("\n")
@@ -457,28 +457,28 @@ export function parseDSL(data: string): {
 
   const is = new antlr.InputStream(cleanedData);
 
-  const errorListener = new OpenFgaDslErrorListener();
+  const errorListener = new FGADslErrorListener();
 
   // Create the Lexer
-  const lexer = new OpenFGALexer(is as antlr.CharStream);
+  const lexer = new FGALexer(is as antlr.CharStream);
   lexer.removeErrorListeners();
   lexer.addErrorListener(errorListener);
   const stream = new antlr.CommonTokenStream(lexer);
 
   // Create the Parser
-  const parser = new OpenFGAParser(stream);
+  const parser = new FGAParser(stream);
   parser.removeErrorListeners();
   parser.addErrorListener(errorListener);
 
   // Finally parse the expression
-  const listener = new OpenFgaDslListener();
+  const listener = new FGADslListener();
   new antlr.ParseTreeWalker().walk(listener, parser.main());
 
   return { listener, errorListener };
 }
 
 /**
- * transformDSLToJSONObject - Converts models authored in FGA DSL syntax to the json syntax accepted by the OpenFGA API
+ * transformDSLToJSONObject - Converts models authored in FGA DSL syntax to the json syntax accepted by the FGA API
  * @param {string} data
  * @returns {AuthorizationModel}
  */
@@ -508,7 +508,7 @@ interface ModularDSLTransformResult {
 
 /**
  * transformModularDSLToJSONObject - Converts a part of a modular model in DSL syntax to the json syntax accepted by
- * OpenFGA API and also returns the type definitions that are extended in the DSL if any are.
+ * FGA API and also returns the type definitions that are extended in the DSL if any are.
  * @internal
  * @param {string} data
  * @returns {ModularDSLTransformResult}

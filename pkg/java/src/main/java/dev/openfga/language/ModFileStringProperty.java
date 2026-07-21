@@ -1,8 +1,8 @@
-package dev.openfga.language;
+package dev.fga.language;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import dev.openfga.language.errors.StartEnd;
+import dev.fga.language.errors.StartEnd;
 
 public class ModFileStringProperty {
     public static final String JSON_PROPERTY_VALUE = "value";

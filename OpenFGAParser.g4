@@ -1,5 +1,5 @@
-parser grammar OpenFGAParser;
-options { tokenVocab=OpenFGALexer; }
+parser grammar FGAParser;
+options { tokenVocab=FGALexer; }
 
 main: WHITESPACE? NEWLINE? (modelHeader | moduleHeader) NEWLINE? typeDefs NEWLINE? conditions NEWLINE? EOF;
 

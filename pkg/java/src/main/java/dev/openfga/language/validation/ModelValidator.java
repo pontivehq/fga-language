@@ -1,13 +1,13 @@
-package dev.openfga.language.validation;
+package dev.fga.language.validation;
 
-import static dev.openfga.language.Utils.getNullSafe;
-import static dev.openfga.language.Utils.getNullSafeList;
-import static dev.openfga.language.validation.Dsl.*;
+import static dev.fga.language.Utils.getNullSafe;
+import static dev.fga.language.Utils.getNullSafeList;
+import static dev.fga.language.validation.Dsl.*;
 import static java.util.Collections.emptyList;
 
-import dev.openfga.language.DslToJsonTransformer;
-import dev.openfga.language.errors.DslErrorsException;
-import dev.openfga.sdk.api.model.*;
+import dev.fga.language.DslToJsonTransformer;
+import dev.fga.language.errors.DslErrorsException;
+import dev.fga.sdk.api.model.*;
 import java.io.IOException;
 import java.util.*;
 

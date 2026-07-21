@@ -1,4 +1,4 @@
-package dev.openfga.language;
+package dev.fga.language;
 
 import java.util.HashMap;
 import java.util.List;

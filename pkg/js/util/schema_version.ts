@@ -1,11 +1,11 @@
-// Instead of importing from @openfga/sdk and creating a runtime dependency, define locally.
+// Instead of importing from @fga/sdk and creating a runtime dependency, define locally.
 function assertNever(x: never): never {
   throw new Error(`Unexpected value: ${x}`);
 }
 
 /**
  * SchemaVersion represents the version of the schema used in the authorization model.
- * Currently, OpenFGA supports schema versions 1.1, and 1.2, 1.0 has been deprecated and is no longer supported.
+ * Currently, FGA supports schema versions 1.1, and 1.2, 1.0 has been deprecated and is no longer supported.
  */
 export enum SchemaVersion {
   V1_0 = "1.0",
@@ -14,7 +14,7 @@ export enum SchemaVersion {
 }
 
 /**
- * isSchemaVersionSupported checks if the provided schema version is supported by OpenFGA.
+ * isSchemaVersionSupported checks if the provided schema version is supported by FGA.
  * @param {SchemaVersion} version - The schema version to check.
  * @return {boolean} - Returns true if the schema version is supported, false otherwise.
  */

@@ -10,7 +10,7 @@
 
 ### Fixed
 
-* don't use openfga/sdk for assertNever ([#539](https://github.com/revotech-group/fga-language/issues/539)) ([efc2679](https://github.com/revotech-group/fga-language/commit/efc2679964f754bbb5747ce8fe71372ddbcd472c))
+* don't use fga/sdk for assertNever ([#539](https://github.com/revotech-group/fga-language/issues/539)) ([efc2679](https://github.com/revotech-group/fga-language/commit/efc2679964f754bbb5747ce8fe71372ddbcd472c))
 
 
 ## pkg/js/v0.2.1
@@ -128,7 +128,7 @@ Fixed:
 
 Fixed:
 
-- Better validation for [Modular Models](https://github.com/openfga/rfcs/blob/main/20231212-modular-models.md)
+- Better validation for [Modular Models](https://github.com/fga/rfcs/blob/main/20231212-modular-models.md)
 
 ## v0.2.0-beta.13
 
@@ -136,7 +136,7 @@ Fixed:
 
 Added:
 
-- Expose better validation and transformation for [Modular Models](https://github.com/openfga/rfcs/blob/main/20231212-modular-models.md)
+- Expose better validation and transformation for [Modular Models](https://github.com/fga/rfcs/blob/main/20231212-modular-models.md)
 
 ## v0.2.0-beta.12
 
@@ -144,7 +144,7 @@ Added:
 
 Added:
 
-- Initial support for [Modular Models](https://github.com/openfga/rfcs/blob/main/20231212-modular-models.md) (#148)
+- Initial support for [Modular Models](https://github.com/fga/rfcs/blob/main/20231212-modular-models.md) (#148)
 
 ## v0.2.0-beta.11
 
@@ -234,4 +234,4 @@ Changed:
 - `checkDsl` is now `validator.validateDSL`
 - All non-transformer functions have been removed
 
-You can read the pre-v0.2.0 changelog [here](https://github.com/openfga/syntax-transformer/blob/main/CHANGELOG.md)
+You can read the pre-v0.2.0 changelog [here](https://github.com/fga/syntax-transformer/blob/main/CHANGELOG.md)

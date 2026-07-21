@@ -1,4 +1,4 @@
-package dev.openfga.language.errors;
+package dev.fga.language.errors;
 
 public class ModFileValidationSingleError extends ParsingError {
     // Needed for Jackson deserialization

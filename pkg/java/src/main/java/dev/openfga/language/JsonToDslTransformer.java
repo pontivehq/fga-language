@@ -1,11 +1,11 @@
-package dev.openfga.language;
+package dev.fga.language;
 
 import static java.util.Objects.requireNonNullElseGet;
 import static java.util.stream.Collectors.joining;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import dev.openfga.language.errors.UnsupportedDSLNestingException;
-import dev.openfga.sdk.api.model.*;
+import dev.fga.language.errors.UnsupportedDSLNestingException;
+import dev.fga.sdk.api.model.*;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.IntStream;

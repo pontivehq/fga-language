@@ -1,4 +1,4 @@
-import { AuthorizationModel, Condition, TypeDefinition } from "@openfga/sdk";
+import { AuthorizationModel, Condition, TypeDefinition } from "@fga/sdk";
 import { validateJSON } from "../../validator/validate-dsl";
 import { transformModularDSLToJSONObject } from "../dsltojson";
 import {

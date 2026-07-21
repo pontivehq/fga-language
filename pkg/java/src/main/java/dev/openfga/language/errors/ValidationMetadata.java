@@ -1,4 +1,4 @@
-package dev.openfga.language.errors;
+package dev.fga.language.errors;
 
 public class ValidationMetadata extends Metadata {
     private ValidationError errorType;

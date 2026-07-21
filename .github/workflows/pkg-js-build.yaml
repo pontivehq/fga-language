@@ -57,7 +57,7 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           registry-url: 'https://registry.npmjs.org'
-          scope: '@openfga'
+          scope: '@fga'
           cache: 'npm'
           cache-dependency-path: ./pkg/js/package-lock.json  
     

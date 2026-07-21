@@ -20,7 +20,7 @@ const (
 	RELATION_DEFINITION_OPERATOR_BUT_NOT RelationDefinitionOperator = "but not" //nolint:stylecheck,revive
 )
 
-// OpenFGA DSL Listener
+// FGA DSL Listener
 
 type relation struct {
 	Name     string
@@ -34,8 +34,8 @@ type stackRelation struct {
 	Operator RelationDefinitionOperator
 }
 
-type OpenFgaDslListener struct {
-	*parser.BaseOpenFGAParserListener
+type FGADslListener struct {
+	*parser.BaseFGAParserListener
 
 	authorizationModel fgav1.AuthorizationModel
 	currentTypeDef     *fgav1.TypeDefinition
@@ -47,8 +47,8 @@ type OpenFgaDslListener struct {
 	typeDefExtensions  map[string]*fgav1.TypeDefinition
 }
 
-func newOpenFgaDslListener() *OpenFgaDslListener {
-	return new(OpenFgaDslListener)
+func newFGADslListener() *FGADslListener {
+	return new(FGADslListener)
 }
 
 func ParseExpression(rewrites []*fgav1.Userset, operator RelationDefinitionOperator) *fgav1.Userset {
@@ -95,11 +95,11 @@ func ParseExpression(rewrites []*fgav1.Userset, operator RelationDefinitionOpera
 	return relationDef
 }
 
-func (l *OpenFgaDslListener) EnterMain(_ *parser.MainContext) {
+func (l *FGADslListener) EnterMain(_ *parser.MainContext) {
 	l.authorizationModel.Conditions = map[string]*fgav1.Condition{}
 }
 
-func (l *OpenFgaDslListener) ExitModuleHeader(ctx *parser.ModuleHeaderContext) {
+func (l *FGADslListener) ExitModuleHeader(ctx *parser.ModuleHeaderContext) {
 	l.isModularModel = true
 	if ctx.GetModuleName() != nil {
 		l.moduleName = ctx.GetModuleName().GetText()
@@ -107,13 +107,13 @@ func (l *OpenFgaDslListener) ExitModuleHeader(ctx *parser.ModuleHeaderContext) {
 	}
 }
 
-func (l *OpenFgaDslListener) ExitModelHeader(ctx *parser.ModelHeaderContext) {
+func (l *FGADslListener) ExitModelHeader(ctx *parser.ModelHeaderContext) {
 	if ctx.GetSchemaVersion() != nil {
 		l.authorizationModel.SchemaVersion = ctx.GetSchemaVersion().GetText()
 	}
 }
 
-func (l *OpenFgaDslListener) EnterTypeDef(ctx *parser.TypeDefContext) {
+func (l *FGADslListener) EnterTypeDef(ctx *parser.TypeDefContext) {
 	if ctx.GetTypeName() == nil {
 		return
 	}
@@ -139,11 +139,11 @@ func (l *OpenFgaDslListener) EnterTypeDef(ctx *parser.TypeDefContext) {
 	}
 }
 
-func (l *OpenFgaDslListener) EnterConditions(_ *parser.ConditionsContext) {
+func (l *FGADslListener) EnterConditions(_ *parser.ConditionsContext) {
 	l.authorizationModel.Conditions = map[string]*fgav1.Condition{}
 }
 
-func (l *OpenFgaDslListener) EnterCondition(ctx *parser.ConditionContext) {
+func (l *FGADslListener) EnterCondition(ctx *parser.ConditionContext) {
 	if ctx.ConditionName() == nil {
 		return
 	}
@@ -169,7 +169,7 @@ func (l *OpenFgaDslListener) EnterCondition(ctx *parser.ConditionContext) {
 	}
 }
 
-func (l *OpenFgaDslListener) ExitConditionParameter(ctx *parser.ConditionParameterContext) {
+func (l *FGADslListener) ExitConditionParameter(ctx *parser.ConditionParameterContext) {
 	if ctx.ParameterName() == nil || ctx.ParameterType() == nil {
 		return
 	}
@@ -218,11 +218,11 @@ func (l *OpenFgaDslListener) ExitConditionParameter(ctx *parser.ConditionParamet
 	l.currentCondition.Parameters[parameterName] = conditionParamTypeRef
 }
 
-func (l *OpenFgaDslListener) ExitConditionExpression(ctx *parser.ConditionExpressionContext) {
+func (l *FGADslListener) ExitConditionExpression(ctx *parser.ConditionExpressionContext) {
 	l.currentCondition.Expression = strings.TrimRight(ctx.GetText(), "\n")
 }
 
-func (l *OpenFgaDslListener) ExitCondition(_ *parser.ConditionContext) {
+func (l *FGADslListener) ExitCondition(_ *parser.ConditionContext) {
 	if l.currentCondition != nil {
 		l.authorizationModel.Conditions[l.currentCondition.GetName()] = l.currentCondition
 
@@ -230,7 +230,7 @@ func (l *OpenFgaDslListener) ExitCondition(_ *parser.ConditionContext) {
 	}
 }
 
-func (l *OpenFgaDslListener) ExitTypeDef(ctx *parser.TypeDefContext) {
+func (l *FGADslListener) ExitTypeDef(ctx *parser.TypeDefContext) {
 	if l.currentTypeDef == nil || l.currentTypeDef.GetType() == "" {
 		return
 	}
@@ -258,7 +258,7 @@ func (l *OpenFgaDslListener) ExitTypeDef(ctx *parser.TypeDefContext) {
 	l.currentTypeDef = nil
 }
 
-func (l *OpenFgaDslListener) EnterRelationDeclaration(_ *parser.RelationDeclarationContext) {
+func (l *FGADslListener) EnterRelationDeclaration(_ *parser.RelationDeclarationContext) {
 	l.currentRelation = &relation{
 		Rewrites: []*fgav1.Userset{},
 		TypeInfo: fgav1.RelationTypeInfo{DirectlyRelatedUserTypes: []*fgav1.RelationReference{}},
@@ -267,7 +267,7 @@ func (l *OpenFgaDslListener) EnterRelationDeclaration(_ *parser.RelationDeclarat
 	l.rewriteStack = []*stackRelation{}
 }
 
-func (l *OpenFgaDslListener) ExitRelationDeclaration(ctx *parser.RelationDeclarationContext) {
+func (l *FGADslListener) ExitRelationDeclaration(ctx *parser.RelationDeclarationContext) {
 	if ctx.RelationName() == nil {
 		return
 	}
@@ -302,17 +302,17 @@ func (l *OpenFgaDslListener) ExitRelationDeclaration(ctx *parser.RelationDeclara
 	l.currentRelation = nil
 }
 
-func (l *OpenFgaDslListener) EnterRelationDefDirectAssignment(_ *parser.RelationDefDirectAssignmentContext) {
+func (l *FGADslListener) EnterRelationDefDirectAssignment(_ *parser.RelationDefDirectAssignmentContext) {
 	l.currentRelation.TypeInfo = fgav1.RelationTypeInfo{DirectlyRelatedUserTypes: []*fgav1.RelationReference{}}
 }
 
-func (l *OpenFgaDslListener) ExitRelationDefDirectAssignment(_ *parser.RelationDefDirectAssignmentContext) {
+func (l *FGADslListener) ExitRelationDefDirectAssignment(_ *parser.RelationDefDirectAssignmentContext) {
 	partialRewrite := &fgav1.Userset{Userset: &fgav1.Userset_This{}}
 
 	l.currentRelation.Rewrites = append(l.currentRelation.Rewrites, partialRewrite)
 }
 
-func (l *OpenFgaDslListener) ExitRelationDefTypeRestriction(ctx *parser.RelationDefTypeRestrictionContext) {
+func (l *FGADslListener) ExitRelationDefTypeRestriction(ctx *parser.RelationDefTypeRestrictionContext) {
 	baseRestriction := ctx.RelationDefTypeRestrictionBase()
 	if baseRestriction == nil {
 		return
@@ -347,7 +347,7 @@ func (l *OpenFgaDslListener) ExitRelationDefTypeRestriction(ctx *parser.Relation
 	)
 }
 
-func (l *OpenFgaDslListener) ExitRelationDefRewrite(ctx *parser.RelationDefRewriteContext) {
+func (l *FGADslListener) ExitRelationDefRewrite(ctx *parser.RelationDefRewriteContext) {
 	var partialRewrite *fgav1.Userset
 
 	computedUserset := &fgav1.ObjectRelation{
@@ -372,7 +372,7 @@ func (l *OpenFgaDslListener) ExitRelationDefRewrite(ctx *parser.RelationDefRewri
 	l.currentRelation.Rewrites = append(l.currentRelation.Rewrites, partialRewrite)
 }
 
-func (l *OpenFgaDslListener) ExitRelationRecurse(_ *parser.RelationRecurseContext) {
+func (l *FGADslListener) ExitRelationRecurse(_ *parser.RelationRecurseContext) {
 	if l.currentRelation == nil {
 		return
 	}
@@ -384,7 +384,7 @@ func (l *OpenFgaDslListener) ExitRelationRecurse(_ *parser.RelationRecurseContex
 	}
 }
 
-func (l *OpenFgaDslListener) EnterRelationRecurseNoDirect(_ *parser.RelationRecurseNoDirectContext) {
+func (l *FGADslListener) EnterRelationRecurseNoDirect(_ *parser.RelationRecurseNoDirectContext) {
 	if l.rewriteStack != nil {
 		l.rewriteStack = append(l.rewriteStack, &stackRelation{
 			Rewrites: l.currentRelation.Rewrites,
@@ -395,7 +395,7 @@ func (l *OpenFgaDslListener) EnterRelationRecurseNoDirect(_ *parser.RelationRecu
 	l.currentRelation.Rewrites = []*fgav1.Userset{}
 }
 
-func (l *OpenFgaDslListener) ExitRelationRecurseNoDirect(_ *parser.RelationRecurseNoDirectContext) {
+func (l *FGADslListener) ExitRelationRecurseNoDirect(_ *parser.RelationRecurseNoDirectContext) {
 	if l.currentRelation == nil {
 		return
 	}
@@ -411,7 +411,7 @@ func (l *OpenFgaDslListener) ExitRelationRecurseNoDirect(_ *parser.RelationRecur
 	}
 }
 
-func (l *OpenFgaDslListener) EnterRelationDefPartials(ctx *parser.RelationDefPartialsContext) {
+func (l *FGADslListener) EnterRelationDefPartials(ctx *parser.RelationDefPartialsContext) {
 	switch {
 	case (len(ctx.AllOR()) > 0):
 		l.currentRelation.Operator = RELATION_DEFINITION_OPERATOR_OR
@@ -424,31 +424,31 @@ func (l *OpenFgaDslListener) EnterRelationDefPartials(ctx *parser.RelationDefPar
 
 //// Error Handling
 
-type OpenFgaDslSyntaxErrorMetadata struct {
+type FGADslSyntaxErrorMetadata struct {
 	symbol      string
 	start, stop int
 }
 
-type OpenFgaDslSyntaxError struct {
+type FGADslSyntaxError struct {
 	line, column int
 	msg          string
-	metadata     *OpenFgaDslSyntaxErrorMetadata
+	metadata     *FGADslSyntaxErrorMetadata
 	e            antlr.RecognitionException //nolint:unused
 }
 
-func (err *OpenFgaDslSyntaxError) Error() string {
+func (err *FGADslSyntaxError) Error() string {
 	return fmt.Sprintf("syntax error at line=%d, column=%d: %s", err.line, err.column, err.msg)
 }
 
-type OpenFgaDslSyntaxMultipleError struct {
+type FGADslSyntaxMultipleError struct {
 	Errors []error
 }
 
-func (err *OpenFgaDslSyntaxMultipleError) Unwrap() []error {
+func (err *FGADslSyntaxMultipleError) Unwrap() []error {
 	return err.Errors
 }
 
-func (err *OpenFgaDslSyntaxMultipleError) Error() string {
+func (err *FGADslSyntaxMultipleError) Error() string {
 	errors := err.Errors
 
 	pluralS := ""
@@ -464,16 +464,16 @@ func (err *OpenFgaDslSyntaxMultipleError) Error() string {
 	return fmt.Sprintf("%d error%s occurred:\n\t* %s\n\n", len(errors), pluralS, strings.Join(errorsString, "\n\t* "))
 }
 
-type OpenFgaDslErrorListener struct {
+type FGADslErrorListener struct {
 	*antlr.DefaultErrorListener // Embed default which ensures we fit the interface
-	Errors                      *OpenFgaDslSyntaxMultipleError
+	Errors                      *FGADslSyntaxMultipleError
 }
 
-func newOpenFgaDslErrorListener() *OpenFgaDslErrorListener {
-	return new(OpenFgaDslErrorListener)
+func newFGADslErrorListener() *FGADslErrorListener {
+	return new(FGADslErrorListener)
 }
 
-func (c *OpenFgaDslErrorListener) SyntaxError(
+func (c *FGADslErrorListener) SyntaxError(
 	_ antlr.Recognizer,
 	offendingSymbol interface{},
 	line, // line is one based, i.e. the first line will be 1
@@ -481,12 +481,12 @@ func (c *OpenFgaDslErrorListener) SyntaxError(
 	msg string,
 	_ antlr.RecognitionException,
 ) {
-	var metadata *OpenFgaDslSyntaxErrorMetadata
+	var metadata *FGADslSyntaxErrorMetadata
 
 	if offendingSymbol != nil {
 		symbol, ok := offendingSymbol.(*antlr.CommonToken)
 		if ok {
-			metadata = &OpenFgaDslSyntaxErrorMetadata{
+			metadata = &FGADslSyntaxErrorMetadata{
 				symbol: symbol.GetText(),
 				start:  symbol.GetStart(),
 				stop:   symbol.GetStop(),
@@ -495,10 +495,10 @@ func (c *OpenFgaDslErrorListener) SyntaxError(
 	}
 
 	if c.Errors == nil {
-		c.Errors = &OpenFgaDslSyntaxMultipleError{}
+		c.Errors = &FGADslSyntaxMultipleError{}
 	}
 
-	c.Errors.Errors = append(c.Errors.Errors, &OpenFgaDslSyntaxError{
+	c.Errors.Errors = append(c.Errors.Errors, &FGADslSyntaxError{
 		line:     line - 1,
 		column:   column,
 		msg:      msg,
@@ -508,7 +508,7 @@ func (c *OpenFgaDslErrorListener) SyntaxError(
 
 ///
 
-func ParseDSL(data string) (*OpenFgaDslListener, *OpenFgaDslErrorListener) {
+func ParseDSL(data string) (*FGADslListener, *FGADslErrorListener) {
 	cleanedLines := []string{}
 
 	for _, line := range strings.Split(data, "\n") {
@@ -528,26 +528,26 @@ func ParseDSL(data string) (*OpenFgaDslListener, *OpenFgaDslErrorListener) {
 
 	cleanedData := strings.TrimRight(strings.Join(cleanedLines, "\n"), "\n")
 	inputStream := antlr.NewInputStream(cleanedData)
-	errorListener := newOpenFgaDslErrorListener()
+	errorListener := newFGADslErrorListener()
 
 	// Create the Lexer
-	lexer := parser.NewOpenFGALexer(inputStream)
+	lexer := parser.NewFGALexer(inputStream)
 	lexer.RemoveErrorListeners()
 	lexer.AddErrorListener(errorListener)
 	stream := antlr.NewCommonTokenStream(lexer, antlr.TokenDefaultChannel)
 
 	// Create the Parser
-	fgaParser := parser.NewOpenFGAParser(stream)
+	fgaParser := parser.NewFGAParser(stream)
 	fgaParser.RemoveErrorListeners()
 	fgaParser.AddErrorListener(errorListener)
 
-	listener := newOpenFgaDslListener()
+	listener := newFGADslListener()
 	antlr.ParseTreeWalkerDefault.Walk(listener, fgaParser.Main())
 
 	return listener, errorListener
 }
 
-// TransformDSLToProto - Converts models authored in FGA DSL syntax to the OpenFGA Authorization Model Protobuf format.
+// TransformDSLToProto - Converts models authored in FGA DSL syntax to the FGA Authorization Model Protobuf format.
 func TransformDSLToProto(data string) (*fgav1.AuthorizationModel, error) {
 	listener, errorListener := ParseDSL(data)
 
@@ -568,7 +568,7 @@ func MustTransformDSLToProto(data string) *fgav1.AuthorizationModel {
 	return model
 }
 
-// TransformDSLToJSON - Converts models authored in FGA DSL syntax to the json syntax accepted by the OpenFGA API.
+// TransformDSLToJSON - Converts models authored in FGA DSL syntax to the json syntax accepted by the FGA API.
 func TransformDSLToJSON(data string) (string, error) {
 	model, err := TransformDSLToProto(data)
 	if err != nil {
@@ -594,7 +594,7 @@ func MustTransformDSLToJSON(data string) string {
 }
 
 // TransformModularDSLToProto - Converts a part of a modular model in DSL syntax to the json syntax accepted by
-// OpenFGA API and also returns the type definitions that are extended in the DSL if any are.
+// FGA API and also returns the type definitions that are extended in the DSL if any are.
 func TransformModularDSLToProto(data string) (*fgav1.AuthorizationModel, map[string]*fgav1.TypeDefinition, error) {
 	listener, errorListener := ParseDSL(data)
 

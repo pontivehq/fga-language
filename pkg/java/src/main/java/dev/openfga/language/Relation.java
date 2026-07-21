@@ -1,7 +1,7 @@
-package dev.openfga.language;
+package dev.fga.language;
 
-import dev.openfga.sdk.api.model.RelationMetadata;
-import dev.openfga.sdk.api.model.Userset;
+import dev.fga.sdk.api.model.RelationMetadata;
+import dev.fga.sdk.api.model.Userset;
 import java.util.List;
 
 final class Relation {

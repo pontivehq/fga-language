@@ -1,10 +1,10 @@
-package dev.openfga.language;
+package dev.fga.language;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
-import dev.openfga.language.util.TestsData;
+import dev.fga.language.util.TestsData;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.params.ParameterizedTest;

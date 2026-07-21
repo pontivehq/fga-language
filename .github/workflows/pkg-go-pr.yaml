@@ -13,8 +13,8 @@ on:
   pull_request:
     paths:
       - "pkg/go/**"
-      - "OpenFGAParser.g4"
-      - "OpenFGALexer.g4"
+      - "FGAParser.g4"
+      - "FGALexer.g4"
       - "tests/**"
       - ".github/workflows/pkg-go-pr.yaml"
       - ".github/workflows/pkg-go-build.yaml"

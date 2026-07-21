@@ -1,280 +1,280 @@
-// Generated from /app/OpenFGAParser.g4 by ANTLR 4.13.1
-package dev.openfga.language.antlr;
+// Generated from /app/FGAParser.g4 by ANTLR 4.13.1
+package dev.fga.language.antlr;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
 
 /**
  * This interface defines a complete listener for a parse tree produced by
- * {@link OpenFGAParser}.
+ * {@link FGAParser}.
  */
-public interface OpenFGAParserListener extends ParseTreeListener {
+public interface FGAParserListener extends ParseTreeListener {
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#main}.
+	 * Enter a parse tree produced by {@link FGAParser#main}.
 	 * @param ctx the parse tree
 	 */
-	void enterMain(OpenFGAParser.MainContext ctx);
+	void enterMain(FGAParser.MainContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#main}.
+	 * Exit a parse tree produced by {@link FGAParser#main}.
 	 * @param ctx the parse tree
 	 */
-	void exitMain(OpenFGAParser.MainContext ctx);
+	void exitMain(FGAParser.MainContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#modelHeader}.
+	 * Enter a parse tree produced by {@link FGAParser#modelHeader}.
 	 * @param ctx the parse tree
 	 */
-	void enterModelHeader(OpenFGAParser.ModelHeaderContext ctx);
+	void enterModelHeader(FGAParser.ModelHeaderContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#modelHeader}.
+	 * Exit a parse tree produced by {@link FGAParser#modelHeader}.
 	 * @param ctx the parse tree
 	 */
-	void exitModelHeader(OpenFGAParser.ModelHeaderContext ctx);
+	void exitModelHeader(FGAParser.ModelHeaderContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#moduleHeader}.
+	 * Enter a parse tree produced by {@link FGAParser#moduleHeader}.
 	 * @param ctx the parse tree
 	 */
-	void enterModuleHeader(OpenFGAParser.ModuleHeaderContext ctx);
+	void enterModuleHeader(FGAParser.ModuleHeaderContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#moduleHeader}.
+	 * Exit a parse tree produced by {@link FGAParser#moduleHeader}.
 	 * @param ctx the parse tree
 	 */
-	void exitModuleHeader(OpenFGAParser.ModuleHeaderContext ctx);
+	void exitModuleHeader(FGAParser.ModuleHeaderContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#typeDefs}.
+	 * Enter a parse tree produced by {@link FGAParser#typeDefs}.
 	 * @param ctx the parse tree
 	 */
-	void enterTypeDefs(OpenFGAParser.TypeDefsContext ctx);
+	void enterTypeDefs(FGAParser.TypeDefsContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#typeDefs}.
+	 * Exit a parse tree produced by {@link FGAParser#typeDefs}.
 	 * @param ctx the parse tree
 	 */
-	void exitTypeDefs(OpenFGAParser.TypeDefsContext ctx);
+	void exitTypeDefs(FGAParser.TypeDefsContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#typeDef}.
+	 * Enter a parse tree produced by {@link FGAParser#typeDef}.
 	 * @param ctx the parse tree
 	 */
-	void enterTypeDef(OpenFGAParser.TypeDefContext ctx);
+	void enterTypeDef(FGAParser.TypeDefContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#typeDef}.
+	 * Exit a parse tree produced by {@link FGAParser#typeDef}.
 	 * @param ctx the parse tree
 	 */
-	void exitTypeDef(OpenFGAParser.TypeDefContext ctx);
+	void exitTypeDef(FGAParser.TypeDefContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationDeclaration}.
+	 * Enter a parse tree produced by {@link FGAParser#relationDeclaration}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationDeclaration(OpenFGAParser.RelationDeclarationContext ctx);
+	void enterRelationDeclaration(FGAParser.RelationDeclarationContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationDeclaration}.
+	 * Exit a parse tree produced by {@link FGAParser#relationDeclaration}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationDeclaration(OpenFGAParser.RelationDeclarationContext ctx);
+	void exitRelationDeclaration(FGAParser.RelationDeclarationContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationName}.
+	 * Enter a parse tree produced by {@link FGAParser#relationName}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationName(OpenFGAParser.RelationNameContext ctx);
+	void enterRelationName(FGAParser.RelationNameContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationName}.
+	 * Exit a parse tree produced by {@link FGAParser#relationName}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationName(OpenFGAParser.RelationNameContext ctx);
+	void exitRelationName(FGAParser.RelationNameContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationDef}.
+	 * Enter a parse tree produced by {@link FGAParser#relationDef}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationDef(OpenFGAParser.RelationDefContext ctx);
+	void enterRelationDef(FGAParser.RelationDefContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationDef}.
+	 * Exit a parse tree produced by {@link FGAParser#relationDef}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationDef(OpenFGAParser.RelationDefContext ctx);
+	void exitRelationDef(FGAParser.RelationDefContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationDefNoDirect}.
+	 * Enter a parse tree produced by {@link FGAParser#relationDefNoDirect}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationDefNoDirect(OpenFGAParser.RelationDefNoDirectContext ctx);
+	void enterRelationDefNoDirect(FGAParser.RelationDefNoDirectContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationDefNoDirect}.
+	 * Exit a parse tree produced by {@link FGAParser#relationDefNoDirect}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationDefNoDirect(OpenFGAParser.RelationDefNoDirectContext ctx);
+	void exitRelationDefNoDirect(FGAParser.RelationDefNoDirectContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationDefPartials}.
+	 * Enter a parse tree produced by {@link FGAParser#relationDefPartials}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationDefPartials(OpenFGAParser.RelationDefPartialsContext ctx);
+	void enterRelationDefPartials(FGAParser.RelationDefPartialsContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationDefPartials}.
+	 * Exit a parse tree produced by {@link FGAParser#relationDefPartials}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationDefPartials(OpenFGAParser.RelationDefPartialsContext ctx);
+	void exitRelationDefPartials(FGAParser.RelationDefPartialsContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationDefGrouping}.
+	 * Enter a parse tree produced by {@link FGAParser#relationDefGrouping}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationDefGrouping(OpenFGAParser.RelationDefGroupingContext ctx);
+	void enterRelationDefGrouping(FGAParser.RelationDefGroupingContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationDefGrouping}.
+	 * Exit a parse tree produced by {@link FGAParser#relationDefGrouping}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationDefGrouping(OpenFGAParser.RelationDefGroupingContext ctx);
+	void exitRelationDefGrouping(FGAParser.RelationDefGroupingContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationRecurse}.
+	 * Enter a parse tree produced by {@link FGAParser#relationRecurse}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationRecurse(OpenFGAParser.RelationRecurseContext ctx);
+	void enterRelationRecurse(FGAParser.RelationRecurseContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationRecurse}.
+	 * Exit a parse tree produced by {@link FGAParser#relationRecurse}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationRecurse(OpenFGAParser.RelationRecurseContext ctx);
+	void exitRelationRecurse(FGAParser.RelationRecurseContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationRecurseNoDirect}.
+	 * Enter a parse tree produced by {@link FGAParser#relationRecurseNoDirect}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationRecurseNoDirect(OpenFGAParser.RelationRecurseNoDirectContext ctx);
+	void enterRelationRecurseNoDirect(FGAParser.RelationRecurseNoDirectContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationRecurseNoDirect}.
+	 * Exit a parse tree produced by {@link FGAParser#relationRecurseNoDirect}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationRecurseNoDirect(OpenFGAParser.RelationRecurseNoDirectContext ctx);
+	void exitRelationRecurseNoDirect(FGAParser.RelationRecurseNoDirectContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationDefDirectAssignment}.
+	 * Enter a parse tree produced by {@link FGAParser#relationDefDirectAssignment}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationDefDirectAssignment(OpenFGAParser.RelationDefDirectAssignmentContext ctx);
+	void enterRelationDefDirectAssignment(FGAParser.RelationDefDirectAssignmentContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationDefDirectAssignment}.
+	 * Exit a parse tree produced by {@link FGAParser#relationDefDirectAssignment}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationDefDirectAssignment(OpenFGAParser.RelationDefDirectAssignmentContext ctx);
+	void exitRelationDefDirectAssignment(FGAParser.RelationDefDirectAssignmentContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationDefRewrite}.
+	 * Enter a parse tree produced by {@link FGAParser#relationDefRewrite}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationDefRewrite(OpenFGAParser.RelationDefRewriteContext ctx);
+	void enterRelationDefRewrite(FGAParser.RelationDefRewriteContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationDefRewrite}.
+	 * Exit a parse tree produced by {@link FGAParser#relationDefRewrite}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationDefRewrite(OpenFGAParser.RelationDefRewriteContext ctx);
+	void exitRelationDefRewrite(FGAParser.RelationDefRewriteContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationDefTypeRestriction}.
+	 * Enter a parse tree produced by {@link FGAParser#relationDefTypeRestriction}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationDefTypeRestriction(OpenFGAParser.RelationDefTypeRestrictionContext ctx);
+	void enterRelationDefTypeRestriction(FGAParser.RelationDefTypeRestrictionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationDefTypeRestriction}.
+	 * Exit a parse tree produced by {@link FGAParser#relationDefTypeRestriction}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationDefTypeRestriction(OpenFGAParser.RelationDefTypeRestrictionContext ctx);
+	void exitRelationDefTypeRestriction(FGAParser.RelationDefTypeRestrictionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#relationDefTypeRestrictionBase}.
+	 * Enter a parse tree produced by {@link FGAParser#relationDefTypeRestrictionBase}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationDefTypeRestrictionBase(OpenFGAParser.RelationDefTypeRestrictionBaseContext ctx);
+	void enterRelationDefTypeRestrictionBase(FGAParser.RelationDefTypeRestrictionBaseContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#relationDefTypeRestrictionBase}.
+	 * Exit a parse tree produced by {@link FGAParser#relationDefTypeRestrictionBase}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationDefTypeRestrictionBase(OpenFGAParser.RelationDefTypeRestrictionBaseContext ctx);
+	void exitRelationDefTypeRestrictionBase(FGAParser.RelationDefTypeRestrictionBaseContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#conditions}.
+	 * Enter a parse tree produced by {@link FGAParser#conditions}.
 	 * @param ctx the parse tree
 	 */
-	void enterConditions(OpenFGAParser.ConditionsContext ctx);
+	void enterConditions(FGAParser.ConditionsContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#conditions}.
+	 * Exit a parse tree produced by {@link FGAParser#conditions}.
 	 * @param ctx the parse tree
 	 */
-	void exitConditions(OpenFGAParser.ConditionsContext ctx);
+	void exitConditions(FGAParser.ConditionsContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#condition}.
+	 * Enter a parse tree produced by {@link FGAParser#condition}.
 	 * @param ctx the parse tree
 	 */
-	void enterCondition(OpenFGAParser.ConditionContext ctx);
+	void enterCondition(FGAParser.ConditionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#condition}.
+	 * Exit a parse tree produced by {@link FGAParser#condition}.
 	 * @param ctx the parse tree
 	 */
-	void exitCondition(OpenFGAParser.ConditionContext ctx);
+	void exitCondition(FGAParser.ConditionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#conditionName}.
+	 * Enter a parse tree produced by {@link FGAParser#conditionName}.
 	 * @param ctx the parse tree
 	 */
-	void enterConditionName(OpenFGAParser.ConditionNameContext ctx);
+	void enterConditionName(FGAParser.ConditionNameContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#conditionName}.
+	 * Exit a parse tree produced by {@link FGAParser#conditionName}.
 	 * @param ctx the parse tree
 	 */
-	void exitConditionName(OpenFGAParser.ConditionNameContext ctx);
+	void exitConditionName(FGAParser.ConditionNameContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#conditionParameter}.
+	 * Enter a parse tree produced by {@link FGAParser#conditionParameter}.
 	 * @param ctx the parse tree
 	 */
-	void enterConditionParameter(OpenFGAParser.ConditionParameterContext ctx);
+	void enterConditionParameter(FGAParser.ConditionParameterContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#conditionParameter}.
+	 * Exit a parse tree produced by {@link FGAParser#conditionParameter}.
 	 * @param ctx the parse tree
 	 */
-	void exitConditionParameter(OpenFGAParser.ConditionParameterContext ctx);
+	void exitConditionParameter(FGAParser.ConditionParameterContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#parameterName}.
+	 * Enter a parse tree produced by {@link FGAParser#parameterName}.
 	 * @param ctx the parse tree
 	 */
-	void enterParameterName(OpenFGAParser.ParameterNameContext ctx);
+	void enterParameterName(FGAParser.ParameterNameContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#parameterName}.
+	 * Exit a parse tree produced by {@link FGAParser#parameterName}.
 	 * @param ctx the parse tree
 	 */
-	void exitParameterName(OpenFGAParser.ParameterNameContext ctx);
+	void exitParameterName(FGAParser.ParameterNameContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#parameterType}.
+	 * Enter a parse tree produced by {@link FGAParser#parameterType}.
 	 * @param ctx the parse tree
 	 */
-	void enterParameterType(OpenFGAParser.ParameterTypeContext ctx);
+	void enterParameterType(FGAParser.ParameterTypeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#parameterType}.
+	 * Exit a parse tree produced by {@link FGAParser#parameterType}.
 	 * @param ctx the parse tree
 	 */
-	void exitParameterType(OpenFGAParser.ParameterTypeContext ctx);
+	void exitParameterType(FGAParser.ParameterTypeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#multiLineComment}.
+	 * Enter a parse tree produced by {@link FGAParser#multiLineComment}.
 	 * @param ctx the parse tree
 	 */
-	void enterMultiLineComment(OpenFGAParser.MultiLineCommentContext ctx);
+	void enterMultiLineComment(FGAParser.MultiLineCommentContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#multiLineComment}.
+	 * Exit a parse tree produced by {@link FGAParser#multiLineComment}.
 	 * @param ctx the parse tree
 	 */
-	void exitMultiLineComment(OpenFGAParser.MultiLineCommentContext ctx);
+	void exitMultiLineComment(FGAParser.MultiLineCommentContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#identifier}.
+	 * Enter a parse tree produced by {@link FGAParser#identifier}.
 	 * @param ctx the parse tree
 	 */
-	void enterIdentifier(OpenFGAParser.IdentifierContext ctx);
+	void enterIdentifier(FGAParser.IdentifierContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#identifier}.
+	 * Exit a parse tree produced by {@link FGAParser#identifier}.
 	 * @param ctx the parse tree
 	 */
-	void exitIdentifier(OpenFGAParser.IdentifierContext ctx);
+	void exitIdentifier(FGAParser.IdentifierContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#extended_identifier}.
+	 * Enter a parse tree produced by {@link FGAParser#extended_identifier}.
 	 * @param ctx the parse tree
 	 */
-	void enterExtended_identifier(OpenFGAParser.Extended_identifierContext ctx);
+	void enterExtended_identifier(FGAParser.Extended_identifierContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#extended_identifier}.
+	 * Exit a parse tree produced by {@link FGAParser#extended_identifier}.
 	 * @param ctx the parse tree
 	 */
-	void exitExtended_identifier(OpenFGAParser.Extended_identifierContext ctx);
+	void exitExtended_identifier(FGAParser.Extended_identifierContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link OpenFGAParser#conditionExpression}.
+	 * Enter a parse tree produced by {@link FGAParser#conditionExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterConditionExpression(OpenFGAParser.ConditionExpressionContext ctx);
+	void enterConditionExpression(FGAParser.ConditionExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link OpenFGAParser#conditionExpression}.
+	 * Exit a parse tree produced by {@link FGAParser#conditionExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitConditionExpression(OpenFGAParser.ConditionExpressionContext ctx);
+	void exitConditionExpression(FGAParser.ConditionExpressionContext ctx);
 }

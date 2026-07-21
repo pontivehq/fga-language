@@ -1,4 +1,4 @@
-package dev.openfga.language;
+package dev.fga.language;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.MapperFeature;

@@ -1,6 +1,6 @@
-package dev.openfga.language.validation;
+package dev.fga.language.validation;
 
-import dev.openfga.language.errors.*;
+import dev.fga.language.errors.*;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;

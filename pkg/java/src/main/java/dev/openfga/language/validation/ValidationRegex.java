@@ -1,4 +1,4 @@
-package dev.openfga.language.validation;
+package dev.fga.language.validation;
 
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;

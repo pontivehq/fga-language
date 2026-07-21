@@ -1,9 +1,9 @@
 // ModelUtilsTest.java
-package dev.openfga.language.utils;
+package dev.fga.language.utils;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import dev.openfga.sdk.api.model.*;
+import dev.fga.sdk.api.model.*;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;

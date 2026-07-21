@@ -86,7 +86,7 @@ func TransformModuleFilesToModel( //nolint:funlen,gocognit,cyclop
 
 		mdl, typeDefExtensions, err := TransformModularDSLToProto(module.Contents)
 		if err != nil {
-			var syntaxError *OpenFgaDslSyntaxMultipleError
+			var syntaxError *FGADslSyntaxMultipleError
 			if errors.As(err, &syntaxError) {
 				transformErrors.Errors = append(transformErrors.Errors, syntaxError.Errors...)
 			}

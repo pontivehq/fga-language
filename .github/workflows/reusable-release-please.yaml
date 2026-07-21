@@ -69,7 +69,7 @@ jobs:
 
       - name: Configure git identity
         run: |
-          git config user.name "openfga-releaser-bot"
+          git config user.name "fga-releaser-bot"
           git config user.email "${{ steps.import-gpg.outputs.email }}"
           git config commit.gpgSign true
 
@@ -259,7 +259,7 @@ jobs:
 
       - name: Configure git identity
         run: |
-          git config user.name "openfga-releaser-bot"
+          git config user.name "fga-releaser-bot"
           git config user.email "${{ steps.import-gpg.outputs.email }}"
           git config tag.gpgSign true
 

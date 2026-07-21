@@ -1,6 +1,6 @@
-package dev.openfga.language;
+package dev.fga.language;
 
-import dev.openfga.sdk.api.model.RelationReference;
+import dev.fga.sdk.api.model.RelationReference;
 
 class PartialRelationReference {
     private String type;

@@ -5,7 +5,7 @@ server: https://app.fossa.com
 project:
   id: github.com/revotech-group/fga-language
   name: github.com/revotech-group/fga-language
-  link: openfga.dev
+  link: fga.dev
   url: github.com/revotech-group/fga-language
 
 paths:

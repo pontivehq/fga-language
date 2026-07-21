@@ -30,12 +30,12 @@
     "pkg/js": {
       "release-type": "node",
       "component": "pkg/js",
-      "package-name": "@openfga/syntax-transformer"
+      "package-name": "@fga/syntax-transformer"
     },
     "pkg/java": {
       "release-type": "java",
       "component": "pkg/java",
-      "package-name": "openfga-language",
+      "package-name": "fga-language",
       "skip-snapshot": true,
       "extra-files": ["build.gradle"]
     }

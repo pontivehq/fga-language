@@ -7,7 +7,7 @@ import {
 import { DSLSyntaxError, DSLSyntaxSingleError, ModelValidationError, ModelValidationSingleError } from "../errors";
 import { validateDSL, validateJSON } from "../validator";
 import { transformDSLToJSONObject } from "../transformer";
-import { AuthorizationModel } from "@openfga/sdk";
+import { AuthorizationModel } from "@fga/sdk";
 
 describe("validateDSL", () => {
   const syntacticTests = loadDSLSyntaxErrorTestCases();

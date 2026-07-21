@@ -1,5 +1,5 @@
 import { getModuleForObjectTypeRelation, isRelationAssignable, isModelModular } from "./model_utils";
-import { AuthorizationModel, TypeDefinition, Userset, Usersets, Difference } from "@openfga/sdk";
+import { AuthorizationModel, TypeDefinition, Userset, Usersets, Difference } from "@fga/sdk";
 import { describe } from "@jest/globals";
 
 describe("model_utils", () => {

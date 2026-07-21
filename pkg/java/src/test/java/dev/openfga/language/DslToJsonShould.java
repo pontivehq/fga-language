@@ -1,13 +1,13 @@
-package dev.openfga.language;
+package dev.fga.language;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
-import dev.openfga.language.errors.DslErrorsException;
-import dev.openfga.language.errors.SyntaxError;
-import dev.openfga.language.util.TestsData;
-import dev.openfga.sdk.api.model.AuthorizationModel;
+import dev.fga.language.errors.DslErrorsException;
+import dev.fga.language.errors.SyntaxError;
+import dev.fga.language.util.TestsData;
+import dev.fga.sdk.api.model.AuthorizationModel;
 import java.util.Collection;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Assumptions;

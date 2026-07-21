@@ -12,8 +12,8 @@ on:
   pull_request:
     paths:
       - "pkg/java/**"
-      - "OpenFGAParser.g4"
-      - "OpenFGALexer.g4"
+      - "FGAParser.g4"
+      - "FGALexer.g4"
       - "tests/**"
       - ".github/workflows/pkg-java-pr.yaml"
       - ".github/workflows/pkg-java-build.yaml"

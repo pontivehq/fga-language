@@ -1,14 +1,14 @@
-package dev.openfga.language;
+package dev.fga.language;
 
 import com.fasterxml.jackson.core.JsonLocation;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import com.fasterxml.jackson.dataformat.yaml.YAMLParser;
-import dev.openfga.language.errors.ErrorProperties;
-import dev.openfga.language.errors.ModFileValidationError;
-import dev.openfga.language.errors.ModFileValidationSingleError;
-import dev.openfga.language.errors.StartEnd;
+import dev.fga.language.errors.ErrorProperties;
+import dev.fga.language.errors.ModFileValidationError;
+import dev.fga.language.errors.ModFileValidationSingleError;
+import dev.fga.language.errors.StartEnd;
 import java.io.IOException;
 import java.net.URLDecoder;
 import java.util.ArrayList;

@@ -1,7 +1,7 @@
-package dev.openfga.language;
+package dev.fga.language;
 
-import dev.openfga.sdk.api.model.ConditionParamTypeRef;
-import dev.openfga.sdk.api.model.TypeName;
+import dev.fga.sdk.api.model.ConditionParamTypeRef;
+import dev.fga.sdk.api.model.TypeName;
 import java.util.ArrayList;
 import java.util.List;
 

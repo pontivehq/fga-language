@@ -1,17 +1,17 @@
-package dev.openfga.language;
+package dev.fga.language;
 
-import dev.openfga.language.antlr.OpenFGAParser;
-import dev.openfga.language.antlr.OpenFGAParserBaseListener;
-import dev.openfga.sdk.api.model.*;
+import dev.fga.language.antlr.FGAParser;
+import dev.fga.language.antlr.FGAParserBaseListener;
+import dev.fga.sdk.api.model.*;
 import java.util.*;
 
-public class OpenFgaDslListener extends OpenFGAParserBaseListener {
+public class FGADslListener extends FGAParserBaseListener {
     private static final String RELATION_DEFINITION_OPERATOR_OR = "or";
     private static final String RELATION_DEFINITION_OPERATOR_AND = "and";
     private static final String RELATION_DEFINITION_OPERATOR_BUT_NOT = "but not";
 
     private final AuthorizationModel authorizationModel = new AuthorizationModel();
-    private final OpenFGAParser parser;
+    private final FGAParser parser;
     private TypeDefinition currentTypeDef = null;
     private Relation currentRelation = null;
     private Condition currentCondition = null;
@@ -20,7 +20,7 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
 
     private Deque<StackRelation> rewriteStack = null;
 
-    public OpenFgaDslListener(OpenFGAParser parser) {
+    public FGADslListener(FGAParser parser) {
         this.parser = parser;
     }
 
@@ -53,29 +53,29 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void enterMain(OpenFGAParser.MainContext ctx) {
+    public void enterMain(FGAParser.MainContext ctx) {
         authorizationModel.setConditions(new HashMap<>());
     }
 
     @Override
-    public void exitModelHeader(OpenFGAParser.ModelHeaderContext ctx) {
+    public void exitModelHeader(FGAParser.ModelHeaderContext ctx) {
         if (ctx.SCHEMA_VERSION() != null) {
             authorizationModel.setSchemaVersion(ctx.SCHEMA_VERSION().getText());
         }
     }
 
     @Override
-    public void exitModuleHeader(OpenFGAParser.ModuleHeaderContext ctx) {
+    public void exitModuleHeader(FGAParser.ModuleHeaderContext ctx) {
         this.isModularModel = true;
     }
 
     @Override
-    public void enterTypeDefs(OpenFGAParser.TypeDefsContext ctx) {
+    public void enterTypeDefs(FGAParser.TypeDefsContext ctx) {
         this.authorizationModel.setTypeDefinitions(new ArrayList<>());
     }
 
     @Override
-    public void enterTypeDef(OpenFGAParser.TypeDefContext ctx) {
+    public void enterTypeDef(FGAParser.TypeDefContext ctx) {
         if (ctx.typeName == null) {
             return;
         }
@@ -91,12 +91,12 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void enterConditions(OpenFGAParser.ConditionsContext ctx) {
+    public void enterConditions(FGAParser.ConditionsContext ctx) {
         authorizationModel.setConditions(new HashMap<>());
     }
 
     @Override
-    public void enterCondition(OpenFGAParser.ConditionContext ctx) {
+    public void enterCondition(FGAParser.ConditionContext ctx) {
         if (ctx.conditionName() == null) {
             return;
         }
@@ -111,7 +111,7 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void exitConditionParameter(OpenFGAParser.ConditionParameterContext ctx) {
+    public void exitConditionParameter(FGAParser.ConditionParameterContext ctx) {
         if (ctx.parameterName() == null || ctx.parameterType() == null) {
             return;
         }
@@ -152,12 +152,12 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void exitConditionExpression(OpenFGAParser.ConditionExpressionContext ctx) {
+    public void exitConditionExpression(FGAParser.ConditionExpressionContext ctx) {
         currentCondition.setExpression(ctx.getText().trim());
     }
 
     @Override
-    public void exitCondition(OpenFGAParser.ConditionContext ctx) {
+    public void exitCondition(FGAParser.ConditionContext ctx) {
         if (currentCondition != null) {
             authorizationModel.getConditions().put(currentCondition.getName(), currentCondition);
             currentCondition = null;
@@ -165,7 +165,7 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void exitTypeDef(OpenFGAParser.TypeDefContext ctx) {
+    public void exitTypeDef(FGAParser.TypeDefContext ctx) {
         if (currentTypeDef == null) {
             return;
         }
@@ -196,14 +196,14 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void enterRelationDeclaration(OpenFGAParser.RelationDeclarationContext ctx) {
+    public void enterRelationDeclaration(FGAParser.RelationDeclarationContext ctx) {
         currentRelation = new Relation(
                 null, new ArrayList<>(), null, new RelationMetadata().directlyRelatedUserTypes(new ArrayList<>()));
         rewriteStack = new ArrayDeque<>();
     }
 
     @Override
-    public void exitRelationDeclaration(OpenFGAParser.RelationDeclarationContext ctx) {
+    public void exitRelationDeclaration(FGAParser.RelationDeclarationContext ctx) {
         if (ctx.relationName() == null) {
             return;
         }
@@ -229,18 +229,18 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void enterRelationDefDirectAssignment(OpenFGAParser.RelationDefDirectAssignmentContext ctx) {
+    public void enterRelationDefDirectAssignment(FGAParser.RelationDefDirectAssignmentContext ctx) {
         currentRelation.setTypeInfo(new RelationMetadata().directlyRelatedUserTypes(new ArrayList<>()));
     }
 
     @Override
-    public void exitRelationDefDirectAssignment(OpenFGAParser.RelationDefDirectAssignmentContext ctx) {
+    public void exitRelationDefDirectAssignment(FGAParser.RelationDefDirectAssignmentContext ctx) {
         var partialRewrite = new Userset()._this(new HashMap<>());
         currentRelation.getRewrites().add(partialRewrite);
     }
 
     @Override
-    public void exitRelationDefTypeRestriction(OpenFGAParser.RelationDefTypeRestrictionContext ctx) {
+    public void exitRelationDefTypeRestriction(FGAParser.RelationDefTypeRestrictionContext ctx) {
 
         var baseRestriction = ctx.relationDefTypeRestrictionBase();
         if (baseRestriction == null) {
@@ -273,7 +273,7 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void exitRelationDefRewrite(OpenFGAParser.RelationDefRewriteContext ctx) {
+    public void exitRelationDefRewrite(FGAParser.RelationDefRewriteContext ctx) {
         var computedUserset = new ObjectRelation().relation(ctx.rewriteComputedusersetName.getText());
 
         var partialRewrite = ctx.rewriteTuplesetName == null
@@ -287,7 +287,7 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void exitRelationRecurse(OpenFGAParser.RelationRecurseContext ctx) {
+    public void exitRelationRecurse(FGAParser.RelationRecurseContext ctx) {
         if (currentRelation == null) {
             return;
         }
@@ -304,7 +304,7 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void enterRelationRecurseNoDirect(OpenFGAParser.RelationRecurseNoDirectContext ctx) {
+    public void enterRelationRecurseNoDirect(FGAParser.RelationRecurseNoDirectContext ctx) {
         if (rewriteStack != null) {
             rewriteStack.add(new StackRelation(currentRelation.getRewrites(), currentRelation.getOperator()));
         }
@@ -313,7 +313,7 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void exitRelationRecurseNoDirect(OpenFGAParser.RelationRecurseNoDirectContext ctx) {
+    public void exitRelationRecurseNoDirect(FGAParser.RelationRecurseNoDirectContext ctx) {
         if (currentRelation == null) {
             return;
         }
@@ -332,7 +332,7 @@ public class OpenFgaDslListener extends OpenFGAParserBaseListener {
     }
 
     @Override
-    public void enterRelationDefPartials(OpenFGAParser.RelationDefPartialsContext ctx) {
+    public void enterRelationDefPartials(FGAParser.RelationDefPartialsContext ctx) {
         if (!ctx.OR().isEmpty()) {
             currentRelation.setOperator(RELATION_DEFINITION_OPERATOR_OR);
         } else if (!ctx.AND().isEmpty()) {

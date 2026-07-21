@@ -1,13 +1,13 @@
-package dev.openfga.language;
+package dev.fga.language;
 
 import static java.util.stream.Collectors.joining;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
-import dev.openfga.language.errors.ModFileValidationError;
-import dev.openfga.language.errors.ModFileValidationSingleError;
-import dev.openfga.language.util.TestsData;
+import dev.fga.language.errors.ModFileValidationError;
+import dev.fga.language.errors.ModFileValidationSingleError;
+import dev.fga.language.util.TestsData;
 import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Assumptions;

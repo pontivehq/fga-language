@@ -1,7 +1,7 @@
-package dev.openfga.language.util;
+package dev.fga.language.util;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import dev.openfga.language.errors.StartEnd;
+import dev.fga.language.errors.StartEnd;
 
 public final class ExpectedError {
     @JsonProperty("msg")

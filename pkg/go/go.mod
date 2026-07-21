@@ -6,7 +6,7 @@ require (
 	github.com/antlr4-go/antlr/v4 v4.13.1
 	github.com/google/go-cmp v0.7.0
 	github.com/oklog/ulid/v2 v2.1.1
-	github.com/revotech-group/fga-api/proto v0.0.0-20260721094357-c9943b9bdb9a
+	github.com/revotech-group/fga-api/proto v0.0.0-20260721095653-1c5579133261
 	github.com/stretchr/testify v1.11.1
 	gonum.org/v1/gonum v0.17.0
 	google.golang.org/protobuf v1.36.11

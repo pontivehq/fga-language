@@ -1,4 +1,4 @@
-lexer grammar OpenFGALexer;
+lexer grammar FGALexer;
 
 tokens {
 	COLON,

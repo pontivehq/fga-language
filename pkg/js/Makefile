@@ -1,4 +1,4 @@
-BINARY_NAME=openfga-language
+BINARY_NAME=fga-language
 DOCKER_BINARY=docker
 
 all: build

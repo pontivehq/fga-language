@@ -1,4 +1,4 @@
-package dev.openfga.language.errors;
+package dev.fga.language.errors;
 
 import org.antlr.v4.runtime.RecognitionException;
 

@@ -1,13 +1,13 @@
-# OpenFGA Language - JS
+# FGA Language - JS
 
-Javascript implementation of ANTLR Grammar for the OpenFGA DSL and parser from and to the OpenFGA JSON Syntax
+Javascript implementation of ANTLR Grammar for the FGA DSL and parser from and to the FGA JSON Syntax
 
-[![@openfga/syntax-transformer](https://img.shields.io/npm/v/%40openfga%2Fsyntax-transformer/beta?label=%40openfga%2Fsyntax-transformer&style=flat-square)](https://www.npmjs.com/package/@openfga/syntax-transformer)
+[![@fga/syntax-transformer](https://img.shields.io/npm/v/%40fga%2Fsyntax-transformer/beta?label=%40fga%2Fsyntax-transformer&style=flat-square)](https://www.npmjs.com/package/@fga/syntax-transformer)
 
 ## Installation
 
 ```bash
-npm install @openfga/syntax-transformer
+npm install @fga/syntax-transformer
 ```
 
 ### Supported Node.js Versions
@@ -21,7 +21,7 @@ For details on the supported Node.js versions and our support policy, see [SUPPO
 Example transform DSL model to JSON, and from JSON to DSL.
 
 ```typescript
-import { transformer } from "@openfga/syntax-transformer";
+import { transformer } from "@fga/syntax-transformer";
 
 let dslString = `model
   schema 1.1
@@ -43,7 +43,7 @@ const generatedDsl = transformer.transformJSONStringToDSL(generatedJsonString);
 ### Transform Mod File to JSON
 
 ```typescript
-import { transformer } from "@openfga/syntax-transformer";
+import { transformer } from "@fga/syntax-transformer";
 
 ...
 
@@ -60,7 +60,7 @@ const jsonModFile = transformer.TransformModFile(modFileContents)
 ### Transform set of Modules To Model
 
 ```typescript
-import { transformer } from "@openfga/syntax-transformer";
+import { transformer } from "@fga/syntax-transformer";
 
 ...
 
@@ -125,7 +125,7 @@ const jsonModel = transformer.transformModuleFilesToModel(files, "1.2");
 ### Validation
 
 ```typescript
-import { errors, validator } from "@openfga/syntax-transformer";
+import { errors, validator } from "@fga/syntax-transformer";
 
 ...
 

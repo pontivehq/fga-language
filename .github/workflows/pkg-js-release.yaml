@@ -42,7 +42,7 @@ jobs:
           node-version: ${{ env.TARGET_NODE_VERSION }}
           cache: "npm"
           registry-url: "https://registry.npmjs.org"
-          scope: "@openfga"
+          scope: "@fga"
           cache-dependency-path: ./pkg/js/package-lock.json 
 
       - name: Install dependencies
