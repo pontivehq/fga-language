@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	language "github.com/openfga/language/pkg/go/transformer"
+	language "github.com/revotech-group/fga-language/pkg/go/transformer"
 )
 
 func TestUsersetWeightDirect(t *testing.T) {

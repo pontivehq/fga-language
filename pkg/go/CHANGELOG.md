@@ -1,14 +1,14 @@
 # Changelog
 
-## [0.3.1](https://github.com/openfga/language/compare/pkg/go/v0.3.0...pkg/go/v0.3.1) (2026-07-06)
+## [0.3.1](https://github.com/revotech-group/fga-language/compare/pkg/go/v0.3.0...pkg/go/v0.3.1) (2026-07-06)
 
 
 ### Added
 
-* allow '-' and '/' in object IDs ([#624](https://github.com/openfga/language/issues/624)) ([e9a8cce](https://github.com/openfga/language/commit/e9a8cce18daf33b83d394a20daf96292c1bf9a54)), closes [#437](https://github.com/openfga/language/issues/437)
+* allow '-' and '/' in object IDs ([#624](https://github.com/revotech-group/fga-language/issues/624)) ([e9a8cce](https://github.com/revotech-group/fga-language/commit/e9a8cce18daf33b83d394a20daf96292c1bf9a54)), closes [#437](https://github.com/revotech-group/fga-language/issues/437)
 
 
-## [0.3.0](https://github.com/openfga/language/compare/pkg/go/v0.2.1...pkg/go/v0.3.0) (2026-06-16)
+## [0.3.0](https://github.com/revotech-group/fga-language/compare/pkg/go/v0.2.1...pkg/go/v0.3.0) (2026-06-16)
 
 > [!WARNING]  
 > **BREAKING CHANGES**:
@@ -17,12 +17,12 @@
 
 ### Changed
 
-* **pkg/go/transformer:** replace go-multierror with stdlib ([#601](https://github.com/openfga/language/issues/601)) ([7fd286c](https://github.com/openfga/language/commit/7fd286c295788871e8333f42bb5e0ee2e27074e4))
+* **pkg/go/transformer:** replace go-multierror with stdlib ([#601](https://github.com/revotech-group/fga-language/issues/601)) ([7fd286c](https://github.com/revotech-group/fga-language/commit/7fd286c295788871e8333f42bb5e0ee2e27074e4))
 
 
 ## pkg/go/v0.2.1
 
-### [v0.2.1](https://github.com/openfga/language/compare/pkg/go/v0.2.0-beta.2...pkg/go/v0.2.1) (2026-03-25)
+### [v0.2.1](https://github.com/revotech-group/fga-language/compare/pkg/go/v0.2.0-beta.2...pkg/go/v0.2.1) (2026-03-25)
 
 Added:
 - Functionality to validate the write relation between a node and a UserType (#518)
@@ -45,7 +45,7 @@ Fixed:
 
 ## pkg/go/v0.2.0-beta.2
 
-### [v0.2.0-beta.2](https://github.com/openfga/language/compare/pkg/go/v0.2.0-beta.1...pkg/go/v0.2.0-beta.2) (2024-09-09)
+### [v0.2.0-beta.2](https://github.com/revotech-group/fga-language/compare/pkg/go/v0.2.0-beta.1...pkg/go/v0.2.0-beta.2) (2024-09-09)
 
 Fixed:
 
@@ -53,7 +53,7 @@ Fixed:
 
 ## pkg/go/v0.2.0-beta.1
 
-### [v0.2.0-beta.1](https://github.com/openfga/language/compare/pkg/go/v0.2.0-beta.0...pkg/go/v0.2.0-beta.1) (2024-09-06)
+### [v0.2.0-beta.1](https://github.com/revotech-group/fga-language/compare/pkg/go/v0.2.0-beta.0...pkg/go/v0.2.0-beta.1) (2024-09-06)
 
 Added:
 - Add `GetModuleForObjectTypeRelation` utility method (#336)
@@ -61,12 +61,12 @@ Added:
 - Add utility validators for tuple fields and condition names (#294)
 - Add an initial implementation of a model graph (#307,#308,#309,#310,#316,#317,#321,#322,#330)
 
-Note: this version does not include the validation logic that the JS and Java ports have. See issue: https://github.com/openfga/language/issues/99
+Note: this version does not include the validation logic that the JS and Java ports have. See issue: https://github.com/revotech-group/fga-language/issues/99
 
 ## pkg/go/v0.2.0-beta.0
 
-### [v0.2.0-beta.0](https://github.com/openfga/language/tree/a3958b8187145f3a1f98f1d7334ba49411521cc8/pkg/go) (2024-06-12)
+### [v0.2.0-beta.0](https://github.com/revotech-group/fga-language/tree/a3958b8187145f3a1f98f1d7334ba49411521cc8/pkg/go) (2024-06-12)
 
 - Initial release
 
-Note: this version does not include the validation logic that the JS and Java ports have. See issue: https://github.com/openfga/language/issues/99
+Note: this version does not include the validation logic that the JS and Java ports have. See issue: https://github.com/revotech-group/fga-language/issues/99
