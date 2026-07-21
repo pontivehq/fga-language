@@ -9,7 +9,7 @@ import (
 
 	"google.golang.org/protobuf/encoding/protojson"
 
-	openfgav1 "github.com/revotech-group/fga-api/proto/openfga/v1"
+	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
 
 	"github.com/revotech-group/fga-language/pkg/go/errors"
 )
@@ -26,7 +26,7 @@ func (v *DirectAssignmentValidator) occurrences() int {
 	return v.occurred
 }
 
-func (v *DirectAssignmentValidator) isFirstPosition(userset *openfgav1.Userset) bool { //nolint:cyclop
+func (v *DirectAssignmentValidator) isFirstPosition(userset *fgav1.Userset) bool { //nolint:cyclop
 	if userset.GetThis() != nil {
 		return true
 	}
@@ -68,7 +68,7 @@ func (v *DirectAssignmentValidator) isFirstPosition(userset *openfgav1.Userset) 
 	return false
 }
 
-func parseTypeRestriction(restriction *openfgav1.RelationReference) string {
+func parseTypeRestriction(restriction *fgav1.RelationReference) string {
 	typeName := restriction.GetType()
 	relation := restriction.GetRelation()
 	wildcard := restriction.GetWildcard()
@@ -90,7 +90,7 @@ func parseTypeRestriction(restriction *openfgav1.RelationReference) string {
 	return typeRestriction
 }
 
-func parseTypeRestrictions(restrictions []*openfgav1.RelationReference) []string {
+func parseTypeRestrictions(restrictions []*fgav1.RelationReference) []string {
 	parsedTypeRestrictions := []string{}
 	for index := 0; index < len(restrictions); index++ {
 		parsedTypeRestrictions = append(parsedTypeRestrictions, parseTypeRestriction(restrictions[index]))
@@ -99,13 +99,13 @@ func parseTypeRestrictions(restrictions []*openfgav1.RelationReference) []string
 	return parsedTypeRestrictions
 }
 
-func parseThis(typeRestrictions []*openfgav1.RelationReference) string {
+func parseThis(typeRestrictions []*fgav1.RelationReference) string {
 	parsedTypeRestrictions := parseTypeRestrictions(typeRestrictions)
 
 	return fmt.Sprintf("[%v]", strings.Join(parsedTypeRestrictions, ", "))
 }
 
-func parseTupleToUserset(relationDefinition *openfgav1.Userset) string {
+func parseTupleToUserset(relationDefinition *fgav1.Userset) string {
 	return fmt.Sprintf(
 		"%v from %v",
 		relationDefinition.GetTupleToUserset().GetComputedUserset().GetRelation(),
@@ -113,15 +113,15 @@ func parseTupleToUserset(relationDefinition *openfgav1.Userset) string {
 	)
 }
 
-func parseComputedUserset(relationDefinition *openfgav1.Userset) string {
+func parseComputedUserset(relationDefinition *fgav1.Userset) string {
 	return relationDefinition.GetComputedUserset().GetRelation()
 }
 
 func parseDifference(
 	typeName string,
 	relationName string,
-	relationDefinition *openfgav1.Userset,
-	typeRestrictions []*openfgav1.RelationReference,
+	relationDefinition *fgav1.Userset,
+	typeRestrictions []*fgav1.RelationReference,
 	validator *DirectAssignmentValidator,
 ) (string, error) {
 	parsedSubStringBase, err := parseSubRelation(
@@ -156,8 +156,8 @@ func parseDifference(
 func parseUnion(
 	typeName string,
 	relationName string,
-	relationDefinition *openfgav1.Userset,
-	typeRestrictions []*openfgav1.RelationReference,
+	relationDefinition *fgav1.Userset,
+	typeRestrictions []*fgav1.RelationReference,
 	validator *DirectAssignmentValidator,
 ) (string, error) {
 	parsedString := []string{}
@@ -178,8 +178,8 @@ func parseUnion(
 func parseIntersection(
 	typeName string,
 	relationName string,
-	relationDefinition *openfgav1.Userset,
-	typeRestrictions []*openfgav1.RelationReference,
+	relationDefinition *fgav1.Userset,
+	typeRestrictions []*fgav1.RelationReference,
 	validator *DirectAssignmentValidator,
 ) (string, error) {
 	parsedString := []string{}
@@ -200,8 +200,8 @@ func parseIntersection(
 func parseSubRelation(
 	typeName string,
 	relationName string,
-	relationDefinition *openfgav1.Userset,
-	typeRestrictions []*openfgav1.RelationReference,
+	relationDefinition *fgav1.Userset,
+	typeRestrictions []*fgav1.RelationReference,
 	validator *DirectAssignmentValidator,
 ) (string, error) {
 	if relationDefinition.GetThis() != nil {
@@ -252,8 +252,8 @@ func parseSubRelation(
 func parseRelation(
 	typeName string,
 	relationName string,
-	relationDefinition *openfgav1.Userset,
-	relationMetadata *openfgav1.RelationMetadata,
+	relationDefinition *fgav1.Userset,
+	relationMetadata *fgav1.RelationMetadata,
 	includeSourceInformation bool,
 ) (string, error) {
 	validator := DirectAssignmentValidator{
@@ -293,7 +293,7 @@ func parseRelation(
 	return "", errors.UnsupportedDSLNestingError(typeName, relationName)
 }
 
-func prioritizeDirectAssignment(usersets []*openfgav1.Userset) []*openfgav1.Userset {
+func prioritizeDirectAssignment(usersets []*fgav1.Userset) []*fgav1.Userset {
 	if len(usersets) > 0 {
 		thisPosition := -1
 
@@ -306,7 +306,7 @@ func prioritizeDirectAssignment(usersets []*openfgav1.Userset) []*openfgav1.User
 		}
 
 		if thisPosition > 0 {
-			newUsersets := []*openfgav1.Userset{usersets[thisPosition]}
+			newUsersets := []*fgav1.Userset{usersets[thisPosition]}
 			newUsersets = append(newUsersets, usersets[:thisPosition]...)
 			newUsersets = append(newUsersets, usersets[thisPosition+1:]...)
 
@@ -317,7 +317,7 @@ func prioritizeDirectAssignment(usersets []*openfgav1.Userset) []*openfgav1.User
 	return usersets
 }
 
-func parseType(typeDefinition *openfgav1.TypeDefinition, isModularModel, includeSourceInformation bool) (string, error) {
+func parseType(typeDefinition *fgav1.TypeDefinition, isModularModel, includeSourceInformation bool) (string, error) {
 	typeName := typeDefinition.GetType()
 	sourceString := constructSourceComment(
 		typeDefinition.GetMetadata().GetModule(),
@@ -372,7 +372,7 @@ func parseType(typeDefinition *openfgav1.TypeDefinition, isModularModel, include
 	return parsedTypeString, nil
 }
 
-func parseConditionParams(parameterMap map[string]*openfgav1.ConditionParamTypeRef) string {
+func parseConditionParams(parameterMap map[string]*fgav1.ConditionParamTypeRef) string {
 	parametersStringArray := []string{}
 
 	parameterNames := []string{}
@@ -402,7 +402,7 @@ func parseConditionParams(parameterMap map[string]*openfgav1.ConditionParamTypeR
 	return strings.Join(parametersStringArray, ", ")
 }
 
-func parseCondition(conditionName string, conditionDef *openfgav1.Condition, includeSourceInformation bool) (string, error) {
+func parseCondition(conditionName string, conditionDef *fgav1.Condition, includeSourceInformation bool) (string, error) {
 	if conditionName != conditionDef.GetName() {
 		return "", errors.ConditionNameDoesntMatchError(conditionName, conditionDef.GetName())
 	}
@@ -423,7 +423,7 @@ func parseCondition(conditionName string, conditionDef *openfgav1.Condition, inc
 	), nil
 }
 
-func parseConditions(model *openfgav1.AuthorizationModel, includeSourceInformation bool) (string, error) {
+func parseConditions(model *fgav1.AuthorizationModel, includeSourceInformation bool) (string, error) {
 	conditionsMap := model.GetConditions()
 	if len(conditionsMap) == 0 {
 		return "", nil
@@ -485,7 +485,7 @@ func WithIncludeSourceInformation(includeSourceInformation bool) TransformOption
 }
 
 // TransformJSONProtoToDSL - Converts models from the protobuf representation of the JSON syntax to the OpenFGA DSL.
-func TransformJSONProtoToDSL(model *openfgav1.AuthorizationModel, opts ...TransformOption) (string, error) {
+func TransformJSONProtoToDSL(model *fgav1.AuthorizationModel, opts ...TransformOption) (string, error) {
 	schemaVersion := model.GetSchemaVersion()
 
 	transformOpts := &transformOptions{
@@ -511,7 +511,7 @@ func TransformJSONProtoToDSL(model *openfgav1.AuthorizationModel, opts ...Transf
 	}
 
 	if isModularModel {
-		slices.SortStableFunc(typeDefs, func(a, b *openfgav1.TypeDefinition) int {
+		slices.SortStableFunc(typeDefs, func(a, b *fgav1.TypeDefinition) int {
 			return sortByModule(
 				a.GetType(), b.GetType(),
 				a.GetMetadata().GetModule(), b.GetMetadata().GetModule(),
@@ -547,8 +547,8 @@ func TransformJSONProtoToDSL(model *openfgav1.AuthorizationModel, opts ...Transf
 }
 
 // LoadJSONStringToProto - Converts models authored in OpenFGA JSON syntax to the protobuf representation.
-func LoadJSONStringToProto(modelString string) (*openfgav1.AuthorizationModel, error) {
-	model := &openfgav1.AuthorizationModel{}
+func LoadJSONStringToProto(modelString string) (*fgav1.AuthorizationModel, error) {
+	model := &fgav1.AuthorizationModel{}
 	unmarshaller := protojson.UnmarshalOptions{
 		AllowPartial:   false,
 		DiscardUnknown: true,

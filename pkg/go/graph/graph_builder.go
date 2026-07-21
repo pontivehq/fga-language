@@ -6,7 +6,7 @@ import (
 	"slices"
 
 	"github.com/oklog/ulid/v2"
-	openfgav1 "github.com/revotech-group/fga-api/proto/openfga/v1"
+	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
 	"gonum.org/v1/gonum/graph"
 	"gonum.org/v1/gonum/graph/multi"
 )
@@ -23,7 +23,7 @@ type AuthorizationModelGraphBuilder struct {
 // For example, types such as `group`, usersets such as `group#member` and wildcards `group:*` are encoded as nodes.
 // By default, the graph is drawn from bottom to top (i.e. terminal types have outgoing edges and no incoming edges).
 // Conditions are not encoded in the graph.
-func NewAuthorizationModelGraph(model *openfgav1.AuthorizationModel) (*AuthorizationModelGraph, error) {
+func NewAuthorizationModelGraph(model *fgav1.AuthorizationModel) (*AuthorizationModelGraph, error) {
 	res, ids, err := parseModel(model)
 	if err != nil {
 		return nil, err
@@ -32,16 +32,16 @@ func NewAuthorizationModelGraph(model *openfgav1.AuthorizationModel) (*Authoriza
 	return &AuthorizationModelGraph{res, DrawingDirectionListObjects, ids}, nil
 }
 
-func parseModel(model *openfgav1.AuthorizationModel) (*multi.DirectedGraph, NodeLabelsToIDs, error) {
+func parseModel(model *fgav1.AuthorizationModel) (*multi.DirectedGraph, NodeLabelsToIDs, error) {
 	graphBuilder := &AuthorizationModelGraphBuilder{
 		multi.NewDirectedGraph(), map[string]int64{},
 	}
 
 	// sort types by name to guarantee stable output
-	sortedTypeDefs := make([]*openfgav1.TypeDefinition, len(model.GetTypeDefinitions()))
+	sortedTypeDefs := make([]*fgav1.TypeDefinition, len(model.GetTypeDefinitions()))
 	copy(sortedTypeDefs, model.GetTypeDefinitions())
 
-	slices.SortFunc(sortedTypeDefs, func(a, b *openfgav1.TypeDefinition) int {
+	slices.SortFunc(sortedTypeDefs, func(a, b *fgav1.TypeDefinition) int {
 		return cmp.Compare(a.GetType(), b.GetType())
 	})
 
@@ -72,35 +72,35 @@ func parseModel(model *openfgav1.AuthorizationModel) (*multi.DirectedGraph, Node
 	return nil, nil, fmt.Errorf("%w: could not cast to directed graph", ErrBuildingGraph)
 }
 
-func checkRewrite(graphBuilder *AuthorizationModelGraphBuilder, parentNode *AuthorizationModelNode, model *openfgav1.AuthorizationModel, rewrite *openfgav1.Userset, typeDef *openfgav1.TypeDefinition, relation string) {
+func checkRewrite(graphBuilder *AuthorizationModelGraphBuilder, parentNode *AuthorizationModelNode, model *fgav1.AuthorizationModel, rewrite *fgav1.Userset, typeDef *fgav1.TypeDefinition, relation string) {
 	var operator string
 
-	var children []*openfgav1.Userset
+	var children []*fgav1.Userset
 
 	switch rw := rewrite.GetUserset().(type) {
-	case *openfgav1.Userset_This:
+	case *fgav1.Userset_This:
 		parseThis(graphBuilder, parentNode, typeDef, relation)
 
 		return
-	case *openfgav1.Userset_ComputedUserset:
+	case *fgav1.Userset_ComputedUserset:
 		parseComputed(graphBuilder, parentNode, typeDef, rw.ComputedUserset.GetRelation())
 
 		return
-	case *openfgav1.Userset_TupleToUserset:
+	case *fgav1.Userset_TupleToUserset:
 		parseTupleToUserset(graphBuilder, parentNode, model, typeDef, rw.TupleToUserset)
 
 		return
-	case *openfgav1.Userset_Union:
+	case *fgav1.Userset_Union:
 		operator = UnionOperator
 		children = rw.Union.GetChild()
 
-	case *openfgav1.Userset_Intersection:
+	case *fgav1.Userset_Intersection:
 		operator = IntersectionOperator
 		children = rw.Intersection.GetChild()
 
-	case *openfgav1.Userset_Difference:
+	case *fgav1.Userset_Difference:
 		operator = ExclusionOperator
-		children = []*openfgav1.Userset{
+		children = []*fgav1.Userset{
 			rw.Difference.GetBase(),
 			rw.Difference.GetSubtract(),
 		}
@@ -117,8 +117,8 @@ func checkRewrite(graphBuilder *AuthorizationModelGraphBuilder, parentNode *Auth
 	}
 }
 
-func parseThis(graphBuilder *AuthorizationModelGraphBuilder, parentNode graph.Node, typeDef *openfgav1.TypeDefinition, relation string) {
-	directlyRelated := make([]*openfgav1.RelationReference, 0)
+func parseThis(graphBuilder *AuthorizationModelGraphBuilder, parentNode graph.Node, typeDef *fgav1.TypeDefinition, relation string) {
+	directlyRelated := make([]*fgav1.RelationReference, 0)
 	var curNode *AuthorizationModelNode
 
 	if relationMetadata, ok := typeDef.GetMetadata().GetRelations()[relation]; ok {
@@ -150,7 +150,7 @@ func parseThis(graphBuilder *AuthorizationModelGraphBuilder, parentNode graph.No
 	}
 }
 
-func parseComputed(graphBuilder *AuthorizationModelGraphBuilder, parentNode *AuthorizationModelNode, typeDef *openfgav1.TypeDefinition, relation string) {
+func parseComputed(graphBuilder *AuthorizationModelGraphBuilder, parentNode *AuthorizationModelNode, typeDef *fgav1.TypeDefinition, relation string) {
 	nodeType := RewriteEdge
 	// e.g. define x: y. Here y is the rewritten relation
 	rewrittenNodeName := fmt.Sprintf("%s#%s", typeDef.GetType(), relation)
@@ -163,7 +163,7 @@ func parseComputed(graphBuilder *AuthorizationModelGraphBuilder, parentNode *Aut
 	graphBuilder.AddEdge(newNode, parentNode, nodeType, "", nil)
 }
 
-func parseTupleToUserset(graphBuilder *AuthorizationModelGraphBuilder, parentNode graph.Node, model *openfgav1.AuthorizationModel, typeDef *openfgav1.TypeDefinition, rewrite *openfgav1.TupleToUserset) {
+func parseTupleToUserset(graphBuilder *AuthorizationModelGraphBuilder, parentNode graph.Node, model *fgav1.AuthorizationModel, typeDef *fgav1.TypeDefinition, rewrite *fgav1.TupleToUserset) {
 	// e.g. define viewer: admin from parent
 	// "parent" is the tupleset
 	tuplesetRelation := rewrite.GetTupleset().GetRelation()
@@ -171,7 +171,7 @@ func parseTupleToUserset(graphBuilder *AuthorizationModelGraphBuilder, parentNod
 	computedRelation := rewrite.GetComputedUserset().GetRelation()
 
 	// find all the directly related types to the tupleset
-	directlyRelated := make([]*openfgav1.RelationReference, 0)
+	directlyRelated := make([]*fgav1.RelationReference, 0)
 	if relationMetadata, ok := typeDef.GetMetadata().GetRelations()[tuplesetRelation]; ok {
 		directlyRelated = relationMetadata.GetDirectlyRelatedUserTypes()
 	}
@@ -293,7 +293,7 @@ func (g *AuthorizationModelGraphBuilder) hasEdge(from, to graph.Node, edgeType E
 	return false
 }
 
-func typeAndRelationExists(model *openfgav1.AuthorizationModel, typeName, relation string) bool {
+func typeAndRelationExists(model *fgav1.AuthorizationModel, typeName, relation string) bool {
 	typeDefs := model.GetTypeDefinitions()
 	// TODO this should be made faster, ideally typeDefs is a map
 	for _, typeDef := range typeDefs {

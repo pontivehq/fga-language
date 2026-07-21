@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	openfgav1 "github.com/revotech-group/fga-api/proto/openfga/v1"
+	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
 
 	"github.com/revotech-group/fga-language/pkg/go/transformer"
 )
@@ -38,7 +38,7 @@ func TestTransformModuleToJSON(t *testing.T) {
 			if len(testCase.ExpectedErrors) == 0 {
 				require.NoError(t, err)
 
-				expectedAuthModel := &openfgav1.AuthorizationModel{}
+				expectedAuthModel := &fgav1.AuthorizationModel{}
 				err = protojson.Unmarshal([]byte(testCase.JSON), expectedAuthModel)
 				require.NoError(t, err)
 

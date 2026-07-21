@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strconv"
 
-	openfgav1 "github.com/revotech-group/fga-api/proto/openfga/v1"
+	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
 	"gonum.org/v1/gonum/graph"
 	"gonum.org/v1/gonum/graph/multi"
 )
@@ -20,13 +20,13 @@ func NewWeightedAuthorizationModelGraphBuilder() *WeightedAuthorizationModelGrap
 	return &WeightedAuthorizationModelGraphBuilder{multi.NewDirectedGraph(), DrawingDirectionCheck}
 }
 
-func (wgb *WeightedAuthorizationModelGraphBuilder) Build(model *openfgav1.AuthorizationModel) (*WeightedAuthorizationModelGraph, error) {
+func (wgb *WeightedAuthorizationModelGraphBuilder) Build(model *fgav1.AuthorizationModel) (*WeightedAuthorizationModelGraph, error) {
 	wb := NewWeightedAuthorizationModelGraph()
 	// sort types by name to guarantee stable output
-	sortedTypeDefs := make([]*openfgav1.TypeDefinition, len(model.GetTypeDefinitions()))
+	sortedTypeDefs := make([]*fgav1.TypeDefinition, len(model.GetTypeDefinitions()))
 	copy(sortedTypeDefs, model.GetTypeDefinitions())
 
-	slices.SortFunc(sortedTypeDefs, func(a, b *openfgav1.TypeDefinition) int {
+	slices.SortFunc(sortedTypeDefs, func(a, b *fgav1.TypeDefinition) int {
 		return cmp.Compare(a.GetType(), b.GetType())
 	})
 
@@ -65,31 +65,31 @@ func (wgb *WeightedAuthorizationModelGraphBuilder) Build(model *openfgav1.Author
 	return wb, nil
 }
 
-func (wgb *WeightedAuthorizationModelGraphBuilder) parseRewrite(wg *WeightedAuthorizationModelGraph, parentNode *WeightedAuthorizationModelNode, model *openfgav1.AuthorizationModel, rewrite *openfgav1.Userset, typeDef *openfgav1.TypeDefinition, relation string, operatorIndex *int) error {
+func (wgb *WeightedAuthorizationModelGraphBuilder) parseRewrite(wg *WeightedAuthorizationModelGraph, parentNode *WeightedAuthorizationModelNode, model *fgav1.AuthorizationModel, rewrite *fgav1.Userset, typeDef *fgav1.TypeDefinition, relation string, operatorIndex *int) error {
 	var operator string
 	parentNodeName := fmt.Sprintf("%s#%s", typeDef.GetType(), relation)
 
-	var children []*openfgav1.Userset
+	var children []*fgav1.Userset
 
 	switch rw := rewrite.GetUserset().(type) {
-	case *openfgav1.Userset_This:
+	case *fgav1.Userset_This:
 		return wgb.parseThis(wg, parentNode, typeDef, relation, parentNodeName)
-	case *openfgav1.Userset_ComputedUserset:
+	case *fgav1.Userset_ComputedUserset:
 		wgb.parseComputed(wg, parentNode, typeDef, rw.ComputedUserset.GetRelation(), parentNodeName)
 		return nil
-	case *openfgav1.Userset_TupleToUserset:
+	case *fgav1.Userset_TupleToUserset:
 		return wgb.parseTupleToUserset(wg, parentNode, model, typeDef, rw.TupleToUserset, parentNodeName)
-	case *openfgav1.Userset_Union:
+	case *fgav1.Userset_Union:
 		operator = UnionOperator
 		children = rw.Union.GetChild()
 
-	case *openfgav1.Userset_Intersection:
+	case *fgav1.Userset_Intersection:
 		operator = IntersectionOperator
 		children = rw.Intersection.GetChild()
 
-	case *openfgav1.Userset_Difference:
+	case *fgav1.Userset_Difference:
 		operator = ExclusionOperator
-		children = []*openfgav1.Userset{
+		children = []*fgav1.Userset{
 			rw.Difference.GetBase(),
 			rw.Difference.GetSubtract(),
 		}
@@ -118,7 +118,7 @@ func (wgb *WeightedAuthorizationModelGraphBuilder) parseRewrite(wg *WeightedAuth
 	return nil
 }
 
-func (wgb *WeightedAuthorizationModelGraphBuilder) parseTupleToUserset(wg *WeightedAuthorizationModelGraph, parentNode *WeightedAuthorizationModelNode, model *openfgav1.AuthorizationModel, typeDef *openfgav1.TypeDefinition, rewrite *openfgav1.TupleToUserset, parentRelationName string) error {
+func (wgb *WeightedAuthorizationModelGraphBuilder) parseTupleToUserset(wg *WeightedAuthorizationModelGraph, parentNode *WeightedAuthorizationModelNode, model *fgav1.AuthorizationModel, typeDef *fgav1.TypeDefinition, rewrite *fgav1.TupleToUserset, parentRelationName string) error {
 	// e.g. define viewer: admin from parent
 	// "parent" is the tupleset
 	tuplesetRelation := rewrite.GetTupleset().GetRelation()
@@ -174,7 +174,7 @@ func (wgb *WeightedAuthorizationModelGraphBuilder) parseTupleToUserset(wg *Weigh
 	return nil
 }
 
-func (wgb *WeightedAuthorizationModelGraphBuilder) parseComputed(wg *WeightedAuthorizationModelGraph, parentNode *WeightedAuthorizationModelNode, typeDef *openfgav1.TypeDefinition, relation string, parentRelationName string) {
+func (wgb *WeightedAuthorizationModelGraphBuilder) parseComputed(wg *WeightedAuthorizationModelGraph, parentNode *WeightedAuthorizationModelNode, typeDef *fgav1.TypeDefinition, relation string, parentRelationName string) {
 	nodeType := RewriteEdge
 	// e.g. define x: y. Here y is the rewritten relation
 	rewrittenNodeName := typeDef.GetType() + "#" + relation
@@ -186,8 +186,8 @@ func (wgb *WeightedAuthorizationModelGraphBuilder) parseComputed(wg *WeightedAut
 	wg.AddEdge(parentNode.uniqueLabel, newNode.uniqueLabel, nodeType, parentRelationName, "", nil)
 }
 
-func (wgb *WeightedAuthorizationModelGraphBuilder) parseThis(wg *WeightedAuthorizationModelGraph, parentNode *WeightedAuthorizationModelNode, typeDef *openfgav1.TypeDefinition, relation string, parentRelationName string) error {
-	var directlyRelated []*openfgav1.RelationReference
+func (wgb *WeightedAuthorizationModelGraphBuilder) parseThis(wg *WeightedAuthorizationModelGraph, parentNode *WeightedAuthorizationModelNode, typeDef *fgav1.TypeDefinition, relation string, parentRelationName string) error {
+	var directlyRelated []*fgav1.RelationReference
 	var curNode *WeightedAuthorizationModelNode
 
 	if relationMetadata, ok := typeDef.GetMetadata().GetRelations()[relation]; ok {

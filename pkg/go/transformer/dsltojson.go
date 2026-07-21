@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/antlr4-go/antlr/v4"
-	openfgav1 "github.com/revotech-group/fga-api/proto/openfga/v1"
+	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
 	"google.golang.org/protobuf/encoding/protojson"
 
 	parser "github.com/revotech-group/fga-language/pkg/go/gen"
@@ -24,35 +24,35 @@ const (
 
 type relation struct {
 	Name     string
-	Rewrites []*openfgav1.Userset
+	Rewrites []*fgav1.Userset
 	Operator RelationDefinitionOperator
-	TypeInfo openfgav1.RelationTypeInfo
+	TypeInfo fgav1.RelationTypeInfo
 }
 
 type stackRelation struct {
-	Rewrites []*openfgav1.Userset
+	Rewrites []*fgav1.Userset
 	Operator RelationDefinitionOperator
 }
 
 type OpenFgaDslListener struct {
 	*parser.BaseOpenFGAParserListener
 
-	authorizationModel openfgav1.AuthorizationModel
-	currentTypeDef     *openfgav1.TypeDefinition
+	authorizationModel fgav1.AuthorizationModel
+	currentTypeDef     *fgav1.TypeDefinition
 	currentRelation    *relation
-	currentCondition   *openfgav1.Condition
+	currentCondition   *fgav1.Condition
 	rewriteStack       []*stackRelation
 	isModularModel     bool
 	moduleName         string
-	typeDefExtensions  map[string]*openfgav1.TypeDefinition
+	typeDefExtensions  map[string]*fgav1.TypeDefinition
 }
 
 func newOpenFgaDslListener() *OpenFgaDslListener {
 	return new(OpenFgaDslListener)
 }
 
-func ParseExpression(rewrites []*openfgav1.Userset, operator RelationDefinitionOperator) *openfgav1.Userset {
-	var relationDef *openfgav1.Userset
+func ParseExpression(rewrites []*fgav1.Userset, operator RelationDefinitionOperator) *fgav1.Userset {
+	var relationDef *fgav1.Userset
 
 	if len(rewrites) == 0 {
 		return nil
@@ -65,25 +65,25 @@ func ParseExpression(rewrites []*openfgav1.Userset, operator RelationDefinitionO
 		case RELATION_DEFINITION_OPERATOR_NONE:
 			// do nothing
 		case RELATION_DEFINITION_OPERATOR_OR:
-			relationDef = &openfgav1.Userset{
-				Userset: &openfgav1.Userset_Union{
-					Union: &openfgav1.Usersets{
+			relationDef = &fgav1.Userset{
+				Userset: &fgav1.Userset_Union{
+					Union: &fgav1.Usersets{
 						Child: rewrites,
 					},
 				},
 			}
 		case RELATION_DEFINITION_OPERATOR_AND:
-			relationDef = &openfgav1.Userset{
-				Userset: &openfgav1.Userset_Intersection{
-					Intersection: &openfgav1.Usersets{
+			relationDef = &fgav1.Userset{
+				Userset: &fgav1.Userset_Intersection{
+					Intersection: &fgav1.Usersets{
 						Child: rewrites,
 					},
 				},
 			}
 		case RELATION_DEFINITION_OPERATOR_BUT_NOT:
-			relationDef = &openfgav1.Userset{
-				Userset: &openfgav1.Userset_Difference{
-					Difference: &openfgav1.Difference{
+			relationDef = &fgav1.Userset{
+				Userset: &fgav1.Userset_Difference{
+					Difference: &fgav1.Difference{
 						Base:     rewrites[0],
 						Subtract: rewrites[1],
 					},
@@ -96,14 +96,14 @@ func ParseExpression(rewrites []*openfgav1.Userset, operator RelationDefinitionO
 }
 
 func (l *OpenFgaDslListener) EnterMain(_ *parser.MainContext) {
-	l.authorizationModel.Conditions = map[string]*openfgav1.Condition{}
+	l.authorizationModel.Conditions = map[string]*fgav1.Condition{}
 }
 
 func (l *OpenFgaDslListener) ExitModuleHeader(ctx *parser.ModuleHeaderContext) {
 	l.isModularModel = true
 	if ctx.GetModuleName() != nil {
 		l.moduleName = ctx.GetModuleName().GetText()
-		l.typeDefExtensions = map[string]*openfgav1.TypeDefinition{}
+		l.typeDefExtensions = map[string]*fgav1.TypeDefinition{}
 	}
 }
 
@@ -126,11 +126,11 @@ func (l *OpenFgaDslListener) EnterTypeDef(ctx *parser.TypeDefContext) {
 		)
 	}
 
-	l.currentTypeDef = &openfgav1.TypeDefinition{
+	l.currentTypeDef = &fgav1.TypeDefinition{
 		Type:      ctx.GetTypeName().GetText(),
-		Relations: map[string]*openfgav1.Userset{},
-		Metadata: &openfgav1.Metadata{
-			Relations: map[string]*openfgav1.RelationMetadata{},
+		Relations: map[string]*fgav1.Userset{},
+		Metadata: &fgav1.Metadata{
+			Relations: map[string]*fgav1.RelationMetadata{},
 		},
 	}
 
@@ -140,7 +140,7 @@ func (l *OpenFgaDslListener) EnterTypeDef(ctx *parser.TypeDefContext) {
 }
 
 func (l *OpenFgaDslListener) EnterConditions(_ *parser.ConditionsContext) {
-	l.authorizationModel.Conditions = map[string]*openfgav1.Condition{}
+	l.authorizationModel.Conditions = map[string]*fgav1.Condition{}
 }
 
 func (l *OpenFgaDslListener) EnterCondition(ctx *parser.ConditionContext) {
@@ -156,14 +156,14 @@ func (l *OpenFgaDslListener) EnterCondition(ctx *parser.ConditionContext) {
 			nil)
 	}
 
-	l.currentCondition = &openfgav1.Condition{
+	l.currentCondition = &fgav1.Condition{
 		Name:       conditionName,
 		Expression: "",
-		Parameters: map[string]*openfgav1.ConditionParamTypeRef{},
+		Parameters: map[string]*fgav1.ConditionParamTypeRef{},
 	}
 
 	if l.isModularModel {
-		l.currentCondition.Metadata = &openfgav1.ConditionMetadata{
+		l.currentCondition.Metadata = &fgav1.ConditionMetadata{
 			Module: l.moduleName,
 		}
 	}
@@ -185,7 +185,7 @@ func (l *OpenFgaDslListener) ExitConditionParameter(ctx *parser.ConditionParamet
 	paramContainer := ctx.ParameterType().CONDITION_PARAM_CONTAINER()
 	typeNameString := ctx.ParameterType().GetText()
 
-	var genericName *openfgav1.ConditionParamTypeRef_TypeName
+	var genericName *fgav1.ConditionParamTypeRef_TypeName
 
 	if paramContainer != nil {
 		typeNameString = paramContainer.GetText()
@@ -193,24 +193,24 @@ func (l *OpenFgaDslListener) ExitConditionParameter(ctx *parser.ConditionParamet
 
 		if genericType != nil {
 			genericString := ctx.ParameterType().CONDITION_PARAM_TYPE().GetText()
-			genericName = new(openfgav1.ConditionParamTypeRef_TypeName)
-			*genericName = openfgav1.ConditionParamTypeRef_TypeName(
-				openfgav1.ConditionParamTypeRef_TypeName_value["TYPE_NAME_"+strings.ToUpper(genericString)],
+			genericName = new(fgav1.ConditionParamTypeRef_TypeName)
+			*genericName = fgav1.ConditionParamTypeRef_TypeName(
+				fgav1.ConditionParamTypeRef_TypeName_value["TYPE_NAME_"+strings.ToUpper(genericString)],
 			)
 		}
 	}
 
-	typeName := new(openfgav1.ConditionParamTypeRef_TypeName)
-	*typeName = openfgav1.ConditionParamTypeRef_TypeName(
-		openfgav1.ConditionParamTypeRef_TypeName_value["TYPE_NAME_"+strings.ToUpper(typeNameString)],
+	typeName := new(fgav1.ConditionParamTypeRef_TypeName)
+	*typeName = fgav1.ConditionParamTypeRef_TypeName(
+		fgav1.ConditionParamTypeRef_TypeName_value["TYPE_NAME_"+strings.ToUpper(typeNameString)],
 	)
-	conditionParamTypeRef := &openfgav1.ConditionParamTypeRef{
+	conditionParamTypeRef := &fgav1.ConditionParamTypeRef{
 		TypeName:     *typeName,
-		GenericTypes: []*openfgav1.ConditionParamTypeRef{},
+		GenericTypes: []*fgav1.ConditionParamTypeRef{},
 	}
 
 	if genericName != nil {
-		conditionParamTypeRef.GenericTypes = append(conditionParamTypeRef.GenericTypes, &openfgav1.ConditionParamTypeRef{
+		conditionParamTypeRef.GenericTypes = append(conditionParamTypeRef.GenericTypes, &fgav1.ConditionParamTypeRef{
 			TypeName: *genericName,
 		})
 	}
@@ -260,8 +260,8 @@ func (l *OpenFgaDslListener) ExitTypeDef(ctx *parser.TypeDefContext) {
 
 func (l *OpenFgaDslListener) EnterRelationDeclaration(_ *parser.RelationDeclarationContext) {
 	l.currentRelation = &relation{
-		Rewrites: []*openfgav1.Userset{},
-		TypeInfo: openfgav1.RelationTypeInfo{DirectlyRelatedUserTypes: []*openfgav1.RelationReference{}},
+		Rewrites: []*fgav1.Userset{},
+		TypeInfo: fgav1.RelationTypeInfo{DirectlyRelatedUserTypes: []*fgav1.RelationReference{}},
 	}
 
 	l.rewriteStack = []*stackRelation{}
@@ -285,7 +285,7 @@ func (l *OpenFgaDslListener) ExitRelationDeclaration(ctx *parser.RelationDeclara
 
 		l.currentTypeDef.Relations[relationName] = relationDef
 		directlyRelatedUserTypes := l.currentRelation.TypeInfo.GetDirectlyRelatedUserTypes()
-		l.currentTypeDef.Metadata.Relations[relationName] = &openfgav1.RelationMetadata{
+		l.currentTypeDef.Metadata.Relations[relationName] = &fgav1.RelationMetadata{
 			DirectlyRelatedUserTypes: directlyRelatedUserTypes,
 		}
 
@@ -303,11 +303,11 @@ func (l *OpenFgaDslListener) ExitRelationDeclaration(ctx *parser.RelationDeclara
 }
 
 func (l *OpenFgaDslListener) EnterRelationDefDirectAssignment(_ *parser.RelationDefDirectAssignmentContext) {
-	l.currentRelation.TypeInfo = openfgav1.RelationTypeInfo{DirectlyRelatedUserTypes: []*openfgav1.RelationReference{}}
+	l.currentRelation.TypeInfo = fgav1.RelationTypeInfo{DirectlyRelatedUserTypes: []*fgav1.RelationReference{}}
 }
 
 func (l *OpenFgaDslListener) ExitRelationDefDirectAssignment(_ *parser.RelationDefDirectAssignmentContext) {
-	partialRewrite := &openfgav1.Userset{Userset: &openfgav1.Userset_This{}}
+	partialRewrite := &fgav1.Userset{Userset: &fgav1.Userset_This{}}
 
 	l.currentRelation.Rewrites = append(l.currentRelation.Rewrites, partialRewrite)
 }
@@ -323,7 +323,7 @@ func (l *OpenFgaDslListener) ExitRelationDefTypeRestriction(ctx *parser.Relation
 	wildcardRestriction := baseRestriction.GetRelationDefTypeRestrictionWildcard()
 	conditionName := ctx.ConditionName()
 
-	relationRef := &openfgav1.RelationReference{}
+	relationRef := &fgav1.RelationReference{}
 	if _type != nil {
 		relationRef.Type = _type.GetText()
 	}
@@ -333,13 +333,13 @@ func (l *OpenFgaDslListener) ExitRelationDefTypeRestriction(ctx *parser.Relation
 	}
 
 	if usersetRestriction != nil {
-		relationRef.RelationOrWildcard = &openfgav1.RelationReference_Relation{
+		relationRef.RelationOrWildcard = &fgav1.RelationReference_Relation{
 			Relation: usersetRestriction.GetText(),
 		}
 	}
 
 	if wildcardRestriction != nil {
-		relationRef.RelationOrWildcard = &openfgav1.RelationReference_Wildcard{Wildcard: &openfgav1.Wildcard{}}
+		relationRef.RelationOrWildcard = &fgav1.RelationReference_Wildcard{Wildcard: &fgav1.Wildcard{}}
 	}
 
 	l.currentRelation.TypeInfo.DirectlyRelatedUserTypes = append(
@@ -348,21 +348,21 @@ func (l *OpenFgaDslListener) ExitRelationDefTypeRestriction(ctx *parser.Relation
 }
 
 func (l *OpenFgaDslListener) ExitRelationDefRewrite(ctx *parser.RelationDefRewriteContext) {
-	var partialRewrite *openfgav1.Userset
+	var partialRewrite *fgav1.Userset
 
-	computedUserset := &openfgav1.ObjectRelation{
+	computedUserset := &fgav1.ObjectRelation{
 		Relation: ctx.GetRewriteComputedusersetName().GetText(),
 	}
 
 	if ctx.GetRewriteTuplesetName() == nil {
-		partialRewrite = &openfgav1.Userset{Userset: &openfgav1.Userset_ComputedUserset{
+		partialRewrite = &fgav1.Userset{Userset: &fgav1.Userset_ComputedUserset{
 			ComputedUserset: computedUserset,
 		}}
 	} else {
-		partialRewrite = &openfgav1.Userset{Userset: &openfgav1.Userset_TupleToUserset{
-			TupleToUserset: &openfgav1.TupleToUserset{
+		partialRewrite = &fgav1.Userset{Userset: &fgav1.Userset_TupleToUserset{
+			TupleToUserset: &fgav1.TupleToUserset{
 				ComputedUserset: computedUserset,
-				Tupleset: &openfgav1.ObjectRelation{
+				Tupleset: &fgav1.ObjectRelation{
 					Relation: ctx.GetRewriteTuplesetName().GetText(),
 				},
 			},
@@ -380,7 +380,7 @@ func (l *OpenFgaDslListener) ExitRelationRecurse(_ *parser.RelationRecurseContex
 	relationDef := ParseExpression(l.currentRelation.Rewrites, l.currentRelation.Operator)
 
 	if relationDef != nil {
-		l.currentRelation.Rewrites = []*openfgav1.Userset{relationDef}
+		l.currentRelation.Rewrites = []*fgav1.Userset{relationDef}
 	}
 }
 
@@ -392,7 +392,7 @@ func (l *OpenFgaDslListener) EnterRelationRecurseNoDirect(_ *parser.RelationRecu
 		})
 	}
 
-	l.currentRelation.Rewrites = []*openfgav1.Userset{}
+	l.currentRelation.Rewrites = []*fgav1.Userset{}
 }
 
 func (l *OpenFgaDslListener) ExitRelationRecurseNoDirect(_ *parser.RelationRecurseNoDirectContext) {
@@ -548,7 +548,7 @@ func ParseDSL(data string) (*OpenFgaDslListener, *OpenFgaDslErrorListener) {
 }
 
 // TransformDSLToProto - Converts models authored in FGA DSL syntax to the OpenFGA Authorization Model Protobuf format.
-func TransformDSLToProto(data string) (*openfgav1.AuthorizationModel, error) {
+func TransformDSLToProto(data string) (*fgav1.AuthorizationModel, error) {
 	listener, errorListener := ParseDSL(data)
 
 	if errorListener.Errors != nil {
@@ -559,7 +559,7 @@ func TransformDSLToProto(data string) (*openfgav1.AuthorizationModel, error) {
 }
 
 // MustTransformDSLToProto - Calls TransformDSLToProto - panics if the error fails.
-func MustTransformDSLToProto(data string) *openfgav1.AuthorizationModel {
+func MustTransformDSLToProto(data string) *fgav1.AuthorizationModel {
 	model, err := TransformDSLToProto(data)
 	if err != nil {
 		panic(err)
@@ -595,7 +595,7 @@ func MustTransformDSLToJSON(data string) string {
 
 // TransformModularDSLToProto - Converts a part of a modular model in DSL syntax to the json syntax accepted by
 // OpenFGA API and also returns the type definitions that are extended in the DSL if any are.
-func TransformModularDSLToProto(data string) (*openfgav1.AuthorizationModel, map[string]*openfgav1.TypeDefinition, error) {
+func TransformModularDSLToProto(data string) (*fgav1.AuthorizationModel, map[string]*fgav1.TypeDefinition, error) {
 	listener, errorListener := ParseDSL(data)
 
 	if errorListener.Errors != nil {

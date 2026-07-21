@@ -3,28 +3,28 @@ package utils
 import (
 	"testing"
 
-	openfgav1 "github.com/revotech-group/fga-api/proto/openfga/v1"
+	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
 )
 
 func TestGetModuleForObjectTypeRelation(t *testing.T) {
 	t.Parallel()
 
 	type args struct {
-		typeDef  *openfgav1.TypeDefinition
+		typeDef  *fgav1.TypeDefinition
 		relation string
 	}
 
-	typeDefWithModule := &openfgav1.TypeDefinition{
+	typeDefWithModule := &fgav1.TypeDefinition{
 		Type: "type1",
-		Relations: map[string]*openfgav1.Userset{
+		Relations: map[string]*fgav1.Userset{
 			"relation1": {},
 			"relation2": {},
 			"relation3": {},
 			"relation4": {},
 		},
-		Metadata: &openfgav1.Metadata{
+		Metadata: &fgav1.Metadata{
 			Module: "type_module1",
-			Relations: map[string]*openfgav1.RelationMetadata{
+			Relations: map[string]*fgav1.RelationMetadata{
 				"relation1": {Module: "module1"},
 				"relation2": {Module: ""},
 				"relation3": {},
@@ -33,9 +33,9 @@ func TestGetModuleForObjectTypeRelation(t *testing.T) {
 		},
 	}
 
-	typeDefWithoutModule := &openfgav1.TypeDefinition{
+	typeDefWithoutModule := &fgav1.TypeDefinition{
 		Type: "type2",
-		Relations: map[string]*openfgav1.Userset{
+		Relations: map[string]*fgav1.Userset{
 			"relation7": {},
 		},
 	}
@@ -133,20 +133,20 @@ func TestIsRelationAssignable(t *testing.T) {
 
 	tests := []struct {
 		name     string
-		relDef   *openfgav1.Userset
+		relDef   *fgav1.Userset
 		expected bool
 	}{
 		{
 			name:     "Relation definition has a key 'this'",
-			relDef:   &openfgav1.Userset{Userset: &openfgav1.Userset_This{}},
+			relDef:   &fgav1.Userset{Userset: &fgav1.Userset_This{}},
 			expected: true,
 		},
 		{
 			name: "Relation definition has a key 'union' with a child that has a key 'this'",
-			relDef: &openfgav1.Userset{Userset: &openfgav1.Userset_Union{
-				Union: &openfgav1.Usersets{
-					Child: []*openfgav1.Userset{
-						{Userset: &openfgav1.Userset_This{}},
+			relDef: &fgav1.Userset{Userset: &fgav1.Userset_Union{
+				Union: &fgav1.Usersets{
+					Child: []*fgav1.Userset{
+						{Userset: &fgav1.Userset_This{}},
 					},
 				},
 			}},
@@ -154,10 +154,10 @@ func TestIsRelationAssignable(t *testing.T) {
 		},
 		{
 			name: "Relation definition has a key 'intersection' with a child that has a key 'this'",
-			relDef: &openfgav1.Userset{Userset: &openfgav1.Userset_Intersection{
-				Intersection: &openfgav1.Usersets{
-					Child: []*openfgav1.Userset{
-						{Userset: &openfgav1.Userset_This{}},
+			relDef: &fgav1.Userset{Userset: &fgav1.Userset_Intersection{
+				Intersection: &fgav1.Usersets{
+					Child: []*fgav1.Userset{
+						{Userset: &fgav1.Userset_This{}},
 					},
 				},
 			}},
@@ -165,32 +165,32 @@ func TestIsRelationAssignable(t *testing.T) {
 		},
 		{
 			name: "Relation definition has a key 'difference' with base having a key 'this'",
-			relDef: &openfgav1.Userset{Userset: &openfgav1.Userset_Difference{
-				Difference: &openfgav1.Difference{
-					Base:     &openfgav1.Userset{Userset: &openfgav1.Userset_This{}},
-					Subtract: &openfgav1.Userset{},
+			relDef: &fgav1.Userset{Userset: &fgav1.Userset_Difference{
+				Difference: &fgav1.Difference{
+					Base:     &fgav1.Userset{Userset: &fgav1.Userset_This{}},
+					Subtract: &fgav1.Userset{},
 				},
 			}},
 			expected: true,
 		},
 		{
 			name: "Relation definition has a key 'difference' with subtract having a key 'this'",
-			relDef: &openfgav1.Userset{Userset: &openfgav1.Userset_Difference{
-				Difference: &openfgav1.Difference{
-					Base:     &openfgav1.Userset{},
-					Subtract: &openfgav1.Userset{Userset: &openfgav1.Userset_This{}},
+			relDef: &fgav1.Userset{Userset: &fgav1.Userset_Difference{
+				Difference: &fgav1.Difference{
+					Base:     &fgav1.Userset{},
+					Subtract: &fgav1.Userset{Userset: &fgav1.Userset_This{}},
 				},
 			}},
 			expected: true,
 		},
 		{
 			name: "Relation definition does not have any assignable keys",
-			relDef: &openfgav1.Userset{Userset: &openfgav1.Userset_Union{
-				Union: &openfgav1.Usersets{
-					Child: []*openfgav1.Userset{
-						{Userset: &openfgav1.Userset_Intersection{
-							Intersection: &openfgav1.Usersets{
-								Child: []*openfgav1.Userset{
+			relDef: &fgav1.Userset{Userset: &fgav1.Userset_Union{
+				Union: &fgav1.Usersets{
+					Child: []*fgav1.Userset{
+						{Userset: &fgav1.Userset_Intersection{
+							Intersection: &fgav1.Usersets{
+								Child: []*fgav1.Userset{
 									{},
 								},
 							},
