@@ -3,10 +3,10 @@ version: 3
 server: https://app.fossa.com
 
 project:
-  id: github.com/revotech-group/fga-language
-  name: github.com/revotech-group/fga-language
+  id: github.com/pontivehq/fga-language
+  name: github.com/pontivehq/fga-language
   link: fga.dev
-  url: github.com/revotech-group/fga-language
+  url: github.com/pontivehq/fga-language
 
 paths:
   exclude:

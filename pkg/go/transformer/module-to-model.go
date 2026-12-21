@@ -6,9 +6,9 @@ import (
 	"slices"
 	"strings"
 
-	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
+	fgav1 "github.com/pontivehq/fga-api/proto/fga/v1"
 
-	"github.com/revotech-group/fga-language/pkg/go/utils"
+	"github.com/pontivehq/fga-language/pkg/go/utils"
 )
 
 type ModuleFile struct {

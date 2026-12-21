@@ -8,7 +8,7 @@ FGA Language is a multi-language library providing ANTLR grammar for the FGA DSL
 
 **Published packages:**
 - npm: `@fga/syntax-transformer`
-- Go: `github.com/revotech-group/fga-language/pkg/go`
+- Go: `github.com/pontivehq/fga-language/pkg/go`
 - Maven: `dev.fga/fga-language`
 
 ## Build Commands

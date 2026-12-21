@@ -5,12 +5,12 @@ header:
   schema-version: 2.0.0
   last-updated: '2025-09-18'
   last-reviewed: '2025-09-18'
-  url: https://github.com/revotech-group/fga-language
+  url: https://github.com/pontivehq/fga-language
   project-si-source: https://raw.githubusercontent.com/fga/.github/main/SECURITY-INSIGHTS.yml
   comment: Grammar for the FGA modeling language.
 
 repository:
-  url: https://github.com/revotech-group/fga-language
+  url: https://github.com/pontivehq/fga-language
   status: active
   bug-fixes-only: false
   accepts-change-request: true
@@ -59,10 +59,10 @@ repository:
     url: https://raw.githubusercontent.com/fga/language/main/LICENSE
     expression: Apache-2.0
   release:
-    changelog: https://github.com/revotech-group/fga-language/releases
+    changelog: https://github.com/pontivehq/fga-language/releases
     automated-pipeline: true
     distribution-points:
-      - uri: https://github.com/revotech-group/fga-language/releases
+      - uri: https://github.com/pontivehq/fga-language/releases
         comment: GitHub Release Page
 
   documentation:
@@ -70,7 +70,7 @@ repository:
     dependency-management-policy: https://github.com/fga/fga/blob/main/docs/dependencies-policy.md
     governance: https://github.com/fga/.github/blob/main/GOVERNANCE.md
     review-policy: https://github.com/fga/.github/blob/main/CONTRIBUTING.md
-    security-policy: https://github.com/revotech-group/fga-language/SECURITY.md
+    security-policy: https://github.com/pontivehq/fga-language/SECURITY.md
 
   security:
     assessments:

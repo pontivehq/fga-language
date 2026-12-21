@@ -5,10 +5,10 @@ import (
 	"strings"
 
 	"github.com/antlr4-go/antlr/v4"
-	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
+	fgav1 "github.com/pontivehq/fga-api/proto/fga/v1"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	parser "github.com/revotech-group/fga-language/pkg/go/gen"
+	parser "github.com/pontivehq/fga-language/pkg/go/gen"
 )
 
 type RelationDefinitionOperator string

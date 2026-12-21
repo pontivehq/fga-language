@@ -8,7 +8,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/stretchr/testify/require"
 
-	language "github.com/revotech-group/fga-language/pkg/go/transformer"
+	language "github.com/pontivehq/fga-language/pkg/go/transformer"
 )
 
 func TestReverseGraph(t *testing.T) {

@@ -10,7 +10,7 @@ publishing {
                 licenses {
                     license {
                         name = 'Apache-2.0'
-                        url = 'https://github.com/revotech-group/fga-language/blob/main/LICENSE'
+                        url = 'https://github.com/pontivehq/fga-language/blob/main/LICENSE'
                     }
                 }
                 developers {
@@ -20,7 +20,7 @@ publishing {
                     }
                 }
                 scm {
-                    url = 'https://github.com/revotech-group/fga-language'
+                    url = 'https://github.com/pontivehq/fga-language'
                     connection = 'scm:git:git@github.com:fga/language.git'
                     developerConnection = 'scm:git:git@github.com:fga/language.git'
                 }
@@ -30,7 +30,7 @@ publishing {
     repositories {
         maven {
             name = 'GitHubPackages'
-            url = 'https://maven.pkg.github.com/revotech-group/fga-language'
+            url = 'https://maven.pkg.github.com/pontivehq/fga-language'
             credentials {
                 username = System.getenv('GITHUB_ACTOR')
                 password = System.getenv('GITHUB_TOKEN')

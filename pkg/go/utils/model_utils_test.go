@@ -3,7 +3,7 @@ package utils
 import (
 	"testing"
 
-	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
+	fgav1 "github.com/pontivehq/fga-api/proto/fga/v1"
 )
 
 func TestGetModuleForObjectTypeRelation(t *testing.T) {

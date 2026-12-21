@@ -3,7 +3,7 @@ package utils
 import (
 	"fmt"
 
-	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
+	fgav1 "github.com/pontivehq/fga-api/proto/fga/v1"
 )
 
 // GetModuleForObjectTypeRelation returns the module for the given object type and relation in that type.

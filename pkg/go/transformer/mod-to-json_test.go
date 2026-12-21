@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/revotech-group/fga-language/pkg/go/transformer"
+	"github.com/pontivehq/fga-language/pkg/go/transformer"
 )
 
 func TestModFileToJSONTransformer(t *testing.T) {

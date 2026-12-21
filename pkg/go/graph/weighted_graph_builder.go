@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strconv"
 
-	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
+	fgav1 "github.com/pontivehq/fga-api/proto/fga/v1"
 	"gonum.org/v1/gonum/graph"
 	"gonum.org/v1/gonum/graph/multi"
 )

@@ -61,7 +61,7 @@ var jsonMod = new FgaModTransformer(modFileContents).transform();
 
 ### Transform set of Modules To Model
 
-Not yet implemented, but the [enchancement is in our issue backlog](https://github.com/revotech-group/fga-language/issues/279).
+Not yet implemented, but the [enchancement is in our issue backlog](https://github.com/pontivehq/fga-language/issues/279).
 
 ### Validation
 
@@ -93,4 +93,4 @@ try {
 
 ## License
 
-This project is licensed under the Apache-2.0 license. See the [LICENSE](https://github.com/revotech-group/fga-language/blob/main/LICENSE) file for more info.
+This project is licensed under the Apache-2.0 license. See the [LICENSE](https://github.com/pontivehq/fga-language/blob/main/LICENSE) file for more info.

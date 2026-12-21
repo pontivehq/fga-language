@@ -9,9 +9,9 @@ import (
 
 	"google.golang.org/protobuf/encoding/protojson"
 
-	fgav1 "github.com/revotech-group/fga-api/proto/fga/v1"
+	fgav1 "github.com/pontivehq/fga-api/proto/fga/v1"
 
-	"github.com/revotech-group/fga-language/pkg/go/errors"
+	"github.com/pontivehq/fga-language/pkg/go/errors"
 )
 
 type DirectAssignmentValidator struct {
